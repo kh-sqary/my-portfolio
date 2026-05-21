@@ -34,14 +34,14 @@
   magnets.forEach(magnet => {
     magnet.addEventListener('mousemove', function(e) {
       const position = magnet.getBoundingClientRect();
-      const x = e.pageX - position.left - position.width / 2;
-      const y = e.pageY - position.top - position.height / 2;
+      const x = e.clientX - position.left - position.width / 2;
+      const y = e.clientY - position.top - position.height / 2;
       
       magnet.style.transform = `translate(${x * 0.15}px, ${y * 0.25}px)`;
-      magnet.style.transition = 'all 0s linear';
+      magnet.style.transition = 'none';
     });
     magnet.addEventListener('mouseleave', function(e) {
-      magnet.style.transition = 'all 0.3s cubic-bezier(0.7, 0, 0.3, 1)';
+      magnet.style.transition = 'transform 0.3s cubic-bezier(0.7, 0, 0.3, 1)';
       magnet.style.transform = `translate(0px, 0px)`;
     });
   });
@@ -54,7 +54,7 @@
   document.addEventListener('mousemove', e => {
     mx = e.clientX; my = e.clientY;
     if(cursor) {
-      cursor.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
+      cursor.style.transform = `translate3d(${mx}px, ${my}px, 0) translate3d(-50%, -50%, 0)`;
     }
   });
 
@@ -62,7 +62,7 @@
     rx += (mx - rx) * 0.12;
     ry += (my - ry) * 0.12;
     if(ring) {
-      ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
+      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate3d(-50%, -50%, 0)`;
     }
     requestAnimationFrame(animateRing);
   }
