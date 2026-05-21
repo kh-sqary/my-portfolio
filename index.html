@@ -4,15 +4,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Khaled Shabaan — Brand Designer</title>
+  <title>Khaled Shaaban — Brand Designer</title>
   <meta name="description"
-    content="Khaled Shabaan is a Brand Designer obsesssed with the craft of identity, based in Giza, Egypt. Crafting modern visual systems that live and breathe." />
-  <meta name="keywords" content="Brand Designer, Logo Design, Graphic Design, Egypt, Khaled Shabaan, Visual Identity" />
-  <meta property="og:title" content="Khaled Shabaan — Brand Designer" />
-  <meta property="og:description"
-    content="Crafting visual identities that speak before a word is said. Based in Giza, Egypt." />
+    content="Khaled Shaaban is a brand designer focused on visual identities, creative systems, and restrained digital experiences." />
+  <meta name="keywords" content="Brand Designer, Visual Identity, Creative Systems, Egypt, Khaled Shaaban, Identity Design" />
+  <link rel="canonical" href="https://kh-sqary.vercel.app/" />
+  
+  <meta property="og:title" content="Khaled Shaaban — Brand Designer" />
+  <meta property="og:description" content="Khaled Shaaban is a brand designer focused on visual identities, creative systems, and restrained digital experiences." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kh-sqary.vercel.app/" />
+  <meta property="og:image" content="https://kh-sqary.vercel.app/image/og-image.jpg" />
+  
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Khaled Shaaban — Brand Designer" />
+  <meta name="twitter:description" content="Khaled Shaaban is a brand designer focused on visual identities, creative systems, and restrained digital experiences." />
+  <meta name="twitter:image" content="https://kh-sqary.vercel.app/image/og-image.jpg" />
+  
   <meta name="theme-color" content="#050508" />
+  
+  <!-- JSON-LD Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Khaled Shaaban",
+    "jobTitle": "Brand Designer",
+    "url": "https://kh-sqary.vercel.app/",
+    "sameAs": [
+      "https://www.behance.net/khsqary2",
+      "https://www.instagram.com/khsqary2"
+    ]
+  }
+  </script>
   <link
     href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
     rel="stylesheet" />
@@ -25,7 +49,7 @@
   <!-- PRELOADER -->
   <div id="preloader">
     <div class="preloader-content">
-      <div class="preloader-logo"><img src="image/logo.png" alt="Khaled Shabaan" class="site-logo"></div>
+      <div class="preloader-logo"><img src="image/logo.png" alt="Khaled Shaaban" class="site-logo"></div>
       <div class="preloader-bar">
         <div class="preloader-progress"></div>
       </div>
@@ -36,267 +60,142 @@
 
   <!-- NAV -->
   <header>
-    <nav>
-      <a href="#" class="nav-logo"><img src="image/logo.png" alt="Khaled Shabaan" class="site-logo"></a>
+    <nav class="cinematic-nav">
+      <a href="#" class="nav-logo"><img src="image/logo.png" alt="Khaled Logo" class="site-logo"></a>
       <ul class="nav-links">
-        <li><a href="#about" class="magnetic" data-i18n="about_label">About</a></li>
-        <li><a href="#projects" class="magnetic" data-i18n="portfolio_label">Work</a></li>
-        <li><a href="#services" class="magnetic" data-i18n="services_label">Services</a></li>
-        <li><a href="#contact" class="magnetic" data-i18n="contact_label">Contact</a></li>
-        <li><a href="brief.html" class="magnetic" data-i18n="nav_start">Start a Project</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#projects" class="nav-link">Work</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
       </ul>
-      <a href="#contact" class="nav-cta magnetic" data-i18n="contact_label">Let's Talk</a>
-
-      <div class="hamburger magnetic">
-        <span class="menu-text"></span>
-        <span class="menu-dot"></span>
-      </div>
     </nav>
-
-    <!-- MOBILE MENU -->
-    <div class="mobile-menu">
-      <ul class="mobile-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Work</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a href="brief.html">Start a Project</a></li>
-      </ul>
-      <div class="mobile-footer">
-        <a href="mailto:kh.sqary@gmail.com">kh.sqary@gmail.com</a>
-        <div class="mobile-socials">
-          <a href="https://www.behance.net/khsqary2" target="_blank">Behance</a>
-          <a href="https://www.instagram.com/khsqary2" target="_blank">IG</a>
-        </div>
-      </div>
-    </div>
   </header>
 
-  <main>
+  <main class="cinematic-main">
 
     <!-- HERO -->
-    <section id="hero">
+    <section id="hero" class="cinematic-section hero-section">
       <div class="hero-bg-glow"></div>
-      <div class="hero-bg-glow2"></div>
-      <div class="hero-tag">Brand Designer</div>
-      <h1 class="hero-title" data-i18n="hero_title">
-        Brands that<br />
-        <em>Live</em> &amp;<br />
-        Breathe<span class="blue-dot-text">.</span>
-      </h1>
-      <p class="hero-sub" data-i18n="hero_desc">
-        I craft visual identities that speak before a word is said — logos, brand systems, and design languages built to
-        last.
-      </p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn-primary" data-i18n="btn_view">View My Work</a>
-        <a href="brief.html" class="btn-secondary" data-i18n="btn_start">Start a Project</a>
+      <div class="presence-center reveal">
+        <h1 class="section-label-cinematic" style="margin-bottom: 1.5rem; color: var(--gray);">Khaled Shaaban — Brand Designer</h1>
+        <h2 class="hero-title">Every identity begins<br>from a point<span class="dot-mark-inline">.</span></h2>
+        <p class="hero-sub">Brand Designer crafting restrained cinematic identities through clarity, emotion, and visual presence.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="hero-text-link">View My Work ↗</a>
+        </div>
       </div>
-
     </section>
+
+    <div class="rhythm-dot reveal"></div>
 
     <!-- ABOUT -->
-    <section id="about">
-      <div class="about-left reveal">
-        <span class="blue-line"></span>
-        <div class="section-label">About Me</div>
-        <h2 class="section-title">Khaled<br />Shabaan<span class="blue-dot-text">.</span></h2>
-        <p class="about-bio">
-          I'm a <strong>Brand Designer</strong> obsessed with the craft of identity. Every mark I create starts with a
-          question: what should people <strong>feel</strong> the moment they see this brand? Then I design backwards
-          from that feeling.
-          <br /><br />
-          Based in Giza, Egypt — I translate ideas into <strong>visual systems</strong> that are sharp, meaningful, and
-          built to last.
-        </p>
-        <div class="stat-row">
-          <div class="stat">
-            <div class="stat-num">2 <span>+</span></div>
-            <div class="stat-label">Years Experience</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num">7 <span>+</span></div>
-            <div class="stat-label">Brands Crafted</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num">10 <span>+</span></div>
-            <div class="stat-label">Happy Clients</div>
+    <section id="about" class="cinematic-section">
+      <div class="about-container reveal">
+        <div class="about-text">
+          <div class="section-label-cinematic">The Designer</div>
+          <h2 class="section-title">Visual thinking with<br>human intent.</h2>
+          <p class="about-desc">I'm a Brand Designer obsessed with the craft of identity. Every mark I create starts with a question: what should people feel the moment they see this brand? Then I design backwards from that feeling.</p>
+          <div class="about-stats">
+            <div class="stat"><span class="stat-num">2+</span><span class="stat-label">Years Experience</span></div>
+            <div class="stat"><span class="stat-num">10+</span><span class="stat-label">Brands Crafted</span></div>
           </div>
         </div>
-      </div>
-      <div class="about-right reveal">
-        <div class="about-profile">
-          <img src="https://i.ibb.co/tMqsZX9B/image.png" alt="Khaled Shabaan" loading="lazy" />
-        </div>
-        <div class="skills-wrapper">
-          <div class="skill-pill"><span class="skill-name">Logo Design</span><span class="skill-dot"></span></div>
-          <div class="skill-pill"><span class="skill-name">Visual Identity Systems</span><span class="skill-dot"></span>
-          </div>
-          <div class="skill-pill"><span class="skill-name">Brand Strategy</span><span class="skill-dot"></span></div>
-          <div class="skill-pill"><span class="skill-name">Typography Direction</span><span class="skill-dot"></span>
-          </div>
-          <div class="skill-pill"><span class="skill-name">Brand Guidelines</span><span class="skill-dot"></span></div>
-          <div class="skill-pill"><span class="skill-name">Adobe Illustrator</span><span class="skill-dot"></span></div>
-          <div class="skill-pill"><span class="skill-name">Adobe Photoshop</span><span class="skill-dot"></span></div>
-          <div class="skill-pill"><span class="skill-name">Figma</span><span class="skill-dot"></span></div>
+        <div class="about-image-wrap">
+          <img src="https://i.ibb.co/tMqsZX9B/image.png" alt="Khaled Shaaban — Visual Identity Designer" loading="lazy" class="about-image">
         </div>
       </div>
     </section>
+
+    <div class="rhythm-dot reveal"></div>
 
     <!-- PROJECTS -->
-    <section id="projects">
-      <div class="projects-header reveal">
-        <div>
-          <div class="section-label">Selected Work</div>
-          <h2 class="section-title">Projects<span class="blue-dot-text">.</span></h2>
-        </div>
-        <p style="max-width:280px; color:var(--gray); font-size:0.85rem; line-height:1.7; font-weight:300;">
-          A curated selection of brand identities I've built from concept to final delivery.
-        </p>
+    <section id="projects" class="cinematic-section">
+      <div class="identities-header reveal">
+        <div class="section-label-cinematic">Selected Work</div>
+        <h2 class="section-title" style="text-align: center; font-size: clamp(2rem, 5vw, 3.5rem);">Cinematic Identities</h2>
       </div>
+      
       <div class="projects-grid">
-        <a href="https://www.behance.net/gallery/249068589/Smilux-Visual-Identity" target="_blank"
-          class="project-card reveal">
-          <div class="project-num">01</div>
-          <div class="project-tag">Branding</div>
-          <h3 class="project-name">Smilux — Visual Identity</h3>
-          <p class="project-desc">Smilux is a modern dental brand identity that blends luxury aesthetics with calm
-            professionalism, creating a refined visual experience inspired by confidence, precision, and the beauty of a
-            perfect smile.</p>
-          <span class="project-arrow">↗</span>
+        <a href="https://www.behance.net/gallery/249068589/Smilux-Visual-Identity" target="_blank" class="project-card reveal">
+          <div class="project-meta"><span class="project-num">01</span><span class="project-tag">Branding</span></div>
+          <h3 class="project-title">Smilux</h3>
+          <p class="project-desc">A modern dental brand identity that blends luxury aesthetics with calm professionalism.</p>
         </a>
-        <a href="https://www.behance.net/gallery/236748027/MIRAS-Coffee-Modern-Arabic-Brand-Identity-" target="_blank"
-          class="project-card reveal">
-          <div class="project-num">02</div>
-          <div class="project-tag">Branding</div>
-          <div class="project-tag">Arabic Logo</div>
-          <h3 class="project-name">MIRAS Coffee</h3>
-          <p class="project-desc">“A modern Arabic coffee brand identity designed to reflect heritage, elegance, and
-            hospitality through refined typography and a contemporary visual system.</p>
-          <span class="project-arrow">↗</span>
+
+        <a href="https://www.behance.net/gallery/236748027/MIRAS-Coffee-Modern-Arabic-Brand-Identity-" target="_blank" class="project-card reveal">
+          <div class="project-meta"><span class="project-num">02</span><span class="project-tag">Arabic Logo</span></div>
+          <h3 class="project-title">MIRAS Coffee</h3>
+          <p class="project-desc">A modern Arabic coffee brand identity designed to reflect heritage, elegance, and hospitality.</p>
         </a>
-        <a href="https://www.behance.net/gallery/234224823/Medical-Clinic-Logo-Visual-Identity" target="_blank"
-          class="project-card reveal">
-          <div class="project-num">03</div>
-          <div class="project-tag">Branding</div>
-          <h3 class="project-name">Medical Clinic Branding</h3>
-          <p class="project-desc">A modern medical brand identity designed to reflect trust, professionalism, and
-            patient comfort through a clean visual system and contemporary design approach.</p>
-          <span class="project-arrow">↗</span>
-        </a>
-        <a href="#contact" class="project-card reveal span-2"
-          style="background: rgba(42,110,245,0.03); border-color: rgba(42,110,245,0.15);">
-          <div class="project-num">— OPEN</div>
-          <div class="project-tag">Available for Projects</div>
-          <h3 class="project-name" style="font-size:2rem;">Your Brand<br />Could Be Here.</h3>
-          <p class="project-desc">Currently available for new brand identity projects. Let's build something remarkable
-            together.</p>
-          <span class="project-arrow" style="opacity:1; transform:none; bottom:2rem; right:2rem;">↗</span>
+
+        <a href="https://www.behance.net/gallery/234224823/Medical-Clinic-Logo-Visual-Identity" target="_blank" class="project-card reveal">
+          <div class="project-meta"><span class="project-num">03</span><span class="project-tag">Branding</span></div>
+          <h3 class="project-title">Medical Clinic</h3>
+          <p class="project-desc">A modern medical brand identity designed to reflect trust, professionalism, and patient comfort.</p>
         </a>
       </div>
     </section>
 
-    <!-- SERVICES -->
-    <section id="services">
-      <div class="reveal">
-        <div class="section-label">What I Do</div>
-        <h2 class="section-title">Services<span class="blue-dot-text">.</span></h2>
-      </div>
-      <div class="services-grid">
-        <div class="service-item reveal">
-          <span class="service-icon"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
-              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2L2 22l10-8 10 8L12 2z" />
-            </svg></span>
-          <div class="service-name">Logo Design</div>
-          <p class="service-desc">A timeless mark that distills your brand's essence into a single, powerful symbol.</p>
+    <div class="rhythm-dot reveal"></div>
+
+    <!-- CINEMATIC LOGO ARCHIVE -->
+    <section class="cinematic-archive" id="archive">
+      <div class="archive-track">
+        <div class="archive-group">
+          <img src="4x/4x/Asset 1@4x.png" alt="Geometric brand mark design" loading="lazy" class="archive-item">
+          <img src="4x/4x/Asset 3@4x.png" alt="Minimalist typography logo" loading="lazy" class="archive-item">
+          <img src="4x/4x/Asset 4@4x.png" alt="Modern corporate identity symbol" loading="lazy" class="archive-item">
+          <img src="4x/4x/Asset 6@4x.png" alt="Creative abstract visual mark" loading="lazy" class="archive-item">
+          <img src="4x/4x/Padding Frame (2)@4x.png" alt="Editorial layout system design" loading="lazy" class="archive-item">
+          <img src="4x/4x/Padding Frame (3)@4x.png" alt="Restrained brand identity exploration" loading="lazy" class="archive-item">
+          <img src="4x/4x/Padding Frame (4)@4x.png" alt="Sleek commercial logo concept" loading="lazy" class="archive-item">
+          <img src="4x/4x/Padding Frame (5)@4x.png" alt="Dynamic visual identity architecture" loading="lazy" class="archive-item">
+          <img src="4x/4x/Padding Frame (6)@4x.png" alt="Premium lifestyle brand logo" loading="lazy" class="archive-item">
+          <img src="4x/4x/Padding Frame@4x.png" alt="Clean wordmark execution" loading="lazy" class="archive-item">
+          <img src="4x/4x/Swiss — Columns & Gutters (2)@4x.png" alt="Swiss grid inspired logo layout" loading="lazy" class="archive-item">
+          <img src="4x/4x/Swiss — Columns & Gutters (3)@4x.png" alt="Structural identity system element" loading="lazy" class="archive-item">
+          <img src="4x/4x/Swiss — Columns & Gutters (4)@4x.png" alt="Typographic brand emblem" loading="lazy" class="archive-item">
+          <img src="4x/4x/Swiss — Columns & Gutters (5)@4x.png" alt="Minimal negative space logo" loading="lazy" class="archive-item">
+          <img src="4x/4x/Swiss — Columns & Gutters (6)@4x.png" alt="Balanced visual system icon" loading="lazy" class="archive-item">
+          <img src="4x/4x/Swiss — Columns & Gutters@4x.png" alt="Khaled Shaaban identity portfolio piece" loading="lazy" class="archive-item">
         </div>
-        <div class="service-item reveal">
-          <span class="service-icon"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
-              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-              <circle cx="8.5" cy="8.5" r="1.5" />
-              <polyline points="21 15 16 10 5 21" />
-            </svg></span>
-          <div class="service-name">Brand Identity</div>
-          <p class="service-desc">Full visual systems — color, type, pattern, and voice — all working in harmony.</p>
-        </div>
-        <div class="service-item reveal">
-          <span class="service-icon"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
-              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-            </svg></span>
-          <div class="service-name">Brand Guidelines</div>
-          <p class="service-desc">A clear rulebook that keeps your brand consistent across every touchpoint, forever.
-          </p>
-        </div>
-        <div class="service-item reveal">
-          <span class="service-icon"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
-              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="21 8 21 21 3 21 3 8" />
-              <rect x="1" y="3" width="22" height="5" />
-              <line x1="10" y1="12" x2="14" y2="12" />
-            </svg></span>
-          <div class="service-name">Rebranding</div>
-          <p class="service-desc">Evolving an existing identity — respecting its roots while pushing it into its next
-            chapter.</p>
+        <div class="archive-group" aria-hidden="true">
+          <img src="4x/4x/Asset 1@4x.png" alt="" loading="lazy" class="archive-item">
+          <img src="4x/4x/Asset 3@4x.png" alt="" loading="lazy" class="archive-item">
+          <img src="4x/4x/Asset 4@4x.png" alt="" loading="lazy" class="archive-item">
+          <img src="4x/4x/Asset 6@4x.png" alt="" loading="lazy" class="archive-item">
+          <img src="4x/4x/Padding Frame (2)@4x.png" alt="" loading="lazy" class="archive-item">
+          <img src="4x/4x/Padding Frame (3)@4x.png" alt="" loading="lazy" class="archive-item">
+          <img src="4x/4x/Padding Frame (4)@4x.png" alt="" loading="lazy" class="archive-item">
+          <img src="4x/4x/Padding Frame (5)@4x.png" alt="" loading="lazy" class="archive-item">
+          <img src="4x/4x/Padding Frame (6)@4x.png" alt="" loading="lazy" class="archive-item">
+          <img src="4x/4x/Padding Frame@4x.png" alt="" loading="lazy" class="archive-item">
+          <img src="4x/4x/Swiss — Columns & Gutters (2)@4x.png" alt="" loading="lazy" class="archive-item">
+          <img src="4x/4x/Swiss — Columns & Gutters (3)@4x.png" alt="" loading="lazy" class="archive-item">
+          <img src="4x/4x/Swiss — Columns & Gutters (4)@4x.png" alt="" loading="lazy" class="archive-item">
+          <img src="4x/4x/Swiss — Columns & Gutters (5)@4x.png" alt="" loading="lazy" class="archive-item">
+          <img src="4x/4x/Swiss — Columns & Gutters (6)@4x.png" alt="" loading="lazy" class="archive-item">
+          <img src="4x/4x/Swiss — Columns & Gutters@4x.png" alt="" loading="lazy" class="archive-item">
         </div>
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section id="contact">
-      <div class="contact-inner">
-        <div class="reveal">
-          <span class="blue-line"></span>
-          <div class="section-label">Let's Work Together</div>
-          <h2 class="contact-headline">Got a<br /><em>Brand</em><br />in Mind?</h2>
-          <p class="contact-sub">Tell me about your project. Whether you're starting from scratch or rethinking an
-            existing identity, I'm here for it.</p>
-          <a href="mailto:kh.sqary@gmail.com" class="contact-email">kh.sqary@gmail.com</a>
-          <div class="contact-links">
-            <a href="https://www.behance.net/khsqary2" target="_blank" class="contact-link">Behance</a>
-            <a href="https://www.instagram.com/khsqary2" target="_blank" class="contact-link">Instagram</a>
-            <a href="https://www.facebook.com/khsqary2" target="_blank" class="contact-link">Facebook</a>
-            <a href="https://wa.me/201125195847" target="_blank" class="contact-link">WhatsApp</a>
-          </div>
-        </div>
-        <div class="reveal">
-          <form action="https://formspree.io/f/maqawzbd" method="POST" class="contact-form-card" id="contactForm">
-            <div class="form-group">
-              <label>Your Name</label>
-              <input type="text" name="name" placeholder="Ahmed Mohamed" required />
-            </div>
-            <div class="form-group">
-              <label>Email Address</label>
-              <input type="email" name="email" placeholder="hello@yourcompany.com" required />
-            </div>
-            <div class="form-group">
-              <label>Project Brief</label>
-              <textarea name="message" rows="4"
-                placeholder="Tell me about your brand, your goals, and what you're looking to build..."
-                required></textarea>
-            </div>
-            <button type="submit" class="form-submit">Send Message →</button>
-          </form>
+    <div class="rhythm-dot reveal"></div>
+
+    <!-- CLOSING / CONTACT -->
+    <section id="contact" class="cinematic-section">
+      <div class="closing-center reveal">
+        <div class="section-label-cinematic">Let's Work Together</div>
+        <h2 class="closing-statement">Got a brand<br>in mind?</h2>
+        <a href="https://wa.me/201108617189" target="_blank" class="closing-email primary-contact">Discuss Your Brand ↗</a>
+        <div class="closing-socials">
+          <a href="https://wa.me/201108617189" target="_blank">WhatsApp ↗</a>
+          <a href="https://www.behance.net/khsqary2" target="_blank">Behance ↗</a>
+          <a href="https://www.instagram.com/khsqary2" target="_blank">Instagram ↗</a>
+          <a href="https://facebook.com/khsqary2" target="_blank">Facebook ↗</a>
         </div>
       </div>
     </section>
 
-    <!-- FLOATING WHATSAPP -->
-    <a href="https://wa.me/201125195847" target="_blank" class="floating-whatsapp magnetic" aria-label="WhatsApp">
-      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path
-          d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-      </svg>
-    </a>
-
-    <footer>
-      <span>© 2026 Khaled Shabaan</span>
-      <span data-i18n="footer_loc">Brand Designer — Giza, Egypt</span>
-    </footer>
   </main>
 
   <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>

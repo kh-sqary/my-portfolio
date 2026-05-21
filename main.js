@@ -29,60 +29,33 @@
     });
   }
 
-  // ── MAGNETIC ELEMENTS ──
-  const magnets = document.querySelectorAll('.magnetic');
-  magnets.forEach(magnet => {
-    magnet.addEventListener('mousemove', function(e) {
-      const position = magnet.getBoundingClientRect();
-      const x = e.clientX - position.left - position.width / 2;
-      const y = e.clientY - position.top - position.height / 2;
-      
-      magnet.style.transform = `translate(${x * 0.15}px, ${y * 0.25}px)`;
-      magnet.style.transition = 'none';
-    });
-    magnet.addEventListener('mouseleave', function(e) {
-      magnet.style.transition = 'transform 0.3s cubic-bezier(0.7, 0, 0.3, 1)';
-      magnet.style.transform = `translate(0px, 0px)`;
-    });
-  });
-
   // ── CUSTOM CURSOR ──
   const cursor = document.getElementById('cursor');
-  const ring = document.getElementById('cursor-ring');
-  let mx = window.innerWidth / 2, my = window.innerHeight / 2;
-  let rx = mx, ry = my;
-
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+  let cursorX = mouseX;
+  let cursorY = mouseY;
+  
   document.addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    if(cursor) {
-      cursor.style.transform = `translate3d(${mx}px, ${my}px, 0) translate3d(-50%, -50%, 0)`;
-    }
+    mouseX = e.clientX;
+    mouseY = e.clientY;
   });
 
-  function animateRing() {
-    rx += (mx - rx) * 0.12;
-    ry += (my - ry) * 0.12;
-    if(ring) {
-      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate3d(-50%, -50%, 0)`;
+  function animateCursor() {
+    // Lerp smoothing (0.1 = soft and cinematic delayed tracking)
+    cursorX += (mouseX - cursorX) * 0.1;
+    cursorY += (mouseY - cursorY) * 0.1;
+    
+    if(cursor) {
+      cursor.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0) translate3d(-50%, -50%, 0)`;
     }
-    requestAnimationFrame(animateRing);
+    requestAnimationFrame(animateCursor);
   }
-  animateRing();
+  animateCursor();
 
-  document.querySelectorAll('a, button, .project-card, .skill-pill, .service-item, .hamburger').forEach(el => {
+  document.querySelectorAll('a, button, .project-card').forEach(el => {
     el.addEventListener('mouseenter', () => document.body.classList.add('hover-active'));
     el.addEventListener('mouseleave', () => document.body.classList.remove('hover-active'));
-  });
-
-  // ── MOUSE GLOW ON CARDS ──
-  document.querySelectorAll('.project-card').forEach(card => {
-    card.addEventListener('mousemove', e => {
-      const rect = card.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top) / rect.height) * 100;
-      card.style.setProperty('--mx', `${x}%`);
-      card.style.setProperty('--my', `${y}%`);
-    });
   });
 
   // ── FORM VALIDATION & SUBMISSION ──
