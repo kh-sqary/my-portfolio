@@ -305,31 +305,34 @@
   }
   .hero-bg-glow {
     position: absolute;
-    width: 800px; height: 800px;
+    width: 700px; height: 700px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(42,110,245,0.15) 0%, transparent 70%);
-    top: 0; left: 0;
+    background: radial-gradient(circle, rgba(42,110,245,0.14) 0%, transparent 70%);
+    top: -100px; right: -100px;
     pointer-events: none;
-    will-change: transform;
+    animation: float-glow 10s ease-in-out infinite alternate;
   }
   .hero-bg-glow2 {
     position: absolute;
-    width: 400px; height: 400px;
+    width: 450px; height: 450px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(42,110,245,0.07) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(42,110,245,0.1) 0%, transparent 70%);
     bottom: 50px; left: 5vw;
     pointer-events: none;
-    animation: float-glow2 15s ease-in-out infinite;
+    animation: float-glow2 12s ease-in-out infinite alternate;
   }
   @keyframes float-glow {
-    0%, 100% { transform: translate(0, 0) scale(1); opacity: 1; }
-    33% { transform: translate(-40px, 40px) scale(1.05); opacity: 0.8; }
-    66% { transform: translate(30px, -20px) scale(0.95); opacity: 1; }
+    0%   { transform: translate(0, 0) scale(1); opacity: 0.8; }
+    25%  { transform: translate(-40px, 50px) scale(1.15); opacity: 1; }
+    50%  { transform: translate(-80px, -10px) scale(0.9); opacity: 0.6; }
+    75%  { transform: translate(-20px, -50px) scale(1.05); opacity: 0.9; }
+    100% { transform: translate(30px, 20px) scale(1); opacity: 0.8; }
   }
   @keyframes float-glow2 {
-    0%, 100% { transform: translate(0, 0) scale(1); opacity: 1; }
-    33% { transform: translate(40px, -30px) scale(1.1); opacity: 0.7; }
-    66% { transform: translate(-20px, 30px) scale(0.9); opacity: 1; }
+    0%   { transform: translate(0, 0) scale(1); opacity: 0.7; }
+    33%  { transform: translate(50px, -60px) scale(1.25); opacity: 1; }
+    66%  { transform: translate(-40px, 30px) scale(0.85); opacity: 0.5; }
+    100% { transform: translate(20px, -20px) scale(1.05); opacity: 0.8; }
   }
   .hero-tag {
     font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
