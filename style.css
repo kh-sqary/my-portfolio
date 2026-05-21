@@ -305,12 +305,12 @@
   }
   .hero-bg-glow {
     position: absolute;
-    width: 700px; height: 700px;
+    width: 800px; height: 800px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(42,110,245,0.12) 0%, transparent 70%);
-    top: -100px; right: -100px;
+    background: radial-gradient(circle, rgba(42,110,245,0.15) 0%, transparent 70%);
+    top: 0; left: 0;
     pointer-events: none;
-    animation: float-glow 12s ease-in-out infinite;
+    will-change: transform;
   }
   .hero-bg-glow2 {
     position: absolute;

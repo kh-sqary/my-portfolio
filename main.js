@@ -46,10 +46,13 @@
     });
   });
 
-  // ── CUSTOM CURSOR ──
+  // ── CUSTOM CURSOR & SPOTLIGHT ──
   const cursor = document.getElementById('cursor');
   const ring = document.getElementById('cursor-ring');
-  let mx = 0, my = 0, rx = 0, ry = 0;
+  const heroGlow = document.querySelector('.hero-bg-glow');
+  let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+  let rx = mx, ry = my;
+  let gx = mx, gy = my;
 
   document.addEventListener('mousemove', e => {
     mx = e.clientX; my = e.clientY;
@@ -63,6 +66,11 @@
     ry += (my - ry) * 0.12;
     if(ring) {
       ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate3d(-50%, -50%, 0)`;
+    }
+    if(heroGlow) {
+      gx += (mx - gx) * 0.04; // Smooth lag for spotlight
+      gy += ((my + window.scrollY) - gy) * 0.04;
+      heroGlow.style.transform = `translate3d(${gx}px, ${gy}px, 0) translate3d(-50%, -50%, 0)`;
     }
     requestAnimationFrame(animateRing);
   }
