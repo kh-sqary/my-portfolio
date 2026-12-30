@@ -1,5 +1,5 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches, html = document.documentElement, rtl = html.dir === 'rtl';
+const html = document.documentElement, still = html.classList.contains('editing') || matchMedia('(prefers-reduced-motion: reduce)').matches, rtl = html.dir === 'rtl';
 html.classList.add('js');
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
@@ -40,10 +40,10 @@ const aura = (() => {
   };
   addEventListener('scroll', find, { passive: true }); find();
   if (matchMedia('(hover: hover)').matches) { addEventListener('pointermove', e => { mx = e.clientX / innerWidth; my = e.clientY / innerHeight; ma = 0.16; }, { passive: true }); html.addEventListener('pointerleave', () => { ma = 0; }); }
-  const buf = new Float32Array(16);
+  const buf = new Float32Array(16), power = () => { const v = parseFloat(getComputedStyle(html).getPropertyValue('--aura')); return Number.isFinite(v) ? v : 1; }, P0 = power();
   function draw(ms) {
     const T = ms / 1000, tall = innerHeight > innerWidth ? 1.7 : 1, e = still ? 1 : 0.022;
-    now.forEach((l, i) => { for (let k = 0; k < 4; k++) l[k] += (want[i][k] - l[k]) * e; buf.set([(rtl ? 1 - l[0] : l[0]) + 0.075 * Math.sin(T * 0.15 + i * 2.1), l[1] + 0.09 * Math.cos(T * 0.13 + i * 1.7), l[2] * tall * (1 + 0.1 * Math.sin(T * 0.2 + i)), l[3]], i * 4); });
+    now.forEach((l, i) => { for (let k = 0; k < 4; k++) l[k] += (want[i][k] - l[k]) * e; buf.set([(rtl ? 1 - l[0] : l[0]) + 0.075 * Math.sin(T * 0.15 + i * 2.1), l[1] + 0.09 * Math.cos(T * 0.13 + i * 1.7), l[2] * tall * (1 + 0.1 * Math.sin(T * 0.2 + i)), l[3] * P0], i * 4); });
     ptr[0] += (mx - ptr[0]) * 0.03; ptr[1] += (my - ptr[1]) * 0.03; ptr[3] += (ma - ptr[3]) * 0.03; buf.set(ptr, 12); col.forEach((x, i) => { for (let k = 0; k < 3; k++) x[k] += (goal[i][k] - x[k]) * e; gl.uniform3fv(uc[i], x); });
     gl.uniform2f(ur, c.width, c.height); gl.uniform1f(ut, T); gl.uniform4fv(us, buf); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
@@ -51,20 +51,6 @@ const aura = (() => {
   c.addEventListener('webglcontextlost', () => { c.remove(); none(); });
   return { pose(x, y) { if (rtl) x = 1 - x; own = [[x, y, 0.2, 0.55], [1 - x, 1.2 - y, 0.16, 0.18], [0.5, 1.3, 0.1, 0]]; find(); } };
 })();
-
-/* ---------- glass: in Chromium the rim also bends what is behind it ---------- */
-if (navigator.userAgentData?.brands?.some(b => b.brand === 'Chromium') && !matchMedia('(prefers-reduced-transparency: reduce)').matches) {
-  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('style', 'position:absolute;width:0;height:0'); svg.setAttribute('aria-hidden', 'true'); document.body.append(svg);
-  const lens = (el, n) => {
-    const w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight); if (!w || !h || (el._w === w && el._h === h)) return; el._w = w; el._h = h;
-    const k = Math.min(1, 700 / w), W = Math.max(2, Math.round(w * k)), H = Math.max(2, Math.round(h * k)), R = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, h / 2, w / 2) * k, rim = Math.min(26 * k, H / 2.2), c = document.createElement('canvas'); c.width = W; c.height = H;
-    const x = c.getContext('2d'), d = x.createImageData(W, H);
-    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const px = i + 0.5 - W / 2, py = j + 0.5 - H / 2, qx = Math.abs(px) - (W / 2 - R), qy = Math.abs(py) - (H / 2 - R), ax = Math.max(qx, 0), ay = Math.max(qy, 0), l = Math.hypot(ax, ay), dist = -(l + Math.min(Math.max(qx, qy), 0) - R); let nx = 0, ny = 0; if (l > 0) { nx = ax / l; ny = ay / l; } else if (qx > qy) nx = 1; else ny = 1; const f = Math.pow(clamp(1 - dist / rim), 2.2), o = (j * W + i) * 4; d.data[o] = 128 - Math.sign(px) * nx * f * 127; d.data[o + 1] = 128 - Math.sign(py) * ny * f * 127; d.data[o + 2] = 128; d.data[o + 3] = 255; }
-    x.putImageData(d, 0, 0); const id = 'lens' + n; document.getElementById(id)?.remove(); const f = document.createElementNS(NS, 'filter'); f.id = id; for (const [a, v] of Object.entries({ x: 0, y: 0, width: w, height: h, filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' })) f.setAttribute(a, v);
-    f.innerHTML = `<feImage href="${c.toDataURL()}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="56" xChannelSelector="R" yChannelSelector="G"/>`; svg.append(f); el.style.backdropFilter = `blur(5px) url(#${id}) saturate(170%)`;
-  };
-  const els = $$('.nav, .foot, .plate, .facts, .stage-bar, .btn.glass'), ro = new ResizeObserver(l => l.forEach(e => lens(e.target, els.indexOf(e.target)))); els.forEach(e => ro.observe(e));
-}
 
 /* ---------- pictures appear once, softly ---------- */
 const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
@@ -81,7 +67,7 @@ if (films.length) {
 }
 
 /* ---------- home ---------- */
-const lines = $$('.points span'), from = $('.from');
+const lines = $$('.points > span'), from = $('.from');
 if (lines.length > 1 && !still) {
   let i = 0;
   setInterval(() => {

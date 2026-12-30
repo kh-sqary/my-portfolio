@@ -1,11 +1,12 @@
-import { pages, projectPage, moduleHTML, embedSrc, esc } from './render.js';
+import { pages, use, projectPage, moduleHTML, embedSrc, esc } from './render.js';
+import { siteEditor } from './editor.js';
 
 // Published projects live in this repository. Each publish is one commit, and Vercel rebuilds the site from it.
 // Drafts stay in this browser only, because the repository is public.
 const OWNER = 'kh-sqary', REPO = OWNER + '/my-portfolio', BRANCH = 'main', API = `https://api.github.com/repos/${REPO}`;
 const app = document.getElementById('app');
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-let token = '', projects = [], drafts = [], tab = 'published';
+let token = '', projects = [], site = null, updated = 0, drafts = [], tab = 'published';
 
 /* ---------- small helpers ---------- */
 let toastTimer;
@@ -35,7 +36,7 @@ function ask({ title, text = '', input, ok = 'OK', danger = false }) {
 /* ---------- drafts, kept in this browser ---------- */
 const idb = new Promise((ok, no) => { const r = indexedDB.open('kh-dashboard', 1); r.onupgradeneeded = () => r.result.createObjectStore('drafts', { keyPath: 'id' }); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
 const store = async (mode, fn) => { const db = await idb; return new Promise((ok, no) => { const t = db.transaction('drafts', mode), q = fn(t.objectStore('drafts')); t.oncomplete = () => ok(q.result); t.onerror = t.onabort = () => no(t.error); }); };
-const allDrafts = () => store('readonly', s => s.getAll()).then(l => l.sort((a, b) => b.saved - a.saved));
+const allDrafts = () => store('readonly', s => s.getAll()).then(l => l.filter(d => d.kind !== 'site').sort((a, b) => b.saved - a.saved));
 const saveDraft = d => { d.saved = Date.now(); return store('readwrite', s => s.put(d)); };
 const dropDraft = id => store('readwrite', s => s.delete(id));
 
@@ -55,19 +56,20 @@ async function gh(path, { method = 'GET', body, raw } = {}) {
 const head = async () => (await gh(`/git/ref/heads/${BRANCH}`)).object.sha;
 const readFile = (path, sha) => gh(`/contents/${path}?ref=${sha}`, { raw: true });
 const b64 = blob => new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result.split(',')[1]); f.onerror = () => no(f.error); f.readAsDataURL(blob); });
-async function pull(sha) { return JSON.parse(await readFile('content/projects.json', sha || await head())).projects; }
+async function pull(sha) { sha ||= await head(); const [a, b] = await Promise.all([readFile('content/projects.json', sha), readFile('content/site.json', sha)]); const j = JSON.parse(a); return { list: j.projects, site: JSON.parse(b), updated: j.updated }; }
+const load = async () => { const r = await pull(); projects = r.list; site = r.site; updated = r.updated; use(site); };
 
 // change(list) edits the project list. Everything the change touches goes out as a single commit.
 async function commit(message, change, media = [], removed = null) {
   for (let attempt = 0; ; attempt++) {
     const sha = await head();
-    const [list, base] = await Promise.all([pull(sha), gh(`/git/commits/${sha}`)]);
-    change(list);
-    const updated = Date.now(), text = (path, content) => ({ path, mode: '100644', type: 'blob', content });
+    const [now, base] = await Promise.all([pull(sha), gh(`/git/commits/${sha}`)]);
+    change(now.list, now);
+    const { list } = now, stamp = Date.now(), text = (path, content) => ({ path, mode: '100644', type: 'blob', content });
     const tree = [
       ...media.map(m => ({ path: m.path, mode: '100644', type: 'blob', sha: m.sha })),
-      text('content/projects.json', JSON.stringify({ updated, projects: list }, null, 1)),
-      ...pages(list).map(([path, content]) => text(path, content))
+      text('content/projects.json', JSON.stringify({ updated: stamp, projects: list }, null, 1)), text('content/site.json', JSON.stringify(now.site, null, 1)),
+      ...pages(list, now.site).map(([path, content]) => text(path, content))
     ];
     if (removed) {
       const all = await gh(`/git/trees/${base.tree.sha}?recursive=1`);
@@ -77,13 +79,13 @@ async function commit(message, change, media = [], removed = null) {
     const c = await gh('/git/commits', { method: 'POST', body: { message, tree: t.sha, parents: [sha] } });
     try { await gh(`/git/refs/heads/${BRANCH}`, { method: 'PATCH', body: { sha: c.sha } }); }
     catch (e) { if ((e.status === 422 || e.status === 409) && attempt < 2) continue; throw e; }
-    projects = list; return updated;
+    projects = list; site = now.site; updated = stamp; return stamp;
   }
 }
-async function watchLive(updated, link) {
+async function watchLive(stamp, link) {
   for (let i = 0; i < 40; i++) {
     await new Promise(r => setTimeout(r, 5000));
-    try { const j = await (await fetch('/content/projects.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j.updated >= updated) return toast('Live on your site.', link); } catch { /* try again */ }
+    try { const j = await (await fetch('/content/projects.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j.updated >= stamp) return toast('Live on your site.', link); } catch { /* try again */ }
   }
   toast('Saved to GitHub, but the site has not updated yet. Check Vercel.');
 }
@@ -113,6 +115,31 @@ async function imagesFrom(files) {
   return out;
 }
 
+/* ---------- uploads ---------- */
+// Sends every new file once and returns a function that swaps the local files for their addresses
+async function upload(items, slug, say = () => {}) {
+  const EXT = { 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/gif': 'gif', 'image/svg+xml': 'svg', 'image/png': 'png', 'video/mp4': 'mp4', 'video/webm': 'webm' }, media = [], done = new Map(), files = items.flatMap(m => m?.items || [m]).filter(m => m?.blob), total = new Set(files.map(f => f.blob)).size;
+  const send = async (blob, name) => { const path = `content/media/${slug}/${name}.${EXT[blob.type] || 'bin'}`; const { sha } = await gh('/git/blobs', { method: 'POST', body: { content: await b64(blob), encoding: 'base64' } }); media.push({ path, sha }); return '/' + path; };
+  for (const f of files) { if (done.has(f.blob)) continue; say(`Uploading ${done.size + 1} of ${total}`); const id = uid(), u = await send(f.blob, id); done.set(f.blob, { src: u, set: f.small ? [[1200, await send(f.small, id + '-1200')], [f.w, u]] : [] }); }
+  const clean = m => { if (m?.items) return { ...m, items: m.items.map(clean) }; if (!m?.blob) return m; const { blob, small, set, ...r } = m, x = done.get(blob); return { ...r, src: x.src, ...(x.set.length ? { set: x.set } : {}) }; };
+  return { media, clean, send };
+}
+
+/* ---------- the visual site editor ---------- */
+function openEditor() {
+  siteEditor({
+    app, toast, ask, pickFiles, imagesFrom, embedSrc, back: () => home(), updated: () => updated,
+    fresh: () => structuredClone({ ...site, projects }),
+    store: { get: id => store('readonly', s => s.get(id)), put: x => store('readwrite', s => s.put(x)), del: dropDraft },
+    async publish(W, base, say) {
+      say('Checking'); if ((await pull()).updated !== base) throw new Error('The site was published from somewhere else since you opened it. Go back and open the editor again.');
+      const media = [], list = []; for (const p of W.projects) { const u = await upload([p.cover, ...(p.modules || [])], p.slug, say); media.push(...u.media); list.push({ ...p, cover: u.clean(p.cover), modules: (p.modules || []).map(u.clean) }); }
+      const u = await upload([W.photo], 'site', say); media.push(...u.media); const { projects: _, ...rest } = W; rest.photo = u.clean(W.photo) || null; say('Publishing');
+      const stamp = await commit('Edit the site', (l, now) => { l.splice(0, l.length, ...list); now.site = rest; }, media); toast('Published. The site updates in about a minute.'); watchLive(stamp, '/');
+    }
+  });
+}
+
 /* ---------- sign in ---------- */
 const KEY = 'kh-dashboard-key';
 const saved = { get() { try { return localStorage.getItem(KEY) || sessionStorage.getItem(KEY) || ''; } catch { return ''; } }, set(v, keep) { try { (keep ? localStorage : sessionStorage).setItem(KEY, v); } catch { /* stays for this visit */ } }, clear() { try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); } catch { /* nothing saved */ } } };
@@ -136,16 +163,17 @@ function gate(message = '') {
 
 /* ---------- project list ---------- */
 async function home(refresh) {
-  if (refresh) projects = await pull();
+  if (refresh) await load();
   drafts = await allDrafts().catch(() => []);
   const shown = tab === 'drafts' ? drafts : projects.filter(p => tab === 'hidden' ? p.hidden : !p.hidden);
   const n = { published: projects.filter(p => !p.hidden).length, drafts: drafts.length, hidden: projects.filter(p => p.hidden).length };
-  app.innerHTML = `<header class="bar"><a class="nav-logo" href="/"><img class="site-logo" src="/image/logo.png" alt="Khaled Shaaban, website" /></a><div class="grow"></div><a class="quiet hide-s" href="/" target="_blank">View site</a><button class="quiet" id="out">Sign out</button><button class="btn-primary" id="new">New project</button></header>
+  app.innerHTML = `<header class="bar"><a class="nav-logo" href="/"><img class="site-logo" src="/image/logo.png" alt="Khaled Shaaban, website" /></a><div class="grow"></div><a class="quiet hide-s" href="/" target="_blank">View site</a><button class="quiet" id="out">Sign out</button><button class="quiet" id="edit-site">Edit site</button><button class="btn-primary" id="new">New project</button></header>
     <main class="list"><div class="tabs" role="tablist">${[['published', 'Published'], ['drafts', 'Drafts'], ['hidden', 'Hidden']].map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${tab === k}">${l} ${n[k]}</button>`).join('')}</div>
       <div class="cards">${tab === 'published' ? '<button class="new" id="new2">Create a project</button>' : ''}${shown.map(p => card(p)).join('')}</div>
       ${!shown.length && tab !== 'published' ? `<p class="wait">${tab === 'drafts' ? 'No drafts. Drafts are kept in this browser only.' : 'Nothing is hidden.'}</p>` : ''}</main>`;
   $$('.card .thumb img').forEach(i => { const p = shown[+i.dataset.i]; const c = coverOf(p); if (c) i.src = small(c); else i.remove(); });
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; home(); });
+  $('#edit-site').onclick = openEditor;
   $('#out').onclick = () => { saved.clear(); token = ''; gate(); };
   for (const b of $$('#new, #new2')) b.onclick = () => editor({ id: uid(), title: '', modules: [], home: true, year: String(new Date().getFullYear()) });
   $$('.card').forEach(el => {
@@ -213,7 +241,7 @@ function editor(p) {
   function draw() {
     if (!p.modules.length) { sheet.innerHTML = `<div class="empty"><h2>Start building your project</h2>${toolbox()}</div>`; }
     else {
-      sheet.innerHTML = p.modules.map((m, i) => `<div class="mod" data-i="${i}"><div class="mod-tools"><button class="grab" data-do="drag" title="Drag to reorder">Drag</button><button data-do="up"${i ? '' : ' disabled'}>Up</button><button data-do="down"${i < p.modules.length - 1 ? '' : ' disabled'}>Down</button>${m.type === 'image' ? `<select class="look" aria-label="Layout">${[['', 'Automatic layout'], ['full', 'Full width'], ['pair', 'Side by side'], ['stack', 'One large, two small'], ['reel', 'Sideways gallery']].map(([v, l]) => `<option value="${v}"${(m.look || '') === v ? ' selected' : ''}>${l}</option>`).join('')}</select><button data-do="replace">Replace</button>` : ''}<button data-do="remove">Remove</button></div><div class="body"></div></div>`).join('');
+      sheet.innerHTML = p.modules.map((m, i) => `<div class="mod" data-i="${i}"><div class="mod-tools"><button class="grab" data-do="drag" title="Drag to reorder">Drag</button><button data-do="up"${i ? '' : ' disabled'}>Up</button><button data-do="down"${i < p.modules.length - 1 ? '' : ' disabled'}>Down</button>${m.type === 'image' ? `<select class="look" aria-label="Layout">${[['', 'Full width'], ['pair', 'Side by side'], ['stack', 'One large, two small'], ['reel', 'Sideways gallery']].map(([v, l]) => `<option value="${v}"${(m.look || '') === v ? ' selected' : ''}>${l}</option>`).join('')}</select><button data-do="replace">Replace</button>` : ''}<button data-do="remove">Remove</button></div><div class="body"></div></div>`).join('');
       $$('.mod', sheet).forEach((el, i) => {
         const m = p.modules[i], body = $('.body', el);
         if (m.type === 'text') {
@@ -260,7 +288,6 @@ function preview(p) {
   const html = projectPage({ ...p, logo: p.logoBlob ? URL.createObjectURL(p.logoBlob) : p.logo, slug: p.slug || 'preview', title: p.title || 'Untitled', cover: v(p.cover || { src: '/image/og-image.jpg', w: 1200, h: 630 }), modules: p.modules.map(v) }, projects);
   const doc = new DOMParser().parseFromString(html, 'text/html'); d.style.cssText += doc.documentElement.style.cssText + ';background:var(--bg);color:var(--ink)'; d.append(...doc.querySelector('main').children);
   if (p.logoBlob) $$('.draw img', d).forEach(x => { x.src = URL.createObjectURL(p.logoBlob); });
-  if (p.cover && !p.logos) { const c = d.querySelector('.s-full img'); if (p.cover.blob) c.src = src(p.cover); }
   $$('.modules img, .modules video', d).forEach((el, i) => { if (flat[i]?.blob) el.src = src(flat[i]); if (el.tagName === 'VIDEO') el.controls = true; });
   $$('iframe[data-src]', d).forEach(f => { f.src = f.dataset.src; });
   $$('a', d).forEach(a => a.removeAttribute('href'));
@@ -299,14 +326,9 @@ function settings(p, touch, stopTimer) {
     const slug = p.slug || slugify(p.title) || 'project-' + uid();
     b.disabled = true; $('#close', d).disabled = true; stopTimer();
     try {
-      if (!p.slug && (await pull()).some(x => x.slug === slug)) throw new Error('Another project already uses this title. Change the title a little.');
-      const media = [], done = new Map(), files = [p.cover, ...p.modules.flatMap(m => m.items || [m])].filter(m => m.blob);
-      const send = async (blob, name) => { const path = `content/media/${slug}/${name}`; const { sha } = await gh('/git/blobs', { method: 'POST', body: { content: await b64(blob), encoding: 'base64' } }); media.push({ path, sha }); return '/' + path; };
-      const ext = b => ({ 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/gif': 'gif', 'image/svg+xml': 'svg', 'image/png': 'png', 'video/mp4': 'mp4', 'video/webm': 'webm' }[b.type] || 'bin');
-      const total = new Set(files.map(f => f.blob)).size;
-      for (const f of files) { if (done.has(f.blob)) continue; b.textContent = `Uploading ${done.size + 1} of ${total}`; const id = uid(), u = await send(f.blob, `${id}.${ext(f.blob)}`), set = f.small ? [[1200, await send(f.small, `${id}-1200.${ext(f.small)}`)], [f.w, u]] : []; done.set(f.blob, { src: u, set }); }
-      const clean = m => { if (m.items) return { ...m, items: m.items.map(clean) }; if (!m.blob) return m; const { blob, small, ...r } = m; const x = done.get(blob); return { ...r, src: x.src, ...(x.set.length ? { set: x.set } : {}) }; };
-      const { id, saved: _s, logoBlob, ...rest } = p; if (logoBlob) rest.logo = await send(logoBlob, `logo-${uid()}.${ext(logoBlob)}`); const out = { ...rest, slug, title: p.title.trim(), cover: clean(p.cover), modules: p.modules.map(clean) };
+      if (!p.slug && (await pull()).list.some(x => x.slug === slug)) throw new Error('Another project already uses this title. Change the title a little.');
+      const { media, clean, send } = await upload([p.cover, ...p.modules], slug, s => { b.textContent = s; });
+      const { id, saved: _s, logoBlob, ...rest } = p; if (logoBlob) rest.logo = await send(logoBlob, 'logo-' + uid()); const out = { ...rest, slug, title: p.title.trim(), cover: clean(p.cover), modules: p.modules.map(clean) };
       b.textContent = 'Publishing';
       const u = await commit(`${p.slug ? 'Update' : 'Publish'} ${out.title}`, l => { const i = l.findIndex(x => x.slug === slug); if (i >= 0) l[i] = { ...out, hidden: l[i].hidden }; else l.unshift(out); }, media);
       await dropDraft(id).catch(() => {}); d.close(); tab = 'published'; await home(); toast('Published. The site updates in about a minute.'); watchLive(u, '/work/' + slug);
