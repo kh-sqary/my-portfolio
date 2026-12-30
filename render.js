@@ -52,7 +52,7 @@ export const header = `<header class="nav">
     <nav aria-label="Main">
       <ul>
         <li><a href="/#work">Work</a></li>
-        <li><a href="/#approach">Approach</a></li>
+        <li><a href="/#about">About</a></li>
         <li><a href="/#contact">Contact</a></li>
       </ul>
     </nav>
@@ -82,25 +82,23 @@ export function projectPage(p, list) {
   <link rel="icon" type="image/png" href="/image/Favicon.png" />
 </head>
 <body>
-  <div id="cursor"></div>
   ${header}
   <main id="top" class="project-page">
-    <section class="project-top lit">
-      <img class="light" src="/image/light-long.webp" alt="" aria-hidden="true" />
+    <section class="project-top" data-aura="title">
       <h1 class="display" dir="auto">${stop(p.title)}</h1>
       <dl class="facts">
         ${[['Sector', p.sector], ['Place', p.place], ['Year', p.year], ['Scope', p.scope]].filter(x => x[1]).map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}
       </dl>
     </section>
     <figure class="m-img">${img({ ...p.cover, alt: p.cover.alt || p.title }, { eager: true })}</figure>
-    <section class="project-thread">
+    <section class="project-thread" data-aura="text">
       ${strategy(p)}
     </section>
-    <div class="modules">
+    <div class="modules" data-aura="rest">
       ${(p.modules || []).map(m => moduleHTML(m, p.title)).join('\n      ')}
     </div>
     ${p.credit || p.link ? `<div class="credit">${paras(p.credit)}${url(p.link) && p.link ? `<a class="text-link" href="${url(p.link)}" target="_blank" rel="noopener">See it on Behance</a>` : ''}</div>` : ''}
-    ${next && next.slug !== p.slug ? `<a class="next lit" href="/work/${esc(next.slug)}"><img class="light" src="/image/light-soft.webp" alt="" aria-hidden="true" /><span>Next project</span><b class="display">${stop(next.title)}</b></a>` : ''}
+    ${next && next.slug !== p.slug ? `<a class="next" data-aura="end" href="/work/${esc(next.slug)}"><span>Next project</span><b class="display">${stop(next.title)}</b></a>` : ''}
     <div class="contact-foot project-foot">
       <span>Khaled Shaaban, Strategic Brand Designer</span>
       <nav aria-label="Social">
@@ -116,12 +114,16 @@ export function projectPage(p, list) {
 `;
 }
 
-const A = '<!-- projects:start -->', Z = '<!-- projects:end -->';
-export function homePage(html, list) {
-  const a = html.indexOf(A), z = html.indexOf(Z);
-  if (a < 0 || z < a) throw new Error('index.html has lost its project markers');
-  return html.slice(0, a + A.length) + cases(list) + '\n        ' + html.slice(z);
+// The hero line ends with the point of each project in turn
+const low = s => { const t = String(s).replace(/\.\s*$/, ''); return t.charAt(0).toLowerCase() + t.slice(1); };
+export const points = list => ['<span class="on">a point<i>.</i></span>', ...live(list).filter(p => p.point && p.home !== false).slice(0, 6).map(p => `<span data-from="${esc(p.title)}" aria-hidden="true">${esc(low(p.point))}<i>.</i></span>`)].join('');
+
+function fill(html, name, inner) {
+  const A = `<!-- ${name}:start -->`, Z = `<!-- ${name}:end -->`, a = html.indexOf(A), z = html.indexOf(Z);
+  if (a < 0 || z < a) throw new Error('index.html has lost its ' + name + ' markers');
+  return html.slice(0, a + A.length) + inner + html.slice(z);
 }
+export const homePage = (html, list) => fill(fill(html, 'projects', cases(list) + '\n        '), 'points', points(list));
 export const sitemap = list => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${['/', ...live(list).map(p => '/work/' + p.slug)].map(u => `  <url><loc>${esc(SITE + u)}</loc></url>`).join('\n')}

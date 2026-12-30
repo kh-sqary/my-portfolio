@@ -2,7 +2,7 @@ import { projectPage, homePage, sitemap, moduleHTML, embedSrc, esc } from './ren
 
 // Published projects live in this repository. Each publish is one commit, and Vercel rebuilds the site from it.
 // Drafts stay in this browser only, because the repository is public.
-const REPO = 'kh-sqary/my-portfolio', BRANCH = 'main', API = `https://api.github.com/repos/${REPO}`;
+const OWNER = 'kh-sqary', REPO = OWNER + '/my-portfolio', BRANCH = 'main', API = `https://api.github.com/repos/${REPO}`;
 const app = document.getElementById('app');
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 let token = '', projects = [], drafts = [], tab = 'published';
@@ -117,20 +117,20 @@ async function imagesFrom(files) {
 /* ---------- sign in ---------- */
 const KEY = 'kh-dashboard-key';
 const saved = { get() { try { return localStorage.getItem(KEY) || sessionStorage.getItem(KEY) || ''; } catch { return ''; } }, set(v, keep) { try { (keep ? localStorage : sessionStorage).setItem(KEY, v); } catch { /* stays for this visit */ } }, clear() { try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); } catch { /* nothing saved */ } } };
+// GitHub says whose key this is. Any account other than the owner is turned away.
+async function onlyOwner() {
+  let r; try { r = await fetch('https://api.github.com/user', { cache: 'no-store', headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' } }); } catch { throw new GitHubError(0, 'No connection to GitHub. Check your internet and try again.'); }
+  if (!r.ok || (await r.json()).login?.toLowerCase() !== OWNER) throw new GitHubError(401, 'This key does not open the dashboard.');
+}
 function gate(message = '') {
   app.innerHTML = `<section class="gate lit"><img class="light" src="/image/light-long.webp" alt="" />
-    <form><h1>Your projects start here<i style="font-style:normal;color:var(--blue)">.</i></h1>
-      <p>Sign in with a GitHub key that can edit this website and nothing else. You create it once:</p>
-      <ol><li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub, new fine-grained token</a>.</li>
-        <li>Under Repository access, choose Only select repositories, then my-portfolio.</li>
-        <li>Under Permissions, set Contents to Read and write.</li>
-        <li>Generate the token, copy it and paste it here.</li></ol>
-      <label class="field"><span>GitHub key</span><input type="password" id="key" autocomplete="off" required placeholder="github_pat_" /></label>
+    <form><h1>Private<i style="font-style:normal;color:var(--blue)">.</i></h1>
+      <label class="field"><span>Owner key</span><input type="password" id="key" autocomplete="off" required /></label>
       <label class="check"><input type="checkbox" id="keep" /> Remember on this device</label>
-      <p class="err" role="alert">${esc(message)}</p><button class="btn-primary">Sign in</button></form></section>`;
+      <p class="err" role="alert">${esc(message)}</p><button class="btn-primary">Enter</button></form></section>`;
   $('form').onsubmit = async e => {
     e.preventDefault(); const b = $('.btn-primary'); b.disabled = true; $('.err').textContent = ''; token = $('#key').value.trim();
-    try { const r = await gh(''); if (!r.permissions?.push) throw new GitHubError(403, 'This key can read the site but not edit it. Set Contents to Read and write.'); saved.set(token, $('#keep').checked); await home(true); }
+    try { await onlyOwner(); const r = await gh(''); if (!r.permissions?.push) throw new GitHubError(403, 'This key can read the site but not edit it. Set Contents to Read and write.'); saved.set(token, $('#keep').checked); await home(true); }
     catch (x) { token = ''; $('.err').textContent = x.message; b.disabled = false; }
   };
 }
@@ -305,4 +305,4 @@ function settings(p, touch, stopTimer) {
 }
 
 token = saved.get();
-if (token) home(true).catch(e => { if ([401, 403, 404].includes(e.status)) { saved.clear(); token = ''; } gate(e.message); }); else gate();
+if (token) onlyOwner().then(() => home(true)).catch(e => { if ([401, 403, 404].includes(e.status)) { saved.clear(); token = ''; } gate(e.message); }); else gate();
