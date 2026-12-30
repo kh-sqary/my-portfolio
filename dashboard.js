@@ -1,4 +1,4 @@
-import { projectPage, homePage, sitemap, moduleHTML, embedSrc, esc } from './render.js';
+import { pages, projectPage, moduleHTML, embedSrc, esc } from './render.js';
 
 // Published projects live in this repository. Each publish is one commit, and Vercel rebuilds the site from it.
 // Drafts stay in this browser only, because the repository is public.
@@ -61,18 +61,17 @@ async function pull(sha) { return JSON.parse(await readFile('content/projects.js
 async function commit(message, change, media = [], removed = null) {
   for (let attempt = 0; ; attempt++) {
     const sha = await head();
-    const [list, home, base] = await Promise.all([pull(sha), readFile('index.html', sha), gh(`/git/commits/${sha}`)]);
+    const [list, base] = await Promise.all([pull(sha), gh(`/git/commits/${sha}`)]);
     change(list);
     const updated = Date.now(), text = (path, content) => ({ path, mode: '100644', type: 'blob', content });
     const tree = [
       ...media.map(m => ({ path: m.path, mode: '100644', type: 'blob', sha: m.sha })),
-      ...list.map(p => text(`work/${p.slug}.html`, projectPage(p, list))),
       text('content/projects.json', JSON.stringify({ updated, projects: list }, null, 1)),
-      text('index.html', homePage(home, list)), text('sitemap.xml', sitemap(list))
+      ...pages(list).map(([path, content]) => text(path, content))
     ];
     if (removed) {
       const all = await gh(`/git/trees/${base.tree.sha}?recursive=1`);
-      for (const f of all.tree) if (f.type === 'blob' && (f.path === `work/${removed}.html` || f.path.startsWith(`content/media/${removed}/`))) tree.push({ path: f.path, mode: '100644', type: 'blob', sha: null });
+      for (const f of all.tree) if (f.type === 'blob' && (f.path === `work/${removed}.html` || f.path === `ar/work/${removed}.html` || f.path.startsWith(`content/media/${removed}/`))) tree.push({ path: f.path, mode: '100644', type: 'blob', sha: null });
     }
     const t = await gh('/git/trees', { method: 'POST', body: { base_tree: base.tree.sha, tree } });
     const c = await gh('/git/commits', { method: 'POST', body: { message, tree: t.sha, parents: [sha] } });
@@ -186,9 +185,10 @@ const ICON = {
   grid: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="16"/><rect x="14" y="4" width="7" height="7"/><rect x="14" y="14" width="7" height="6"/></svg>',
   text: '<svg viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></svg>',
   video: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m10 9 5 3-5 3z"/></svg>',
+  palette: '<svg viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16 4h4v16h-4z"/></svg>',
   embed: '<svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>'
 };
-const toolbox = () => `<div class="tools">${[['image', 'Image'], ['grid', 'Photo grid'], ['text', 'Text'], ['video', 'Video file'], ['embed', 'Embed']].map(([k, l]) => `<button type="button" data-add="${k}">${ICON[k]}${l}</button>`).join('')}</div>`;
+const toolbox = () => `<div class="tools">${[['image', 'Image'], ['grid', 'Photo grid'], ['text', 'Text'], ['video', 'Video file'], ['embed', 'Embed'], ['palette', 'Colours']].map(([k, l]) => `<button type="button" data-add="${k}">${ICON[k]}${l}</button>`).join('')}</div>`;
 
 function editor(p) {
   let timer, dirty = false;
@@ -206,19 +206,23 @@ function editor(p) {
     if (kind === 'image') { const l = await imagesFrom(await pickFiles('image/*')); if (l.length) { add(l); toast(l.length === 1 ? 'Image added.' : `${l.length} images added.`); } }
     if (kind === 'grid') { const f = await pickFiles('image/*'); if (!f.length) return; const l = await imagesFrom(f); if (l.length < 2) return toast('A photo grid needs two images or more.'); add([{ type: 'grid', items: l }]); toast('Photo grid added.'); }
     if (kind === 'text') { add([{ type: 'text', title: '', body: '' }]); $('.mod:last-child input')?.focus(); }
+    if (kind === 'palette') add([{ type: 'palette', colors: [{ hex: '#2A6EF5', name: 'Main', name_ar: 'الأساسي', w: 2 }, { hex: '#070709', name: 'Dark', name_ar: 'الداكن', w: 1 }] }]);
     if (kind === 'video') { const [f] = await pickFiles('video/mp4,video/webm', false); if (!f) return; if (f.size > 30e6) return toast('Keep video files under 30 MB. For longer films, use Embed with Vimeo or YouTube.'); add([{ type: 'video', blob: f }]); }
     if (kind === 'embed') { const u = await ask({ title: 'Paste a Vimeo or YouTube link', input: 'https://vimeo.com/', ok: 'Add film' }); if (!u) return; if (!embedSrc(u)) return toast('That link is not from Vimeo or YouTube.'); add([{ type: 'embed', url: u }]); }
   }
   function draw() {
     if (!p.modules.length) { sheet.innerHTML = `<div class="empty"><h2>Start building your project</h2>${toolbox()}</div>`; }
     else {
-      sheet.innerHTML = p.modules.map((m, i) => `<div class="mod" data-i="${i}"><div class="mod-tools"><button class="grab" data-do="drag" title="Drag to reorder">Drag</button><button data-do="up"${i ? '' : ' disabled'}>Up</button><button data-do="down"${i < p.modules.length - 1 ? '' : ' disabled'}>Down</button>${m.type === 'image' ? '<button data-do="replace">Replace</button>' : ''}<button data-do="remove">Remove</button></div><div class="body"></div></div>`).join('');
+      sheet.innerHTML = p.modules.map((m, i) => `<div class="mod" data-i="${i}"><div class="mod-tools"><button class="grab" data-do="drag" title="Drag to reorder">Drag</button><button data-do="up"${i ? '' : ' disabled'}>Up</button><button data-do="down"${i < p.modules.length - 1 ? '' : ' disabled'}>Down</button>${m.type === 'image' ? `<select class="look" aria-label="Motion">${[['', 'Automatic motion'], ['zoom', 'Opening shape'], ['full', 'Full width'], ['pair', 'Pair'], ['stack', 'Stacked cards'], ['reel', 'Sideways reel']].map(([v, l]) => `<option value="${v}"${(m.look || '') === v ? ' selected' : ''}>${l}</option>`).join('')}</select><button data-do="replace">Replace</button>` : ''}<button data-do="remove">Remove</button></div><div class="body"></div></div>`).join('');
       $$('.mod', sheet).forEach((el, i) => {
         const m = p.modules[i], body = $('.body', el);
         if (m.type === 'text') {
-          body.className = 'mod-text'; body.innerHTML = '<input type="text" dir="auto" placeholder="Heading" aria-label="Heading" /><textarea dir="auto" rows="5" placeholder="Write here. Leave an empty line to start a new paragraph." aria-label="Text"></textarea>';
-          const [a, b] = body.children; a.value = m.title || ''; b.value = m.body || ''; const grow = () => { b.style.height = 'auto'; b.style.height = b.scrollHeight + 4 + 'px'; };
-          a.oninput = () => { m.title = a.value; touch(); }; b.oninput = () => { m.body = b.value; grow(); touch(); }; requestAnimationFrame(grow);
+          body.className = 'mod-text two'; body.innerHTML = [['title', 'body', 'ltr', 'Heading', 'Write here. Leave an empty line to start a new paragraph.'], ['title_ar', 'body_ar', 'rtl', 'العنوان', 'اكتب هنا. اترك سطرًا فارغًا لبداية فقرة جديدة.']].map(([a, b, dir, x, y]) => `<div class="field"><input type="text" dir="${dir}" data-f="${a}" placeholder="${x}" aria-label="${x}" /><textarea dir="${dir}" rows="5" data-f="${b}" placeholder="${y}" aria-label="${y}"></textarea></div>`).join('');
+          $$('[data-f]', body).forEach(x => { x.value = m[x.dataset.f] || ''; const grow = () => { if (x.rows) { x.style.height = 'auto'; x.style.height = x.scrollHeight + 4 + 'px'; } }; x.oninput = () => { m[x.dataset.f] = x.value; grow(); touch(); }; requestAnimationFrame(grow); });
+        } else if (m.type === 'palette') {
+          body.className = 'mod-text'; body.innerHTML = '<div class="field"><span>Colours, one per line: code, English name, Arabic name</span><textarea rows="5" dir="ltr"></textarea></div><div class="chips"></div>'; const x = $('textarea', body), chips = () => $('.chips', body).replaceChildren(...m.colors.map(c => { const s = document.createElement('i'); s.style.background = c.hex; return s; }));
+          x.value = m.colors.map(c => [c.hex, c.name, c.name_ar].filter(Boolean).join(', ')).join('\n'); chips();
+          x.oninput = () => { m.colors = x.value.split('\n').map(l => l.split(/[,،]/).map(s => s.trim())).filter(a => /^#[0-9a-f]{6}$/i.test(a[0])).map(([hex, name = '', name_ar = ''], i) => ({ hex, name, name_ar, w: i ? 1.5 : 2.5 })); chips(); touch(); };
         } else if (m.type === 'image') {
           const im = new Image(); im.src = src(m); im.alt = m.alt || ''; im.loading = 'lazy'; im.width = m.w; im.height = m.h;
           const alt = document.createElement('input'); alt.type = 'text'; alt.className = 'alt'; alt.dir = 'auto'; alt.placeholder = 'Describe this image'; alt.value = m.alt || ''; alt.setAttribute('aria-label', 'Image description'); alt.oninput = () => { m.alt = alt.value; touch(); };
@@ -227,12 +231,14 @@ function editor(p) {
         else if (m.type === 'video') { const v = document.createElement('video'); v.src = src(m); v.controls = true; body.append(v); }
         else body.innerHTML = moduleHTML(m, p.title);
         if (m.type === 'grid') $$('img', body).forEach((im, k) => { im.src = src(m.items[k]); });
+        const look = $('.look', el); if (look) look.onchange = () => { if (look.value) m.look = look.value; else delete m.look; touch(); };
+        $$('iframe[data-src]', body).forEach(f => { f.src = f.dataset.src.replace(/(autoplay|background)=1/g, '$1=0'); });
         const move = to => { p.modules.splice(to, 0, p.modules.splice(i, 1)[0]); touch(); draw(); };
         $$('[data-do]', el).forEach(b => b.onclick = async () => {
           const k = b.dataset.do;
           if (k === 'up') move(i - 1); if (k === 'down') move(i + 1);
           if (k === 'remove') { const [gone] = p.modules.splice(i, 1); touch(); draw(); toast('Removed.'); const t = $('#toast'), u = document.createElement('button'); u.textContent = 'Undo'; u.style.cssText = 'margin-left:.7rem;color:#1c55cc;font-weight:700'; u.onclick = () => { p.modules.splice(i, 0, gone); touch(); draw(); t.classList.remove('on'); }; t.append(u); }
-          if (k === 'replace') { const [n] = await imagesFrom(await pickFiles('image/*', false)); if (n) { n.alt = m.alt; p.modules[i] = n; touch(); draw(); toast('Image replaced.'); } }
+          if (k === 'replace') { const [n] = await imagesFrom(await pickFiles('image/*', false)); if (n) { n.alt = m.alt; if (m.look) n.look = m.look; p.modules[i] = n; touch(); draw(); toast('Image replaced.'); } }
         });
         sortable(el, '.sheet', '.mod', (from, to) => { p.modules.splice(to, 0, p.modules.splice(from, 1)[0]); touch(); draw(); }, $('.grab', el));
       });
@@ -251,10 +257,12 @@ function preview(p) {
   const v = m => m.items ? { ...m, items: m.items.map(v) } : m.blob ? { ...m, src: '#', set: [] } : m;
   const flat = p.modules.flatMap(m => m.items || (m.type === 'image' || m.type === 'video' ? [m] : []));
   const d = document.createElement('dialog'); d.style.cssText = 'width:100vw;height:100vh;max-width:none;max-height:none;border:0;border-radius:0;background:#070709';
-  const html = projectPage({ ...p, slug: p.slug || 'preview', title: p.title || 'Untitled', cover: v(p.cover || { src: '/image/og-image.jpg', w: 1200, h: 630 }), modules: p.modules.map(v) }, projects);
-  const doc = new DOMParser().parseFromString(html, 'text/html'); d.append(...doc.querySelector('main').children);
-  if (p.cover) { const c = d.querySelector('.m-img img'); c.src = src(p.cover); }
-  $$('.modules .m-img > img, .modules .m-img > video, .modules .m-grid > img', d).forEach((el, i) => { if (flat[i]?.blob) el.src = src(flat[i]); });
+  const html = projectPage({ ...p, logo: p.logoBlob ? URL.createObjectURL(p.logoBlob) : p.logo, slug: p.slug || 'preview', title: p.title || 'Untitled', cover: v(p.cover || { src: '/image/og-image.jpg', w: 1200, h: 630 }), modules: p.modules.map(v) }, projects);
+  const doc = new DOMParser().parseFromString(html, 'text/html'); d.style.cssText += doc.documentElement.style.cssText + ';background:var(--bg);color:var(--ink)'; d.append(...doc.querySelector('main').children);
+  if (p.logoBlob) $$('.draw img', d).forEach(x => { x.src = URL.createObjectURL(p.logoBlob); });
+  if (p.cover && !p.logos) { const c = d.querySelector('.s-zoom img'); if (p.cover.blob) c.src = src(p.cover); }
+  $$('.modules img, .modules video', d).forEach((el, i) => { if (flat[i]?.blob) el.src = src(flat[i]); if (el.tagName === 'VIDEO') el.controls = true; });
+  $$('iframe[data-src]', d).forEach(f => { f.src = f.dataset.src; });
   $$('a', d).forEach(a => a.removeAttribute('href'));
   const x = document.createElement('button'); x.className = 'btn-primary'; x.textContent = 'Close preview'; x.style.cssText = 'position:fixed;top:1rem;right:1.4rem;z-index:5'; x.onclick = () => d.close(); d.append(x);
   d.onclose = () => d.remove(); document.body.append(d); d.classList.add('project-page'); d.showModal(); d.scrollTop = 0;
@@ -264,17 +272,19 @@ function preview(p) {
 function settings(p, touch, stopTimer) {
   const d = document.createElement('dialog');
   const F = (k, l, hint, area, ph = '') => `<label class="field"><span>${l}</span>${area ? `<textarea dir="auto" rows="${area}" data-k="${k}" placeholder="${esc(ph)}"></textarea>` : `<input type="text" dir="auto" data-k="${k}" placeholder="${esc(ph)}" />`}${hint ? `<small>${hint}</small>` : ''}</label>`;
+  const B = (k, l, hint, area) => `<div class="two">${F(k, l, hint, area)}${F(k + '_ar', { title: 'اسم المشروع', problem: 'المشكلة', point: 'النقطة', form: 'الشكل', sector: 'المجال', place: 'المكان', scope: 'نطاق العمل', summary: 'وصف قصير', credit: 'شكر وتقدير' }[k], '', area)}</div>`;
   d.innerHTML = `<div class="set"><div class="cover"><b>Cover</b><div class="thumb"><img alt="" /></div><button class="quiet" id="up">Upload a cover</button><div class="pick"></div></div>
-    <div class="set-main">${F('title', 'Project title', '')}
-      ${F('problem', 'The problem', 'What was wrong in the market before this brand?', 2)}
-      ${F('point', 'The point', 'The one idea everything leads back to. Three or four words, it appears large on the site.')}
-      ${F('form', 'The form', 'How the design carries that idea.', 2)}
-      <div class="two">${F('sector', 'Sector', '', 0, 'Real estate')}${F('place', 'Place', '', 0, 'Cairo')}${F('year', 'Year', '')}${F('scope', 'Scope', '', 0, 'Brand strategy, visual identity')}</div>
-      ${F('summary', 'Short description', 'Shown in Google and when the link is shared.', 2)}${F('credit', 'Credits and recognition', '', 2)}${F('link', 'Behance link', '')}
+    <div class="set-main">${B('title', 'Project title', '')}${B('problem', 'The problem', 'What was wrong in the market before this brand?', 2)}${B('point', 'The point', 'The one idea everything leads back to. Three or four words, it appears large on the site.')}${B('form', 'The form', 'How the design carries that idea.', 2)}
+      ${B('sector', 'Sector', '')}${B('place', 'Place', '')}${B('scope', 'Scope', '')}<div class="two">${F('year', 'Year', '')}${F('link', 'Behance link', '')}</div>
+      ${B('summary', 'Short description', 'Shown in Google and when the link is shared.', 2)}${B('credit', 'Credits and recognition', '', 2)}
+      <div class="field"><span>Brand look</span><div class="swatches">${[['bg', 'Background', '#070709'], ['mid', 'Light 1', '#10306f'], ['hi', 'Light 2', '#2560d8'], ['accent', 'Accent', '#2a6ef5'], ['ink', 'Text', '#ffffff']].map(([k, l, v]) => `<label><input type="color" data-t="${k}" value="${esc(p.theme?.[k] || v)}" />${l}</label>`).join('')}</div><small>The page and its moving light take these colours.</small></div>
+      <div class="two"><label class="field"><span>How images open</span><select data-t="motion">${[['open', 'Soft frame'], ['rhomb', 'Diamond, like a pen dot'], ['shade', 'Light sweep'], ['slats', 'Rising floors'], ['star', 'Spark']].map(([v, l]) => `<option value="${v}"${p.theme?.motion === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label><div class="field"><span>Logo, drawn at the start</span><button type="button" class="quiet" id="logo">${p.logo || p.logoBlob ? 'Replace logo' : 'Upload SVG or PNG'}</button><small>An SVG draws itself line by line.</small></div></div>
       <label class="check"><input type="checkbox" id="onhome" /> Show on the home page</label></div></div>
     <div class="set-foot"><p class="err" role="alert"></p><button class="quiet" id="close">Keep editing</button><button class="btn-primary" id="pub">${p.slug ? 'Publish changes' : 'Publish'}</button></div>`;
   document.body.append(d); d.showModal(); d.onclose = () => d.remove();
   $$('[data-k]', d).forEach(i => { i.value = p[i.dataset.k] || ''; i.oninput = () => { p[i.dataset.k] = i.value; if (i.dataset.k === 'title') $('#name').textContent = i.value || 'Untitled'; touch(); }; });
+  $$('[data-t]', d).forEach(i => { i.onchange = i.oninput = () => { p.theme = { ...p.theme, [i.dataset.t]: i.value }; touch(); }; });
+  $('#logo', d).onclick = async () => { const [f] = await pickFiles('image/svg+xml,image/png', false); if (f) { p.logoBlob = f; $('#logo', d).textContent = 'Logo ready'; touch(); } };
   $('#onhome', d).checked = p.home !== false; $('#onhome', d).onchange = e => { p.home = e.target.checked; touch(); };
   const pics = p.modules.flatMap(m => m.type === 'image' ? [m] : m.items || []);
   const same = (a, b) => a && b && (a.blob ? a.blob === b.blob : a.src === b.src);
@@ -292,11 +302,11 @@ function settings(p, touch, stopTimer) {
       if (!p.slug && (await pull()).some(x => x.slug === slug)) throw new Error('Another project already uses this title. Change the title a little.');
       const media = [], done = new Map(), files = [p.cover, ...p.modules.flatMap(m => m.items || [m])].filter(m => m.blob);
       const send = async (blob, name) => { const path = `content/media/${slug}/${name}`; const { sha } = await gh('/git/blobs', { method: 'POST', body: { content: await b64(blob), encoding: 'base64' } }); media.push({ path, sha }); return '/' + path; };
-      const ext = b => ({ 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/gif': 'gif', 'video/mp4': 'mp4', 'video/webm': 'webm' }[b.type] || 'bin');
+      const ext = b => ({ 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/gif': 'gif', 'image/svg+xml': 'svg', 'image/png': 'png', 'video/mp4': 'mp4', 'video/webm': 'webm' }[b.type] || 'bin');
       const total = new Set(files.map(f => f.blob)).size;
       for (const f of files) { if (done.has(f.blob)) continue; b.textContent = `Uploading ${done.size + 1} of ${total}`; const id = uid(), u = await send(f.blob, `${id}.${ext(f.blob)}`), set = f.small ? [[1200, await send(f.small, `${id}-1200.${ext(f.small)}`)], [f.w, u]] : []; done.set(f.blob, { src: u, set }); }
       const clean = m => { if (m.items) return { ...m, items: m.items.map(clean) }; if (!m.blob) return m; const { blob, small, ...r } = m; const x = done.get(blob); return { ...r, src: x.src, ...(x.set.length ? { set: x.set } : {}) }; };
-      const { id, saved: _s, ...rest } = p; const out = { ...rest, slug, title: p.title.trim(), cover: clean(p.cover), modules: p.modules.map(clean) };
+      const { id, saved: _s, logoBlob, ...rest } = p; if (logoBlob) rest.logo = await send(logoBlob, `logo-${uid()}.${ext(logoBlob)}`); const out = { ...rest, slug, title: p.title.trim(), cover: clean(p.cover), modules: p.modules.map(clean) };
       b.textContent = 'Publishing';
       const u = await commit(`${p.slug ? 'Update' : 'Publish'} ${out.title}`, l => { const i = l.findIndex(x => x.slug === slug); if (i >= 0) l[i] = { ...out, hidden: l[i].hidden }; else l.unshift(out); }, media);
       await dropDraft(id).catch(() => {}); d.close(); tab = 'published'; await home(); toast('Published. The site updates in about a minute.'); watchLive(u, '/work/' + slug);

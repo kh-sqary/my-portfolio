@@ -1,5 +1,5 @@
 {
- "updated": 1798669170978,
+ "updated": 1798670784616,
  "projects": [
   {
    "slug": "ateeq",
@@ -8,6 +8,30 @@
    "place": "Cairo",
    "year": "2026",
    "scope": "Brand strategy, visual identity, packaging, digital",
+   "summary": "A contemporary Arabic brand identity for a Cairo house of precious gemstones, built on reviving heritage.",
+   "problem": "Treated stones, unproven claims and stores that all look alike. The gemstone market has a crisis of trust before a crisis of beauty.",
+   "point": "Reviving heritage",
+   "form": "A custom Arabic logotype drawn from the Mamluk thuluth carved into Cairo’s old buildings, with a palette taken from the stones themselves.",
+   "link": "https://www.behance.net/gallery/260133633/Ateeq-Arabic-Brand-Identity-Cairo-Gemstone-House",
+   "credit": "Selected by World Brand Design Society. Third place, mntblu.\n\nThe strategy, logotype and all layouts are the designer’s own work. AI image tools were used only for the photographic scenes.",
+   "title_ar": "عتيق",
+   "logo": "/logos/ateeq.svg",
+   "theme": {
+    "bg": "#041d1b",
+    "mid": "#0c4a41",
+    "hi": "#4f8a74",
+    "accent": "#c4a874",
+    "ink": "#f1ece2",
+    "motion": "rhomb"
+   },
+   "sector_ar": "أحجار كريمة",
+   "place_ar": "القاهرة",
+   "scope_ar": "استراتيجية العلامة، الهوية البصرية، التغليف، الواجهات الرقمية",
+   "summary_ar": "هوية عربية معاصرة لبيت أحجار كريمة في القاهرة، مبنية على إحياء الإرث.",
+   "problem_ar": "أحجار معالجة، وادعاءات غير مثبتة، ومتاجر متشابهة. سوق الأحجار الكريمة يعاني أزمة ثقة قبل أن تكون أزمة جمال.",
+   "point_ar": "إحياء الإرث",
+   "form_ar": "شعار عربي مرسوم من خط الثلث المملوكي المنقوش على عمائر القاهرة القديمة، ولوحة ألوان مأخوذة من الأحجار نفسها.",
+   "credit_ar": "مختار من World Brand Design Society، والمركز الثالث في mntblu.\n\nالاستراتيجية والشعار وكل التصميمات من عمل المصمم. استُخدمت أدوات الذكاء الاصطناعي في مشاهد التصوير فقط.",
    "cover": {
     "src": "/content/media/ateeq/a8b03e.webp",
     "w": 1920,
@@ -24,110 +48,13 @@
     ],
     "alt": "Emerald ring boxes with the Ateeq logotype"
    },
-   "summary": "A contemporary Arabic brand identity for a Cairo house of precious gemstones, built on reviving heritage.",
-   "problem": "Treated stones, unproven claims and stores that all look alike. The gemstone market has a crisis of trust before a crisis of beauty.",
-   "point": "Reviving heritage",
-   "form": "A custom Arabic logotype drawn from the Mamluk thuluth carved into Cairo’s old buildings, with a palette taken from the stones themselves.",
-   "link": "https://www.behance.net/gallery/260133633/Ateeq-Arabic-Brand-Identity-Cairo-Gemstone-House",
-   "credit": "Selected by World Brand Design Society. Third place, mntblu.\n\nThe strategy, logotype and all layouts are the designer’s own work. AI image tools were used only for the photographic scenes.",
    "modules": [
-    {
-     "type": "image",
-     "src": "/content/media/ateeq/cc57e7.webp",
-     "w": 1920,
-     "h": 1080,
-     "set": [
-      [
-       1200,
-       "/content/media/ateeq/cc57e7-1200.webp"
-      ],
-      [
-       1920,
-       "/content/media/ateeq/cc57e7.webp"
-      ]
-     ],
-     "alt": "Raw emerald and gemstones in window light"
-    },
-    {
-     "type": "image",
-     "src": "/content/media/ateeq/e24874.webp",
-     "w": 3840,
-     "h": 2160,
-     "set": [
-      [
-       1200,
-       "/content/media/ateeq/e24874-1200.webp"
-      ],
-      [
-       1920,
-       "/content/media/ateeq/e24874-1920.webp"
-      ],
-      [
-       3840,
-       "/content/media/ateeq/e24874.webp"
-      ]
-     ],
-     "alt": "Ateeq logotype in emerald on ivory"
-    },
     {
      "type": "text",
      "title": "Who it had to convince",
-     "body": "Three audiences shaped the direction: experienced collectors who need proof of origin, business owners looking for rare pieces, and gift buyers who want something meaningful without feeling lost. All three needed the same thing, which was confidence.\n\nSo Ateeq was positioned as a house of expertise that sells through knowledge, transparency and certification, not a store that sells sparkle."
-    },
-    {
-     "type": "image",
-     "src": "/content/media/ateeq/1be83f.webp",
-     "w": 1920,
-     "h": 1072,
-     "set": [
-      [
-       1200,
-       "/content/media/ateeq/1be83f-1200.webp"
-      ],
-      [
-       1920,
-       "/content/media/ateeq/1be83f.webp"
-      ]
-     ],
-     "alt": "A gem expert at his workbench"
-    },
-    {
-     "type": "image",
-     "src": "/content/media/ateeq/2eae1e.webp",
-     "w": 3840,
-     "h": 2160,
-     "set": [
-      [
-       1200,
-       "/content/media/ateeq/2eae1e-1200.webp"
-      ],
-      [
-       1920,
-       "/content/media/ateeq/2eae1e-1920.webp"
-      ],
-      [
-       3840,
-       "/content/media/ateeq/2eae1e.webp"
-      ]
-     ],
-     "alt": "Ateeq logotype in ivory on emerald"
-    },
-    {
-     "type": "image",
-     "src": "/content/media/ateeq/6551c5.webp",
-     "w": 1920,
-     "h": 1072,
-     "set": [
-      [
-       1200,
-       "/content/media/ateeq/6551c5-1200.webp"
-      ],
-      [
-       1920,
-       "/content/media/ateeq/6551c5.webp"
-      ]
-     ],
-     "alt": "Gemstone misbaha with the Ain mark"
+     "body": "Three audiences shaped the direction: experienced collectors who need proof of origin, business owners looking for rare pieces, and gift buyers who want something meaningful without feeling lost. All three needed the same thing, which was confidence.\n\nSo Ateeq was positioned as a house of expertise that sells through knowledge, transparency and certification, not a store that sells sparkle.",
+     "title_ar": "من الذي يجب أن يقتنع؟",
+     "body_ar": "ثلاثة جماهير رسمت الاتجاه: جامعون خبراء يريدون إثبات الأصل، وأصحاب أعمال يبحثون عن قطع نادرة، ومن يشترون هدية لها معنى دون أن يتوهوا. الثلاثة احتاجوا الشيء نفسه: الثقة.\n\nلذلك تقدّم عتيق نفسها بيتَ خبرة يبيع بالمعرفة والشفافية والتوثيق، لا متجرًا يبيع البريق."
     },
     {
      "type": "image",
@@ -148,7 +75,93 @@
        "/content/media/ateeq/646709.webp"
       ]
      ],
-     "alt": "Mamluk carving, old stone and minarets of Cairo"
+     "alt": "Mamluk carving, old stone and minarets of Cairo",
+     "look": "pair"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/ateeq/1be83f.webp",
+     "w": 1920,
+     "h": 1072,
+     "set": [
+      [
+       1200,
+       "/content/media/ateeq/1be83f-1200.webp"
+      ],
+      [
+       1920,
+       "/content/media/ateeq/1be83f.webp"
+      ]
+     ],
+     "alt": "A gem expert at his workbench",
+     "look": "pair"
+    },
+    {
+     "type": "video",
+     "src": "/content/media/ateeq/film-logo.mp4",
+     "poster": "/content/media/ateeq/film-logo-poster.webp",
+     "title": "Ateeq logo motion",
+     "title_ar": "حركة شعار عتيق"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/ateeq/cc57e7.webp",
+     "w": 1920,
+     "h": 1080,
+     "set": [
+      [
+       1200,
+       "/content/media/ateeq/cc57e7-1200.webp"
+      ],
+      [
+       1920,
+       "/content/media/ateeq/cc57e7.webp"
+      ]
+     ],
+     "alt": "Raw emerald and gemstones in window light",
+     "look": "zoom"
+    },
+    {
+     "type": "palette",
+     "colors": [
+      {
+       "hex": "#062D2A",
+       "name": "Deep Emerald",
+       "name_ar": "زمردي عميق",
+       "w": 3
+      },
+      {
+       "hex": "#597B6A",
+       "name": "Jade Sage",
+       "name_ar": "أخضر حجري",
+       "w": 2
+      },
+      {
+       "hex": "#DED7CD",
+       "name": "Moonstone Ivory",
+       "name_ar": "عاجي حجر القمر",
+       "w": 2
+      },
+      {
+       "hex": "#958665",
+       "name": "Champagne Bronze",
+       "name_ar": "برونزي عتيق",
+       "w": 1.4
+      },
+      {
+       "hex": "#5A2630",
+       "name": "Rhodolite Burgundy",
+       "name_ar": "بورجندي",
+       "w": 1.2
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "title": "Colour from the stones",
+     "body": "Values such as authenticity, knowledge and transparency had to become a visual language without the usual sparkle. Deep emerald brings stability, stone green adds calm, warm ivory leaves room to breathe, burgundy adds a touch of luxury and antique bronze carries the details.",
+     "title_ar": "ألوان من الأحجار",
+     "body_ar": "كان على قيم مثل الأصالة والمعرفة والشفافية أن تصبح لغة بصرية بعيدة عن البريق المعتاد. الزمردي العميق يمنح الثبات، والأخضر الحجري يضيف هدوءًا، والعاجي يترك مساحة للتنفّس، والبورجندي لمسة فخامة، والبرونزي يُبرز التفاصيل."
     },
     {
      "type": "image",
@@ -165,12 +178,8 @@
        "/content/media/ateeq/0437d9.webp"
       ]
      ],
-     "alt": "Colour palette shown as labelled gemstones"
-    },
-    {
-     "type": "text",
-     "title": "Colour from the stones",
-     "body": "Values such as authenticity, knowledge and transparency had to become a visual language without the usual sparkle. Deep emerald brings stability, stone green adds calm, warm ivory leaves room to breathe, burgundy adds a touch of luxury and antique bronze carries the details."
+     "alt": "Colour palette shown as labelled gemstones",
+     "look": "full"
     },
     {
      "type": "image",
@@ -187,7 +196,8 @@
        "/content/media/ateeq/e860d9.webp"
       ]
      ],
-     "alt": "Velvet pouches with the logotype"
+     "alt": "Velvet pouches with the logotype",
+     "look": "stack"
     },
     {
      "type": "image",
@@ -204,12 +214,8 @@
        "/content/media/ateeq/774ef1.webp"
       ]
      ],
-     "alt": "Velvet ring box opened by hand"
-    },
-    {
-     "type": "embed",
-     "url": "https://vimeo.com/1256341544",
-     "title": "Ateeq logo motion"
+     "alt": "Velvet ring box opened by hand",
+     "look": "stack"
     },
     {
      "type": "image",
@@ -226,7 +232,185 @@
        "/content/media/ateeq/6c8f98.webp"
       ]
      ],
-     "alt": "Gemstone certificate and tag"
+     "alt": "Gemstone certificate and tag",
+     "look": "stack"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/ateeq/2ab44a.webp",
+     "w": 1920,
+     "h": 1072,
+     "set": [
+      [
+       1200,
+       "/content/media/ateeq/2ab44a-1200.webp"
+      ],
+      [
+       1920,
+       "/content/media/ateeq/2ab44a.webp"
+      ]
+     ],
+     "alt": "Shopping bag on a carved wooden door",
+     "look": "stack"
+    },
+    {
+     "type": "video",
+     "src": "/content/media/ateeq/film-icons.mp4",
+     "poster": "/content/media/ateeq/film-icons-poster.webp",
+     "title": "Ateeq icons in motion",
+     "title_ar": "أيقونات عتيق"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/ateeq/fd0a79.webp",
+     "w": 1920,
+     "h": 1072,
+     "set": [
+      [
+       1200,
+       "/content/media/ateeq/fd0a79-1200.webp"
+      ],
+      [
+       1920,
+       "/content/media/ateeq/fd0a79.webp"
+      ]
+     ],
+     "alt": "Gift box with wax seal",
+     "look": "reel"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/ateeq/d5a665.webp",
+     "w": 1920,
+     "h": 1080,
+     "set": [
+      [
+       1200,
+       "/content/media/ateeq/d5a665-1200.webp"
+      ],
+      [
+       1920,
+       "/content/media/ateeq/d5a665.webp"
+      ]
+     ],
+     "alt": "Business cards",
+     "look": "reel"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/ateeq/6551c5.webp",
+     "w": 1920,
+     "h": 1072,
+     "set": [
+      [
+       1200,
+       "/content/media/ateeq/6551c5-1200.webp"
+      ],
+      [
+       1920,
+       "/content/media/ateeq/6551c5.webp"
+      ]
+     ],
+     "alt": "Gemstone misbaha with the Ain mark",
+     "look": "reel"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/ateeq/c626c5.webp",
+     "w": 1920,
+     "h": 1072,
+     "set": [
+      [
+       1200,
+       "/content/media/ateeq/c626c5-1200.webp"
+      ],
+      [
+       1920,
+       "/content/media/ateeq/c626c5.webp"
+      ]
+     ],
+     "alt": "Ring box and wrapped gift",
+     "look": "reel"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/ateeq/d3c595.webp",
+     "w": 1920,
+     "h": 1072,
+     "set": [
+      [
+       1200,
+       "/content/media/ateeq/d3c595-1200.webp"
+      ],
+      [
+       1920,
+       "/content/media/ateeq/d3c595.webp"
+      ]
+     ],
+     "alt": "Jeweller’s display tray",
+     "look": "reel"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/ateeq/ad633b.webp",
+     "w": 1920,
+     "h": 1072,
+     "set": [
+      [
+       1200,
+       "/content/media/ateeq/ad633b-1200.webp"
+      ],
+      [
+       1920,
+       "/content/media/ateeq/ad633b.webp"
+      ]
+     ],
+     "alt": "Thank you card with wax seal",
+     "look": "reel"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/ateeq/e24874.webp",
+     "w": 3840,
+     "h": 2160,
+     "set": [
+      [
+       1200,
+       "/content/media/ateeq/e24874-1200.webp"
+      ],
+      [
+       1920,
+       "/content/media/ateeq/e24874-1920.webp"
+      ],
+      [
+       3840,
+       "/content/media/ateeq/e24874.webp"
+      ]
+     ],
+     "alt": "Ateeq logotype in emerald on ivory",
+     "look": "pair"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/ateeq/2eae1e.webp",
+     "w": 3840,
+     "h": 2160,
+     "set": [
+      [
+       1200,
+       "/content/media/ateeq/2eae1e-1200.webp"
+      ],
+      [
+       1920,
+       "/content/media/ateeq/2eae1e-1920.webp"
+      ],
+      [
+       3840,
+       "/content/media/ateeq/2eae1e.webp"
+      ]
+     ],
+     "alt": "Ateeq logotype in ivory on emerald",
+     "look": "pair"
     },
     {
      "type": "image",
@@ -247,121 +431,18 @@
        "/content/media/ateeq/f058ad.webp"
       ]
      ],
-     "alt": "Ateeq on Instagram"
+     "alt": "Ateeq on Instagram",
+     "look": "full"
     },
     {
-     "type": "image",
-     "src": "/content/media/ateeq/2ab44a.webp",
-     "w": 1920,
-     "h": 1072,
-     "set": [
-      [
-       1200,
-       "/content/media/ateeq/2ab44a-1200.webp"
-      ],
-      [
-       1920,
-       "/content/media/ateeq/2ab44a.webp"
-      ]
-     ],
-     "alt": "Shopping bag on a carved wooden door"
-    },
-    {
-     "type": "image",
-     "src": "/content/media/ateeq/d3c595.webp",
-     "w": 1920,
-     "h": 1072,
-     "set": [
-      [
-       1200,
-       "/content/media/ateeq/d3c595-1200.webp"
-      ],
-      [
-       1920,
-       "/content/media/ateeq/d3c595.webp"
-      ]
-     ],
-     "alt": "Jeweller’s display tray"
-    },
-    {
-     "type": "embed",
-     "url": "https://vimeo.com/1256323262",
-     "title": "Ateeq icon set in motion"
-    },
-    {
-     "type": "image",
-     "src": "/content/media/ateeq/fd0a79.webp",
-     "w": 1920,
-     "h": 1072,
-     "set": [
-      [
-       1200,
-       "/content/media/ateeq/fd0a79-1200.webp"
-      ],
-      [
-       1920,
-       "/content/media/ateeq/fd0a79.webp"
-      ]
-     ],
-     "alt": "Gift box with wax seal"
-    },
-    {
-     "type": "embed",
-     "url": "https://vimeo.com/1256415266",
-     "title": "Ateeq website film"
-    },
-    {
-     "type": "image",
-     "src": "/content/media/ateeq/d5a665.webp",
-     "w": 1920,
-     "h": 1080,
-     "set": [
-      [
-       1200,
-       "/content/media/ateeq/d5a665-1200.webp"
-      ],
-      [
-       1920,
-       "/content/media/ateeq/d5a665.webp"
-      ]
-     ],
-     "alt": "Business cards"
-    },
-    {
-     "type": "image",
-     "src": "/content/media/ateeq/c626c5.webp",
-     "w": 1920,
-     "h": 1072,
-     "set": [
-      [
-       1200,
-       "/content/media/ateeq/c626c5-1200.webp"
-      ],
-      [
-       1920,
-       "/content/media/ateeq/c626c5.webp"
-      ]
-     ],
-     "alt": "Ring box and wrapped gift"
-    },
-    {
-     "type": "image",
-     "src": "/content/media/ateeq/ad633b.webp",
-     "w": 1920,
-     "h": 1072,
-     "set": [
-      [
-       1200,
-       "/content/media/ateeq/ad633b-1200.webp"
-      ],
-      [
-       1920,
-       "/content/media/ateeq/ad633b.webp"
-      ]
-     ],
-     "alt": "Thank you card with wax seal"
+     "type": "video",
+     "src": "/content/media/ateeq/film-website.mp4",
+     "poster": "/content/media/ateeq/film-website-poster.webp",
+     "title": "The Ateeq website",
+     "title_ar": "موقع عتيق"
     }
-   ]
+   ],
+   "home": true
   },
   {
    "slug": "wareef",
@@ -370,6 +451,30 @@
    "place": "Saudi Arabia",
    "year": "2026",
    "scope": "Naming, brand strategy, visual identity",
+   "summary": "Naming, strategy and a bilingual identity for a Saudi landscape and outdoor living brand.",
+   "problem": "The competitors in the analysis carry English names and English identities. None of them speaks to the Saudi client in his own language and culture.",
+   "point": "Crafted serenity",
+   "form": "An Arabic name that carries the feeling of shade, a bilingual logotype, and a calm voice across signs, gardens and social.",
+   "link": "https://www.behance.net/gallery/253131129/Wareef-Arabic-Brand-Identity-Saudi-Landscape",
+   "credit": "Developed during Brandat 103, a live branding camp.",
+   "title_ar": "وريف",
+   "logo": "/logos/wareef.svg",
+   "theme": {
+    "bg": "#04210f",
+    "mid": "#0a522a",
+    "hi": "#7da586",
+    "accent": "#e0cdb9",
+    "ink": "#f7f0e8",
+    "motion": "shade"
+   },
+   "sector_ar": "عمارة المساحات الخارجية",
+   "place_ar": "السعودية",
+   "scope_ar": "التسمية، استراتيجية العلامة، الهوية البصرية",
+   "summary_ar": "تسمية واستراتيجية وهوية ثنائية اللغة لعلامة سعودية في تصميم المساحات الخارجية.",
+   "problem_ar": "المنافسون الذين حللتهم يحملون أسماء وهويات إنجليزية. لا أحد منهم يخاطب العميل السعودي بلغته وثقافته.",
+   "point_ar": "صناعة الملاذ",
+   "form_ar": "اسم عربي يحمل إحساس الظل، وشعار ثنائي اللغة، وصوت هادئ يمتد من اللافتة إلى الحديقة إلى السوشيال.",
+   "credit_ar": "طُوّر المشروع خلال معسكر براندات 103.",
    "cover": {
     "src": "/content/media/wareef/e60f8e.webp",
     "w": 2800,
@@ -390,13 +495,14 @@
     ],
     "alt": "Wareef sign among palms"
    },
-   "summary": "Naming, strategy and a bilingual identity for a Saudi landscape and outdoor living brand.",
-   "problem": "The competitors in the analysis carry English names and English identities. None of them speaks to the Saudi client in his own language and culture.",
-   "point": "Crafted serenity",
-   "form": "An Arabic name that carries the feeling of shade, a bilingual logotype, and a calm voice across signs, gardens and social.",
-   "link": "https://www.behance.net/gallery/253131129/Wareef-Arabic-Brand-Identity-Saudi-Landscape",
-   "credit": "Developed during Brandat 103, a live branding camp.",
    "modules": [
+    {
+     "type": "text",
+     "title": "More than a garden",
+     "body": "Wareef designs, builds and develops outdoor spaces: landscaping, gardens and residential communities. It starts from the belief that nature is a fundamental part of quality of life, so the brand had to blend contemporary design, local identity and sustainability in one voice.",
+     "title_ar": "أكثر من حديقة",
+     "body_ar": "وريف تصمم المساحات الخارجية وتنفذها وتطورها: لاندسكيب وحدائق ومجتمعات سكنية. تنطلق من إيمان بأن الطبيعة جزء أساسي من جودة الحياة، فكان على العلامة أن تجمع التصميم المعاصر والهوية المحلية والاستدامة في صوت واحد."
+    },
     {
      "type": "image",
      "src": "/content/media/wareef/b3196a.webp",
@@ -416,7 +522,15 @@
        "/content/media/wareef/b3196a.webp"
       ]
      ],
-     "alt": "Pergola and seating in a garden at sunset"
+     "alt": "Pergola and seating in a garden at sunset",
+     "look": "zoom"
+    },
+    {
+     "type": "video",
+     "src": "/content/media/wareef/film-construction.mp4",
+     "poster": "/content/media/wareef/film-construction-poster.webp",
+     "title": "How the Wareef logo is built",
+     "title_ar": "بناء شعار وريف"
     },
     {
      "type": "image",
@@ -437,144 +551,8 @@
        "/content/media/wareef/cef547.webp"
       ]
      ],
-     "alt": "Wareef logotype in green on sand"
-    },
-    {
-     "type": "text",
-     "title": "More than a garden",
-     "body": "Wareef designs, builds and develops outdoor spaces: landscaping, gardens and residential communities. It starts from the belief that nature is a fundamental part of quality of life, so the brand had to blend contemporary design, local identity and sustainability in one voice."
-    },
-    {
-     "type": "image",
-     "src": "/content/media/wareef/8b21b9.webp",
-     "w": 2800,
-     "h": 1575,
-     "set": [
-      [
-       1200,
-       "/content/media/wareef/8b21b9-1200.webp"
-      ],
-      [
-       1920,
-       "/content/media/wareef/8b21b9-1920.webp"
-      ],
-      [
-       2800,
-       "/content/media/wareef/8b21b9.webp"
-      ]
-     ],
-     "alt": "Outdoor totem sign"
-    },
-    {
-     "type": "embed",
-     "url": "https://vimeo.com/1256083382",
-     "title": "How the Wareef logo is constructed"
-    },
-    {
-     "type": "text",
-     "title": "Brand story",
-     "body": "Wareef was born from the belief that outdoor spaces are an essential part of the way people live. Nature and architecture come together to give every place a sense of comfort, balance and belonging."
-    },
-    {
-     "type": "image",
-     "src": "/content/media/wareef/fa5c34.webp",
-     "w": 1920,
-     "h": 1080,
-     "set": [
-      [
-       1200,
-       "/content/media/wareef/fa5c34-1200.webp"
-      ],
-      [
-       1920,
-       "/content/media/wareef/fa5c34.webp"
-      ]
-     ],
-     "alt": "Lobby with Wareef display"
-    },
-    {
-     "type": "image",
-     "src": "/content/media/wareef/d970a4.webp",
-     "w": 2800,
-     "h": 1575,
-     "set": [
-      [
-       1200,
-       "/content/media/wareef/d970a4-1200.webp"
-      ],
-      [
-       1920,
-       "/content/media/wareef/d970a4-1920.webp"
-      ],
-      [
-       2800,
-       "/content/media/wareef/d970a4.webp"
-      ]
-     ],
-     "alt": "Social stories"
-    },
-    {
-     "type": "image",
-     "src": "/content/media/wareef/66ff75.webp",
-     "w": 2800,
-     "h": 1575,
-     "set": [
-      [
-       1200,
-       "/content/media/wareef/66ff75-1200.webp"
-      ],
-      [
-       1920,
-       "/content/media/wareef/66ff75-1920.webp"
-      ],
-      [
-       2800,
-       "/content/media/wareef/66ff75.webp"
-      ]
-     ],
-     "alt": "Uniform and cap"
-    },
-    {
-     "type": "image",
-     "src": "/content/media/wareef/43a1b3.webp",
-     "w": 2800,
-     "h": 1575,
-     "set": [
-      [
-       1200,
-       "/content/media/wareef/43a1b3-1200.webp"
-      ],
-      [
-       1920,
-       "/content/media/wareef/43a1b3-1920.webp"
-      ],
-      [
-       2800,
-       "/content/media/wareef/43a1b3.webp"
-      ]
-     ],
-     "alt": "Garden bench with branded cushion"
-    },
-    {
-     "type": "image",
-     "src": "/content/media/wareef/533911.webp",
-     "w": 2800,
-     "h": 1575,
-     "set": [
-      [
-       1200,
-       "/content/media/wareef/533911-1200.webp"
-      ],
-      [
-       1920,
-       "/content/media/wareef/533911-1920.webp"
-      ],
-      [
-       2800,
-       "/content/media/wareef/533911.webp"
-      ]
-     ],
-     "alt": "Social media layouts"
+     "alt": "Wareef logotype in green on sand",
+     "look": "pair"
     },
     {
      "type": "image",
@@ -595,28 +573,37 @@
        "/content/media/wareef/58a6f4.webp"
       ]
      ],
-     "alt": "Wareef logotype in sand on green"
+     "alt": "Wareef logotype in sand on green",
+     "look": "pair"
+    },
+    {
+     "type": "text",
+     "title": "Brand story",
+     "body": "Wareef was born from the belief that outdoor spaces are an essential part of the way people live. Nature and architecture come together to give every place a sense of comfort, balance and belonging.",
+     "title_ar": "قصة العلامة",
+     "body_ar": "وُلدت وريف من إيمان بأن المساحات الخارجية جزء أساسي من الطريقة التي نعيش بها. تلتقي الطبيعة بالعمارة، فيكتسب كل مكان راحة وتوازنًا وانتماء."
     },
     {
      "type": "image",
-     "src": "/content/media/wareef/1cc586.webp",
+     "src": "/content/media/wareef/8b21b9.webp",
      "w": 2800,
      "h": 1575,
      "set": [
       [
        1200,
-       "/content/media/wareef/1cc586-1200.webp"
+       "/content/media/wareef/8b21b9-1200.webp"
       ],
       [
        1920,
-       "/content/media/wareef/1cc586-1920.webp"
+       "/content/media/wareef/8b21b9-1920.webp"
       ],
       [
        2800,
-       "/content/media/wareef/1cc586.webp"
+       "/content/media/wareef/8b21b9.webp"
       ]
      ],
-     "alt": "Colour palette"
+     "alt": "Outdoor totem sign",
+     "look": "stack"
     },
     {
      "type": "image",
@@ -637,28 +624,121 @@
        "/content/media/wareef/0c9b08.webp"
       ]
      ],
-     "alt": "Garden path signage"
+     "alt": "Garden path signage",
+     "look": "stack"
     },
     {
      "type": "image",
-     "src": "/content/media/wareef/d1ad00.webp",
+     "src": "/content/media/wareef/fa5c34.webp",
+     "w": 1920,
+     "h": 1080,
+     "set": [
+      [
+       1200,
+       "/content/media/wareef/fa5c34-1200.webp"
+      ],
+      [
+       1920,
+       "/content/media/wareef/fa5c34.webp"
+      ]
+     ],
+     "alt": "Lobby with Wareef display",
+     "look": "stack"
+    },
+    {
+     "type": "palette",
+     "colors": [
+      {
+       "hex": "#02592E",
+       "name": "Arab Green",
+       "name_ar": "أخضر عربي",
+       "w": 3
+      },
+      {
+       "hex": "#D8CABF",
+       "name": "Beige Glory",
+       "name_ar": "بيج الرمال",
+       "w": 2
+      },
+      {
+       "hex": "#02203A",
+       "name": "Maastricht Blue",
+       "name_ar": "كحلي الليل",
+       "w": 1.6
+      },
+      {
+       "hex": "#82A88E",
+       "name": "Royal Mint",
+       "name_ar": "نعناعي",
+       "w": 1.6
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "/content/media/wareef/1cc586.webp",
      "w": 2800,
      "h": 1575,
      "set": [
       [
        1200,
-       "/content/media/wareef/d1ad00-1200.webp"
+       "/content/media/wareef/1cc586-1200.webp"
       ],
       [
        1920,
-       "/content/media/wareef/d1ad00-1920.webp"
+       "/content/media/wareef/1cc586-1920.webp"
       ],
       [
        2800,
-       "/content/media/wareef/d1ad00.webp"
+       "/content/media/wareef/1cc586.webp"
       ]
      ],
-     "alt": "Digital profile and website"
+     "alt": "Colour palette",
+     "look": "full"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/wareef/66ff75.webp",
+     "w": 2800,
+     "h": 1575,
+     "set": [
+      [
+       1200,
+       "/content/media/wareef/66ff75-1200.webp"
+      ],
+      [
+       1920,
+       "/content/media/wareef/66ff75-1920.webp"
+      ],
+      [
+       2800,
+       "/content/media/wareef/66ff75.webp"
+      ]
+     ],
+     "alt": "Uniform and cap",
+     "look": "reel"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/wareef/43a1b3.webp",
+     "w": 2800,
+     "h": 1575,
+     "set": [
+      [
+       1200,
+       "/content/media/wareef/43a1b3-1200.webp"
+      ],
+      [
+       1920,
+       "/content/media/wareef/43a1b3-1920.webp"
+      ],
+      [
+       2800,
+       "/content/media/wareef/43a1b3.webp"
+      ]
+     ],
+     "alt": "Garden bench with branded cushion",
+     "look": "reel"
     },
     {
      "type": "image",
@@ -679,7 +759,8 @@
        "/content/media/wareef/2fa0c8.webp"
       ]
      ],
-     "alt": "Business card on grass"
+     "alt": "Business card on grass",
+     "look": "reel"
     },
     {
      "type": "image",
@@ -700,7 +781,8 @@
        "/content/media/wareef/2e992b.webp"
       ]
      ],
-     "alt": "Business cards on a sofa"
+     "alt": "Business cards on a sofa",
+     "look": "reel"
     },
     {
      "type": "image",
@@ -721,7 +803,74 @@
        "/content/media/wareef/129aa1.webp"
       ]
      ],
-     "alt": "Cards and logo on colour"
+     "alt": "Cards and logo on colour",
+     "look": "reel"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/wareef/d970a4.webp",
+     "w": 2800,
+     "h": 1575,
+     "set": [
+      [
+       1200,
+       "/content/media/wareef/d970a4-1200.webp"
+      ],
+      [
+       1920,
+       "/content/media/wareef/d970a4-1920.webp"
+      ],
+      [
+       2800,
+       "/content/media/wareef/d970a4.webp"
+      ]
+     ],
+     "alt": "Social stories",
+     "look": "pair"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/wareef/533911.webp",
+     "w": 2800,
+     "h": 1575,
+     "set": [
+      [
+       1200,
+       "/content/media/wareef/533911-1200.webp"
+      ],
+      [
+       1920,
+       "/content/media/wareef/533911-1920.webp"
+      ],
+      [
+       2800,
+       "/content/media/wareef/533911.webp"
+      ]
+     ],
+     "alt": "Social media layouts",
+     "look": "pair"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/wareef/d1ad00.webp",
+     "w": 2800,
+     "h": 1575,
+     "set": [
+      [
+       1200,
+       "/content/media/wareef/d1ad00-1200.webp"
+      ],
+      [
+       1920,
+       "/content/media/wareef/d1ad00-1920.webp"
+      ],
+      [
+       2800,
+       "/content/media/wareef/d1ad00.webp"
+      ]
+     ],
+     "alt": "Digital profile and website",
+     "look": "full"
     },
     {
      "type": "image",
@@ -742,9 +891,11 @@
        "/content/media/wareef/19d5c0.webp"
       ]
      ],
-     "alt": "Planting a mature tree on site"
+     "alt": "Planting a mature tree on site",
+     "look": "full"
     }
-   ]
+   ],
+   "home": true
   },
   {
    "slug": "borj",
@@ -753,6 +904,30 @@
    "place": "Egypt",
    "year": "2026",
    "scope": "Brand strategy, visual identity, art direction",
+   "summary": "Strategy and identity for a real estate brand positioned on the value of the investment, not the sale.",
+   "problem": "Real estate brands lean on the same symbols and the same promises. Borj had to look established without borrowing any of them.",
+   "point": "Value before the sale",
+   "form": "A geometric wordmark on a strict grid, with deep navy, blue gray and open space carrying the weight.",
+   "link": "https://www.behance.net/gallery/257899743/Borj-Real-Estate-Brand-Identity-Egypt-KSA",
+   "credit": "Developed during Simply Workshop, mentored by Ahmed Esmat.",
+   "title_ar": "برج",
+   "logo": "/logos/borj.svg",
+   "theme": {
+    "bg": "#0c1a26",
+    "mid": "#1f4766",
+    "hi": "#5b98c4",
+    "accent": "#a0c5dd",
+    "ink": "#eaf2f8",
+    "motion": "slats"
+   },
+   "sector_ar": "عقارات",
+   "place_ar": "مصر",
+   "scope_ar": "استراتيجية العلامة، الهوية البصرية، الإخراج الفني",
+   "summary_ar": "استراتيجية وهوية لعلامة عقارية تتموضع على قيمة الاستثمار، لا على البيع.",
+   "problem_ar": "العلامات العقارية تتكئ على الرموز نفسها والوعود نفسها. كان على برج أن تبدو راسخة دون أن تستعير أيًّا منها.",
+   "point_ar": "القيمة قبل البيع",
+   "form_ar": "شعار حروفي هندسي على شبكة صارمة، والكحلي العميق والأزرق الرمادي والمساحة المفتوحة تحمل الثقل.",
+   "credit_ar": "طُوّر المشروع خلال ورشة Simply، بإشراف أحمد عصمت.",
    "cover": {
     "src": "/content/media/borj/935345.webp",
     "w": 2800,
@@ -773,13 +948,14 @@
     ],
     "alt": "Borj billboard against a blue sky"
    },
-   "summary": "Strategy and identity for a real estate brand positioned on the value of the investment, not the sale.",
-   "problem": "Real estate brands lean on the same symbols and the same promises. Borj had to look established without borrowing any of them.",
-   "point": "Value before the sale",
-   "form": "A geometric wordmark on a strict grid, with deep navy, blue gray and open space carrying the weight.",
-   "link": "https://www.behance.net/gallery/257899743/Borj-Real-Estate-Brand-Identity-Egypt-KSA",
-   "credit": "Developed during Simply Workshop, mentored by Ahmed Esmat.",
    "modules": [
+    {
+     "type": "text",
+     "title": "Where it stands",
+     "body": "Borj is positioned as a real estate brand that focuses on the value of an investment and helps the client make the right decision with confidence. It does not only sell property. The voice follows: clear, direct and sure, with no exaggeration.",
+     "title_ar": "أين تقف العلامة",
+     "body_ar": "تتموضع برج علامةً عقارية تركز على قيمة الاستثمار، وتساعد العميل على اتخاذ القرار الصحيح بثقة. هي لا تبيع العقار فقط. والصوت يتبع ذلك: واضح ومباشر وواثق، بلا مبالغة."
+    },
     {
      "type": "image",
      "src": "/content/media/borj/147acf.webp",
@@ -799,33 +975,8 @@
        "/content/media/borj/147acf.webp"
       ]
      ],
-     "alt": "Curved residential architecture"
-    },
-    {
-     "type": "image",
-     "src": "/content/media/borj/c8b41c.webp",
-     "w": 3840,
-     "h": 2160,
-     "set": [
-      [
-       1200,
-       "/content/media/borj/c8b41c-1200.webp"
-      ],
-      [
-       1920,
-       "/content/media/borj/c8b41c-1920.webp"
-      ],
-      [
-       3840,
-       "/content/media/borj/c8b41c.webp"
-      ]
-     ],
-     "alt": "Borj wordmark on navy"
-    },
-    {
-     "type": "text",
-     "title": "Where it stands",
-     "body": "Borj is positioned as a real estate brand that focuses on the value of an investment and helps the client make the right decision with confidence. It does not only sell property. The voice follows: clear, direct and sure, with no exaggeration."
+     "alt": "Curved residential architecture",
+     "look": "zoom"
     },
     {
      "type": "image",
@@ -846,28 +997,30 @@
        "/content/media/borj/f36e3b.webp"
       ]
      ],
-     "alt": "Wordmark construction grid"
+     "alt": "Wordmark construction grid",
+     "look": "full"
     },
     {
      "type": "image",
-     "src": "/content/media/borj/df01ee.webp",
-     "w": 2800,
-     "h": 1575,
+     "src": "/content/media/borj/c8b41c.webp",
+     "w": 3840,
+     "h": 2160,
      "set": [
       [
        1200,
-       "/content/media/borj/df01ee-1200.webp"
+       "/content/media/borj/c8b41c-1200.webp"
       ],
       [
        1920,
-       "/content/media/borj/df01ee-1920.webp"
+       "/content/media/borj/c8b41c-1920.webp"
       ],
       [
-       2800,
-       "/content/media/borj/df01ee.webp"
+       3840,
+       "/content/media/borj/c8b41c.webp"
       ]
      ],
-     "alt": "Wall sign: Built on vision, defined by value"
+     "alt": "Borj wordmark on navy",
+     "look": "pair"
     },
     {
      "type": "image",
@@ -888,243 +1041,30 @@
        "/content/media/borj/4fb514.webp"
       ]
      ],
-     "alt": "Borj wordmark on pale blue"
+     "alt": "Borj wordmark on pale blue",
+     "look": "pair"
     },
     {
      "type": "image",
-     "src": "/content/media/borj/e9d399.webp",
+     "src": "/content/media/borj/df01ee.webp",
      "w": 2800,
      "h": 1575,
      "set": [
       [
        1200,
-       "/content/media/borj/e9d399-1200.webp"
+       "/content/media/borj/df01ee-1200.webp"
       ],
       [
        1920,
-       "/content/media/borj/e9d399-1920.webp"
+       "/content/media/borj/df01ee-1920.webp"
       ],
       [
        2800,
-       "/content/media/borj/e9d399.webp"
+       "/content/media/borj/df01ee.webp"
       ]
      ],
-     "alt": "Corporate folder and letterhead"
-    },
-    {
-     "type": "image",
-     "src": "/content/media/borj/7b8725.webp",
-     "w": 2800,
-     "h": 1575,
-     "set": [
-      [
-       1200,
-       "/content/media/borj/7b8725-1200.webp"
-      ],
-      [
-       1920,
-       "/content/media/borj/7b8725-1920.webp"
-      ],
-      [
-       2800,
-       "/content/media/borj/7b8725.webp"
-      ]
-     ],
-     "alt": "Indoor poster"
-    },
-    {
-     "type": "image",
-     "src": "/content/media/borj/d18f91.webp",
-     "w": 2800,
-     "h": 1575,
-     "set": [
-      [
-       1200,
-       "/content/media/borj/d18f91-1200.webp"
-      ],
-      [
-       1920,
-       "/content/media/borj/d18f91-1920.webp"
-      ],
-      [
-       2800,
-       "/content/media/borj/d18f91.webp"
-      ]
-     ],
-     "alt": "Photographic direction"
-    },
-    {
-     "type": "image",
-     "src": "/content/media/borj/038c44.webp",
-     "w": 2800,
-     "h": 1575,
-     "set": [
-      [
-       1200,
-       "/content/media/borj/038c44-1200.webp"
-      ],
-      [
-       1920,
-       "/content/media/borj/038c44-1920.webp"
-      ],
-      [
-       2800,
-       "/content/media/borj/038c44.webp"
-      ]
-     ],
-     "alt": "Wordmark on a blue box file"
-    },
-    {
-     "type": "image",
-     "src": "/content/media/borj/e3030f.webp",
-     "w": 2800,
-     "h": 1575,
-     "set": [
-      [
-       1200,
-       "/content/media/borj/e3030f-1200.webp"
-      ],
-      [
-       1920,
-       "/content/media/borj/e3030f-1920.webp"
-      ],
-      [
-       2800,
-       "/content/media/borj/e3030f.webp"
-      ]
-     ],
-     "alt": "Outdoor poster"
-    },
-    {
-     "type": "image",
-     "src": "/content/media/borj/2235a0.webp",
-     "w": 2800,
-     "h": 1575,
-     "set": [
-      [
-       1200,
-       "/content/media/borj/2235a0-1200.webp"
-      ],
-      [
-       1920,
-       "/content/media/borj/2235a0-1920.webp"
-      ],
-      [
-       2800,
-       "/content/media/borj/2235a0.webp"
-      ]
-     ],
-     "alt": "Colour palette"
-    },
-    {
-     "type": "text",
-     "title": "Colour with a job",
-     "body": "Deep navy establishes stability and depth, blue gray adds balance, brand blue introduces a contemporary accent and pale blue leaves room to breathe. Type, layout, graphics and photography follow the same logic, so the brand holds together from stationery to billboards."
-    },
-    {
-     "type": "image",
-     "src": "/content/media/borj/a88a3d.webp",
-     "w": 2800,
-     "h": 1575,
-     "set": [
-      [
-       1200,
-       "/content/media/borj/a88a3d-1200.webp"
-      ],
-      [
-       1920,
-       "/content/media/borj/a88a3d-1920.webp"
-      ],
-      [
-       2800,
-       "/content/media/borj/a88a3d.webp"
-      ]
-     ],
-     "alt": "Borj business cards"
-    },
-    {
-     "type": "image",
-     "src": "/content/media/borj/41775f.webp",
-     "w": 2800,
-     "h": 1575,
-     "set": [
-      [
-       1200,
-       "/content/media/borj/41775f-1200.webp"
-      ],
-      [
-       1920,
-       "/content/media/borj/41775f-1920.webp"
-      ],
-      [
-       2800,
-       "/content/media/borj/41775f.webp"
-      ]
-     ],
-     "alt": "Lapel pin on a navy suit"
-    },
-    {
-     "type": "image",
-     "src": "/content/media/borj/5d65a5.webp",
-     "w": 2800,
-     "h": 1575,
-     "set": [
-      [
-       1200,
-       "/content/media/borj/5d65a5-1200.webp"
-      ],
-      [
-       1920,
-       "/content/media/borj/5d65a5-1920.webp"
-      ],
-      [
-       2800,
-       "/content/media/borj/5d65a5.webp"
-      ]
-     ],
-     "alt": "App icon on a phone"
-    },
-    {
-     "type": "image",
-     "src": "/content/media/borj/09bce1.webp",
-     "w": 2800,
-     "h": 1575,
-     "set": [
-      [
-       1200,
-       "/content/media/borj/09bce1-1200.webp"
-      ],
-      [
-       1920,
-       "/content/media/borj/09bce1-1920.webp"
-      ],
-      [
-       2800,
-       "/content/media/borj/09bce1.webp"
-      ]
-     ],
-     "alt": "Three Borj posters"
-    },
-    {
-     "type": "image",
-     "src": "/content/media/borj/d40b8a.webp",
-     "w": 2800,
-     "h": 1575,
-     "set": [
-      [
-       1200,
-       "/content/media/borj/d40b8a-1200.webp"
-      ],
-      [
-       1920,
-       "/content/media/borj/d40b8a-1920.webp"
-      ],
-      [
-       2800,
-       "/content/media/borj/d40b8a.webp"
-      ]
-     ],
-     "alt": "Flag and browser tab"
+     "alt": "Wall sign: Built on vision, defined by value",
+     "look": "stack"
     },
     {
      "type": "image",
@@ -1145,49 +1085,154 @@
        "/content/media/borj/eadbbc.webp"
       ]
      ],
-     "alt": "Sign on a dark metal building"
+     "alt": "Sign on a dark metal building",
+     "look": "stack"
     },
     {
      "type": "image",
-     "src": "/content/media/borj/ac0e90.webp",
+     "src": "/content/media/borj/e3030f.webp",
      "w": 2800,
      "h": 1575,
      "set": [
       [
        1200,
-       "/content/media/borj/ac0e90-1200.webp"
+       "/content/media/borj/e3030f-1200.webp"
       ],
       [
        1920,
-       "/content/media/borj/ac0e90-1920.webp"
+       "/content/media/borj/e3030f-1920.webp"
       ],
       [
        2800,
-       "/content/media/borj/ac0e90.webp"
+       "/content/media/borj/e3030f.webp"
       ]
      ],
-     "alt": "Social media profile"
+     "alt": "Outdoor poster",
+     "look": "stack"
+    },
+    {
+     "type": "palette",
+     "colors": [
+      {
+       "hex": "#162E3F",
+       "name": "Deep Navy",
+       "name_ar": "كحلي عميق",
+       "w": 3
+      },
+      {
+       "hex": "#50626F",
+       "name": "Blue Gray",
+       "name_ar": "أزرق رمادي",
+       "w": 1.6
+      },
+      {
+       "hex": "#428ABD",
+       "name": "Brand Blue",
+       "name_ar": "أزرق العلامة",
+       "w": 2
+      },
+      {
+       "hex": "#D0E2EF",
+       "name": "Pale Blue",
+       "name_ar": "أزرق فاتح",
+       "w": 2
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "title": "Colour with a job",
+     "body": "Deep navy establishes stability and depth, blue gray adds balance, brand blue introduces a contemporary accent and pale blue leaves room to breathe. Type, layout, graphics and photography follow the same logic, so the brand holds together from stationery to billboards.",
+     "title_ar": "لون له وظيفة",
+     "body_ar": "الكحلي العميق يرسّخ الثبات والعمق، والأزرق الرمادي يضيف توازنًا، وأزرق العلامة لمسة معاصرة، والأزرق الفاتح يترك مساحة للتنفّس. ويتبع الخط والتكوين والرسوم والتصوير المنطق نفسه، فتتماسك العلامة من الورقيات إلى اللوحات."
     },
     {
      "type": "image",
-     "src": "/content/media/borj/1d25e4.webp",
+     "src": "/content/media/borj/2235a0.webp",
      "w": 2800,
      "h": 1575,
      "set": [
       [
        1200,
-       "/content/media/borj/1d25e4-1200.webp"
+       "/content/media/borj/2235a0-1200.webp"
       ],
       [
        1920,
-       "/content/media/borj/1d25e4-1920.webp"
+       "/content/media/borj/2235a0-1920.webp"
       ],
       [
        2800,
-       "/content/media/borj/1d25e4.webp"
+       "/content/media/borj/2235a0.webp"
       ]
      ],
-     "alt": "Social stories"
+     "alt": "Colour palette",
+     "look": "full"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/borj/a88a3d.webp",
+     "w": 2800,
+     "h": 1575,
+     "set": [
+      [
+       1200,
+       "/content/media/borj/a88a3d-1200.webp"
+      ],
+      [
+       1920,
+       "/content/media/borj/a88a3d-1920.webp"
+      ],
+      [
+       2800,
+       "/content/media/borj/a88a3d.webp"
+      ]
+     ],
+     "alt": "Borj business cards",
+     "look": "reel"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/borj/41775f.webp",
+     "w": 2800,
+     "h": 1575,
+     "set": [
+      [
+       1200,
+       "/content/media/borj/41775f-1200.webp"
+      ],
+      [
+       1920,
+       "/content/media/borj/41775f-1920.webp"
+      ],
+      [
+       2800,
+       "/content/media/borj/41775f.webp"
+      ]
+     ],
+     "alt": "Lapel pin on a navy suit",
+     "look": "reel"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/borj/038c44.webp",
+     "w": 2800,
+     "h": 1575,
+     "set": [
+      [
+       1200,
+       "/content/media/borj/038c44-1200.webp"
+      ],
+      [
+       1920,
+       "/content/media/borj/038c44-1920.webp"
+      ],
+      [
+       2800,
+       "/content/media/borj/038c44.webp"
+      ]
+     ],
+     "alt": "Wordmark on a blue box file",
+     "look": "reel"
     },
     {
      "type": "image",
@@ -1208,9 +1253,187 @@
        "/content/media/borj/bb28e3.webp"
       ]
      ],
-     "alt": "Folder carried by hand"
+     "alt": "Folder carried by hand",
+     "look": "reel"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/borj/5d65a5.webp",
+     "w": 2800,
+     "h": 1575,
+     "set": [
+      [
+       1200,
+       "/content/media/borj/5d65a5-1200.webp"
+      ],
+      [
+       1920,
+       "/content/media/borj/5d65a5-1920.webp"
+      ],
+      [
+       2800,
+       "/content/media/borj/5d65a5.webp"
+      ]
+     ],
+     "alt": "App icon on a phone",
+     "look": "reel"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/borj/e9d399.webp",
+     "w": 2800,
+     "h": 1575,
+     "set": [
+      [
+       1200,
+       "/content/media/borj/e9d399-1200.webp"
+      ],
+      [
+       1920,
+       "/content/media/borj/e9d399-1920.webp"
+      ],
+      [
+       2800,
+       "/content/media/borj/e9d399.webp"
+      ]
+     ],
+     "alt": "Corporate folder and letterhead",
+     "look": "reel"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/borj/09bce1.webp",
+     "w": 2800,
+     "h": 1575,
+     "set": [
+      [
+       1200,
+       "/content/media/borj/09bce1-1200.webp"
+      ],
+      [
+       1920,
+       "/content/media/borj/09bce1-1920.webp"
+      ],
+      [
+       2800,
+       "/content/media/borj/09bce1.webp"
+      ]
+     ],
+     "alt": "Three Borj posters",
+     "look": "pair"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/borj/1d25e4.webp",
+     "w": 2800,
+     "h": 1575,
+     "set": [
+      [
+       1200,
+       "/content/media/borj/1d25e4-1200.webp"
+      ],
+      [
+       1920,
+       "/content/media/borj/1d25e4-1920.webp"
+      ],
+      [
+       2800,
+       "/content/media/borj/1d25e4.webp"
+      ]
+     ],
+     "alt": "Social stories",
+     "look": "pair"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/borj/7b8725.webp",
+     "w": 2800,
+     "h": 1575,
+     "set": [
+      [
+       1200,
+       "/content/media/borj/7b8725-1200.webp"
+      ],
+      [
+       1920,
+       "/content/media/borj/7b8725-1920.webp"
+      ],
+      [
+       2800,
+       "/content/media/borj/7b8725.webp"
+      ]
+     ],
+     "alt": "Indoor poster",
+     "look": "full"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/borj/d18f91.webp",
+     "w": 2800,
+     "h": 1575,
+     "set": [
+      [
+       1200,
+       "/content/media/borj/d18f91-1200.webp"
+      ],
+      [
+       1920,
+       "/content/media/borj/d18f91-1920.webp"
+      ],
+      [
+       2800,
+       "/content/media/borj/d18f91.webp"
+      ]
+     ],
+     "alt": "Photographic direction",
+     "look": "pair"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/borj/ac0e90.webp",
+     "w": 2800,
+     "h": 1575,
+     "set": [
+      [
+       1200,
+       "/content/media/borj/ac0e90-1200.webp"
+      ],
+      [
+       1920,
+       "/content/media/borj/ac0e90-1920.webp"
+      ],
+      [
+       2800,
+       "/content/media/borj/ac0e90.webp"
+      ]
+     ],
+     "alt": "Social media profile",
+     "look": "pair"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/borj/d40b8a.webp",
+     "w": 2800,
+     "h": 1575,
+     "set": [
+      [
+       1200,
+       "/content/media/borj/d40b8a-1200.webp"
+      ],
+      [
+       1920,
+       "/content/media/borj/d40b8a-1920.webp"
+      ],
+      [
+       2800,
+       "/content/media/borj/d40b8a.webp"
+      ]
+     ],
+     "alt": "Flag and browser tab",
+     "look": "full"
     }
-   ]
+   ],
+   "home": true
   },
   {
    "slug": "smilux",
@@ -1219,6 +1442,28 @@
    "place": "",
    "year": "2026",
    "scope": "Brand strategy, visual identity, art direction",
+   "summary": "A dental brand identity that joins the calm of a clinic with the feeling of luxury.",
+   "problem": "Dental brands tend to feel clinical before they feel human. Smilux had to carry confidence and the emotional power of a smile.",
+   "point": "A smile as a luxury",
+   "form": "Soft flowing curves held by confident stems, and an X that carries a small star for brilliance and transformation.",
+   "link": "https://www.behance.net/gallery/249068589/Smilux-Visual-Identity",
+   "credit": "",
+   "title_ar": "سمايلوكس",
+   "logo": "/logos/smilux.svg",
+   "theme": {
+    "bg": "#001a1f",
+    "mid": "#04505c",
+    "hi": "#3fb3c4",
+    "accent": "#7feaf8",
+    "ink": "#eefcff",
+    "motion": "star"
+   },
+   "sector_ar": "عناية بالأسنان",
+   "scope_ar": "استراتيجية العلامة، الهوية البصرية، الإخراج الفني",
+   "summary_ar": "هوية علامة أسنان تجمع هدوء العيادة وإحساس الفخامة.",
+   "problem_ar": "علامات الأسنان تبدو طبية قبل أن تبدو إنسانية. كان على سمايلوكس أن تحمل الثقة والأثر العاطفي للابتسامة.",
+   "point_ar": "ابتسامة فاخرة",
+   "form_ar": "منحنيات ناعمة تمسكها سيقان واثقة، وحرف X يحمل نجمة صغيرة للبريق والتحوّل.",
    "cover": {
     "src": "/content/media/smilux/f4dc3f.webp",
     "w": 1400,
@@ -1235,39 +1480,19 @@
     ],
     "alt": "Smilux sign on a glass facade"
    },
-   "summary": "A dental brand identity that joins the calm of a clinic with the feeling of luxury.",
-   "problem": "Dental brands tend to feel clinical before they feel human. Smilux had to carry confidence and the emotional power of a smile.",
-   "point": "A smile as a luxury",
-   "form": "Soft flowing curves held by confident stems, and an X that carries a small star for brilliance and transformation.",
-   "link": "https://www.behance.net/gallery/249068589/Smilux-Visual-Identity",
-   "credit": "",
    "modules": [
     {
      "type": "embed",
      "url": "https://vimeo.com/1190773688",
-     "title": "Smilux film"
-    },
-    {
-     "type": "image",
-     "src": "/content/media/smilux/103b13.webp",
-     "w": 1400,
-     "h": 788,
-     "set": [
-      [
-       1200,
-       "/content/media/smilux/103b13-1200.webp"
-      ],
-      [
-       1400,
-       "/content/media/smilux/103b13.webp"
-      ]
-     ],
-     "alt": "Smilux logotype"
+     "title": "Smilux film",
+     "title_ar": "فيلم سمايلوكس"
     },
     {
      "type": "text",
      "title": "The feeling came first",
-     "body": "The work started by defining the feeling behind the brand before shaping how it looks. The name joins Smile and Luxury, and it sets the promise: a premium experience centred on beauty, care and self confidence.\n\nDeep navy tones meet fresh aqua accents, so the brand feels trustworthy and refreshing at once."
+     "body": "The work started by defining the feeling behind the brand before shaping how it looks. The name joins Smile and Luxury, and it sets the promise: a premium experience centred on beauty, care and self confidence.\n\nDeep navy tones meet fresh aqua accents, so the brand feels trustworthy and refreshing at once.",
+     "title_ar": "الإحساس جاء أولًا",
+     "body_ar": "بدأ العمل بتحديد الإحساس وراء العلامة قبل رسم شكلها. الاسم يجمع Smile وLuxury، ويضع الوعد: تجربة راقية محورها الجمال والعناية والثقة بالنفس.\n\nدرجات كحلية عميقة تلتقي بلمسات مائية منعشة، فتبدو العلامة موثوقة ومنعشة في آن."
     },
     {
      "type": "image",
@@ -1284,7 +1509,26 @@
        "/content/media/smilux/b97211.webp"
       ]
      ],
-     "alt": "Clinic waiting area screen"
+     "alt": "Clinic waiting area screen",
+     "look": "zoom"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/smilux/103b13.webp",
+     "w": 1400,
+     "h": 788,
+     "set": [
+      [
+       1200,
+       "/content/media/smilux/103b13-1200.webp"
+      ],
+      [
+       1400,
+       "/content/media/smilux/103b13.webp"
+      ]
+     ],
+     "alt": "Smilux logotype",
+     "look": "pair"
     },
     {
      "type": "image",
@@ -1301,7 +1545,37 @@
        "/content/media/smilux/2135ed.webp"
       ]
      ],
-     "alt": "Logotype construction"
+     "alt": "Logotype construction",
+     "look": "pair"
+    },
+    {
+     "type": "palette",
+     "colors": [
+      {
+       "hex": "#01242A",
+       "name": "Daintree",
+       "name_ar": "كحلي مخضر",
+       "w": 3
+      },
+      {
+       "hex": "#435B60",
+       "name": "Mineral Green",
+       "name_ar": "أخضر معدني",
+       "w": 1.6
+      },
+      {
+       "hex": "#B3F6FF",
+       "name": "Bianchi Green",
+       "name_ar": "أخضر بيانكي",
+       "w": 2.2
+      },
+      {
+       "hex": "#EDFCFE",
+       "name": "Water Dew",
+       "name_ar": "ندى",
+       "w": 1.4
+      }
+     ]
     },
     {
      "type": "image",
@@ -1318,7 +1592,8 @@
        "/content/media/smilux/946ea4.webp"
       ]
      ],
-     "alt": "Colour palette"
+     "alt": "Colour palette",
+     "look": "pair"
     },
     {
      "type": "image",
@@ -1335,58 +1610,8 @@
        "/content/media/smilux/50fc42.webp"
       ]
      ],
-     "alt": "Typography"
-    },
-    {
-     "type": "image",
-     "src": "/content/media/smilux/680766.webp",
-     "w": 1400,
-     "h": 788,
-     "set": [
-      [
-       1200,
-       "/content/media/smilux/680766-1200.webp"
-      ],
-      [
-       1400,
-       "/content/media/smilux/680766.webp"
-      ]
-     ],
-     "alt": "Pattern"
-    },
-    {
-     "type": "image",
-     "src": "/content/media/smilux/591679.webp",
-     "w": 1400,
-     "h": 788,
-     "set": [
-      [
-       1200,
-       "/content/media/smilux/591679-1200.webp"
-      ],
-      [
-       1400,
-       "/content/media/smilux/591679.webp"
-      ]
-     ],
-     "alt": "Stationery"
-    },
-    {
-     "type": "image",
-     "src": "/content/media/smilux/776a2a.webp",
-     "w": 1400,
-     "h": 788,
-     "set": [
-      [
-       1200,
-       "/content/media/smilux/776a2a-1200.webp"
-      ],
-      [
-       1400,
-       "/content/media/smilux/776a2a.webp"
-      ]
-     ],
-     "alt": "Bottle and toothbrush cup"
+     "alt": "Typography",
+     "look": "pair"
     },
     {
      "type": "image",
@@ -1403,24 +1628,8 @@
        "/content/media/smilux/addc7e.webp"
       ]
      ],
-     "alt": "Street signage"
-    },
-    {
-     "type": "image",
-     "src": "/content/media/smilux/c299af.webp",
-     "w": 1400,
-     "h": 788,
-     "set": [
-      [
-       1200,
-       "/content/media/smilux/c299af-1200.webp"
-      ],
-      [
-       1400,
-       "/content/media/smilux/c299af.webp"
-      ]
-     ],
-     "alt": "Social media post"
+     "alt": "Street signage",
+     "look": "stack"
     },
     {
      "type": "image",
@@ -1437,9 +1646,338 @@
        "/content/media/smilux/d91024.webp"
       ]
      ],
-     "alt": "Bus shelter posters at night"
+     "alt": "Bus shelter posters at night",
+     "look": "stack"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/smilux/680766.webp",
+     "w": 1400,
+     "h": 788,
+     "set": [
+      [
+       1200,
+       "/content/media/smilux/680766-1200.webp"
+      ],
+      [
+       1400,
+       "/content/media/smilux/680766.webp"
+      ]
+     ],
+     "alt": "Pattern",
+     "look": "stack"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/smilux/591679.webp",
+     "w": 1400,
+     "h": 788,
+     "set": [
+      [
+       1200,
+       "/content/media/smilux/591679-1200.webp"
+      ],
+      [
+       1400,
+       "/content/media/smilux/591679.webp"
+      ]
+     ],
+     "alt": "Stationery",
+     "look": "reel"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/smilux/776a2a.webp",
+     "w": 1400,
+     "h": 788,
+     "set": [
+      [
+       1200,
+       "/content/media/smilux/776a2a-1200.webp"
+      ],
+      [
+       1400,
+       "/content/media/smilux/776a2a.webp"
+      ]
+     ],
+     "alt": "Bottle and toothbrush cup",
+     "look": "reel"
+    },
+    {
+     "type": "image",
+     "src": "/content/media/smilux/c299af.webp",
+     "w": 1400,
+     "h": 788,
+     "set": [
+      [
+       1200,
+       "/content/media/smilux/c299af-1200.webp"
+      ],
+      [
+       1400,
+       "/content/media/smilux/c299af.webp"
+      ]
+     ],
+     "alt": "Social media post",
+     "look": "reel"
     }
-   ]
+   ],
+   "home": true
+  },
+  {
+   "slug": "logofolio",
+   "title": "Logofolio",
+   "title_ar": "لوجوفوليو",
+   "sector": "Logos and marks",
+   "sector_ar": "شعارات وعلامات",
+   "place": "",
+   "year": "2026",
+   "scope": "Logo design",
+   "scope_ar": "تصميم الشعارات",
+   "theme": {
+    "bg": "#070709",
+    "mid": "#10306f",
+    "hi": "#2560d8",
+    "accent": "#2A6EF5",
+    "ink": "#ffffff",
+    "motion": "open"
+   },
+   "summary": "24 logos and marks in Arabic, bilingual and Latin, all in white on black.",
+   "summary_ar": "24 شعارًا وعلامة، عربية وثنائية اللغة ولاتينية، كلها أبيض على أسود.",
+   "problem": "Colour can hide a weak form. Take it away and only the drawing is left to answer.",
+   "problem_ar": "اللون أحيانًا يداري على الشكل. إذا أزلته، لم يبق غير الرسم ليجيب.",
+   "point": "Form speaks first",
+   "point_ar": "الشكل يتكلم أولًا",
+   "form": "24 logos and marks in Arabic, bilingual and Latin, each alone on black with one quiet light.",
+   "form_ar": "24 شعارًا وعلامة، عربية وثنائية اللغة ولاتينية، كل واحد وحده على الأسود مع ضوء هادئ.",
+   "link": "https://www.behance.net/gallery/260702893/LOGOFOLIO-2026-Arabic-Bilingual-Latin-Logos",
+   "credit": "",
+   "cover": {
+    "src": "/content/media/logofolio/cover.webp",
+    "w": 1920,
+    "h": 1080,
+    "alt": "Logofolio cover"
+   },
+   "modules": [],
+   "logos": [
+    {
+     "src": "/logos/ateeq.svg",
+     "name": "Ateeq",
+     "name_ar": "عتيق",
+     "sector": "Gemstones",
+     "sector_ar": "أحجار كريمة",
+     "group": "Arabic logos",
+     "group_ar": "شعارات عربية"
+    },
+    {
+     "src": "/logos/mundhir.svg",
+     "name": "Dar Ibn Al-Mundhir",
+     "name_ar": "دار ابن المنذر",
+     "sector": "Publishing house",
+     "sector_ar": "دار نشر",
+     "group": "Arabic logos",
+     "group_ar": "شعارات عربية"
+    },
+    {
+     "src": "/logos/nebras.svg",
+     "name": "Nebras",
+     "name_ar": "نبراس",
+     "sector": "Stationery",
+     "sector_ar": "ورقيات",
+     "group": "Arabic logos",
+     "group_ar": "شعارات عربية"
+    },
+    {
+     "src": "/logos/makeen.svg",
+     "name": "Makeen",
+     "name_ar": "مكين",
+     "sector": "Arabic logotype",
+     "sector_ar": "شعار عربي",
+     "group": "Arabic logos",
+     "group_ar": "شعارات عربية"
+    },
+    {
+     "src": "/logos/hef.svg",
+     "name": "Ahmed Hefnawy",
+     "name_ar": "أحمد حفناوي",
+     "sector": "Personal logotype",
+     "sector_ar": "شعار شخصي",
+     "group": "Arabic logos",
+     "group_ar": "شعارات عربية"
+    },
+    {
+     "src": "/logos/athar.svg",
+     "name": "Athar Tayib",
+     "name_ar": "أثر طيب",
+     "sector": "Arabic logotype",
+     "sector_ar": "شعار عربي",
+     "group": "Arabic logos",
+     "group_ar": "شعارات عربية"
+    },
+    {
+     "src": "/logos/khabbouz.webp",
+     "name": "Khabbouz",
+     "name_ar": "خبّوز",
+     "sector": "Arabic logotype",
+     "sector_ar": "شعار عربي",
+     "group": "Arabic logos",
+     "group_ar": "شعارات عربية"
+    },
+    {
+     "src": "/logos/wareef.svg",
+     "name": "Wareef",
+     "name_ar": "وريف",
+     "sector": "Landscape architecture",
+     "sector_ar": "عمارة المساحات الخارجية",
+     "group": "Bilingual logos",
+     "group_ar": "شعارات ثنائية اللغة"
+    },
+    {
+     "src": "/logos/estate.svg",
+     "name": "Estateful",
+     "name_ar": "استاتفول",
+     "sector": "Real estate",
+     "sector_ar": "عقارات",
+     "group": "Bilingual logos",
+     "group_ar": "شعارات ثنائية اللغة"
+    },
+    {
+     "src": "/logos/miras.webp",
+     "name": "Miras",
+     "name_ar": "مِراس",
+     "sector": "Coffee",
+     "sector_ar": "قهوة",
+     "group": "Bilingual logos",
+     "group_ar": "شعارات ثنائية اللغة"
+    },
+    {
+     "src": "/logos/hendam.webp",
+     "name": "Hendam",
+     "name_ar": "هندام",
+     "sector": "Bilingual logotype",
+     "sector_ar": "شعار ثنائي اللغة",
+     "group": "Bilingual logos",
+     "group_ar": "شعارات ثنائية اللغة"
+    },
+    {
+     "src": "/logos/sadeem.webp",
+     "name": "Sadeem",
+     "name_ar": "سديم",
+     "sector": "Bilingual logotype",
+     "sector_ar": "شعار ثنائي اللغة",
+     "group": "Bilingual logos",
+     "group_ar": "شعارات ثنائية اللغة"
+    },
+    {
+     "src": "/logos/nagy.svg",
+     "name": "Mohamed Nagy",
+     "name_ar": "محمد ناجي",
+     "sector": "Search engine developer",
+     "sector_ar": "مطور محركات البحث",
+     "group": "Bilingual logos",
+     "group_ar": "شعارات ثنائية اللغة"
+    },
+    {
+     "src": "/logos/borj.svg",
+     "name": "Borj",
+     "name_ar": "برج",
+     "sector": "Real estate",
+     "sector_ar": "عقارات",
+     "group": "Latin logos",
+     "group_ar": "شعارات لاتينية"
+    },
+    {
+     "src": "/logos/smilux.svg",
+     "name": "Smilux",
+     "name_ar": "سمايلوكس",
+     "sector": "Dental care",
+     "sector_ar": "عناية بالأسنان",
+     "group": "Latin logos",
+     "group_ar": "شعارات لاتينية"
+    },
+    {
+     "src": "/logos/uswah.svg",
+     "name": "Uswah School",
+     "name_ar": "مدرسة أسوة",
+     "sector": "Education",
+     "sector_ar": "تعليم",
+     "group": "Latin logos",
+     "group_ar": "شعارات لاتينية"
+    },
+    {
+     "src": "/logos/arcl.svg",
+     "name": "Arabic Classes",
+     "name_ar": "أرابيك كلاسز",
+     "sector": "Language academy",
+     "sector_ar": "أكاديمية لغة",
+     "group": "Latin logos",
+     "group_ar": "شعارات لاتينية"
+    },
+    {
+     "src": "/logos/dawn.svg",
+     "name": "Quran Dawn",
+     "name_ar": "قرآن دون",
+     "sector": "Quran academy",
+     "sector_ar": "أكاديمية قرآن",
+     "group": "Latin logos",
+     "group_ar": "شعارات لاتينية"
+    },
+    {
+     "src": "/logos/lane.svg",
+     "name": "Quran Lane",
+     "name_ar": "قرآن لين",
+     "sector": "Quran academy",
+     "sector_ar": "أكاديمية قرآن",
+     "group": "Latin logos",
+     "group_ar": "شعارات لاتينية"
+    },
+    {
+     "src": "/logos/nabd.svg",
+     "name": "Nabd",
+     "name_ar": "نبض",
+     "sector": "Wordmark",
+     "sector_ar": "شعار حروفي",
+     "group": "Latin logos",
+     "group_ar": "شعارات لاتينية"
+    },
+    {
+     "src": "/logos/medeva.svg",
+     "name": "Medeva",
+     "name_ar": "ميديفا",
+     "sector": "Medicine",
+     "sector_ar": "أدوية",
+     "group": "Latin logos",
+     "group_ar": "شعارات لاتينية"
+    },
+    {
+     "src": "/logos/shield.webp",
+     "name": "Mark 1",
+     "name_ar": "علامة 1",
+     "sector": "Symbol without words",
+     "sector_ar": "رمز بلا كلمات",
+     "group": "Marks",
+     "group_ar": "علامات"
+    },
+    {
+     "src": "/logos/clinic.webp",
+     "name": "Mark 2",
+     "name_ar": "علامة 2",
+     "sector": "Symbol without words",
+     "sector_ar": "رمز بلا كلمات",
+     "group": "Marks",
+     "group_ar": "علامات"
+    },
+    {
+     "src": "/logos/flower.webp",
+     "name": "Mark 3",
+     "name_ar": "علامة 3",
+     "sector": "Symbol without words",
+     "sector_ar": "رمز بلا كلمات",
+     "group": "Marks",
+     "group_ar": "علامات"
+    }
+   ],
+   "home": true
   }
  ]
 }

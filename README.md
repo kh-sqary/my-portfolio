@@ -3,5 +3,4 @@
 kh-sqary.vercel.app. Static site, no build step.
 
 - `/dashboard` edits the projects. Only the kh-sqary account can enter, with a GitHub fine-grained token (this repository only, Contents: read and write).
-- `content/projects.json` holds the projects. `render.js` turns it into `work/*.html`, the project section of `index.html` and `sitemap.xml`.
-- Do not remove the `projects` and `points` comment markers in `index.html`.
+- `content/projects.json` holds the projects in English and Arabic. `render.js` writes every page from it: `index.html`, `ar/`, `work/` and `sitemap.xml`. Edit the templates there, not in the HTML files.
