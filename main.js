@@ -1,7 +1,7 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches, html = document.documentElement, rtl = html.dir === 'rtl';
 html.classList.add('js');
-const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), smooth = x => x * x * (3 - 2 * x);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
 /* ---------- aura: quiet lights in the colours of the page ---------- */
 const aura = (() => {
@@ -66,35 +66,9 @@ if (navigator.userAgentData?.brands?.some(b => b.brand === 'Chromium') && !match
   const els = $$('.nav, .foot, .plate, .facts, .stage-bar, .btn.glass'), ro = new ResizeObserver(l => l.forEach(e => lens(e.target, els.indexOf(e.target)))); els.forEach(e => ro.observe(e));
 }
 
-/* ---------- scenes: every brand opens its images its own way ---------- */
-const SHAPE = {
-  rhomb: (el, p, w, h) => { const k = 0.16 + 1.9 * p; el.style.clipPath = p >= 1 ? '' : `polygon(50% ${50 - 50 * k}%, ${50 + 50 * k * Math.min(1, 0.55 + p) }% 50%, 50% ${50 + 50 * k}%, ${50 - 50 * k * Math.min(1, 0.55 + p)}% 50%)`; }, // the pen dot
-  shade: (el, p) => { const a = -30 + p * 160; el.style.maskImage = el.style.webkitMaskImage = p >= 1 ? '' : `linear-gradient(${rtl ? 245 : 115}deg, #000 ${a}%, rgba(0,0,0,0.10) ${a + 28}%)`; }, // sunlight crossing a wall
-  slats: (el, p) => { const n = 7, on = p < 1; el.style.maskImage = el.style.webkitMaskImage = on ? Array(n).fill('linear-gradient(#000 0 0)').join() : ''; if (!on) return; el.style.maskRepeat = el.style.webkitMaskRepeat = 'no-repeat'; el.style.maskPosition = el.style.webkitMaskPosition = Array.from({ length: n }, (_, i) => `${i / (n - 1) * 100}% 100%`).join(); el.style.maskSize = el.style.webkitMaskSize = Array.from({ length: n }, (_, i) => { const o = [2, 0, 3, 1, 4, 2, 0][i] / 4; return `${100 / n + 0.12}% ${12 + 88 * smooth(clamp(p * 1.7 - o * 0.7))}%`; }).join(); }, // floors rising
-  star: (el, p, w, h) => { if (p >= 1) { el.style.clipPath = ''; return; } const R = Math.max(w, h) * (0.24 + 3.4 * p * p), q = 0.24 + 0.42 * p; el.style.clipPath = `polygon(${Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4 - Math.PI / 2, r = i % 2 ? R * q : R; return `${(w / 2 + r * Math.cos(a)).toFixed(1)}px ${(h / 2 + r * Math.sin(a)).toFixed(1)}px`; }).join()})`; }, // the spark on the X
-  open: (el, p) => { const k = 1 - p; el.style.clipPath = p >= 1 ? '' : `inset(${22 * k}% ${16 * k}% ${10 * k}% ${16 * k}% round ${1 + 3 * k}rem)`; }
-};
-const bodyMotion = (/m-(\w+)/.exec(document.body.className) || [])[1] || 'open';
-if (!still) {
-  const list = $$('[data-scene]').map(el => ({ el, kind: el.dataset.scene, shape: SHAPE[el.closest('[data-motion]')?.dataset.motion || bodyMotion], clips: $$('.clip', el), track: $('.track', el), imgs: $$('.clip > img', el) }));
-  const setReel = s => { s.run = Math.max(0, s.track.scrollWidth - innerWidth); s.el.style.height = innerHeight + s.run * 1.05 + 'px'; };
-  const reels = list.filter(s => s.kind === 'reel'), H = () => innerHeight; reels.forEach(setReel); addEventListener('resize', () => { reels.forEach(setReel); frame(); });
-  let busy = false;
-  const frame = () => {
-    busy = false; const h = H();
-    for (const s of list) {
-      const b = s.el.getBoundingClientRect(); if (b.top > h * 1.3 || b.bottom < -h * 0.3) continue;
-      if (s.kind === 'zoom') { const p = clamp(-(b.top - h * 0.35) / (b.height - h * 0.85)); s.shape(s.clips[0], smooth(p), s.clips[0].offsetWidth, s.clips[0].offsetHeight); if (s.imgs[0]) s.imgs[0].style.transform = `scale(${1.28 - 0.28 * smooth(p)})`; }
-      if (s.kind === 'full') { const e = clamp((h - b.top) / Math.min(b.height * 0.95, h * 0.85)), c = s.clips[0]; s.shape(c, smooth(e), c.offsetWidth, c.offsetHeight); const q = (b.top + b.height / 2 - h / 2) / (h / 2 + b.height / 2); if (s.imgs[0] && s.el.classList.contains('s-full')) s.imgs[0].style.transform = `translateY(${-3.7 - q * 3.7}%)`; else if (s.imgs[0]) s.imgs[0].style.transform = `scale(${1.02 + 0.10 * Math.abs(q)})`; }
-      if (s.kind === 'pair') { const q = (b.top + b.height / 2 - h / 2) / h; s.clips.forEach((c, i) => { c.style.transform = `translateY(${q * (i ? 90 : -40)}px)`; const m = c.firstElementChild; m.style.transform = `scale(${1.08 - 0.07 * clamp(1 - Math.abs(q))})`; s.shape(c, smooth(clamp((h - b.top - i * h * 0.12) / (h * 0.62))), c.offsetWidth, c.offsetHeight); }); }
-      if (s.kind === 'reel') { const p = clamp(-b.top / (b.height - h)); s.track.style.transform = `translate3d(${(rtl ? 1 : -1) * p * s.run}px, 0, 0)`; s.imgs.forEach(m => { const r = m.parentElement.getBoundingClientRect(), q = (r.left + r.width / 2 - innerWidth / 2) / innerWidth; m.style.transform = `scale(1.18) translateX(${clamp(-q, -1, 1) * 7}%)`; }); }
-      if (s.kind === 'stack') s.clips.forEach((c, i) => { const nx = s.clips[i + 1]; if (!nx) return; const me = c.parentElement.getBoundingClientRect(), n = nx.parentElement.getBoundingClientRect(), p = clamp(1 - (n.top - me.top) / me.height); c.style.transform = `scale(${1 - 0.07 * p})`; c.style.filter = p > 0.01 ? `brightness(${1 - 0.5 * p})` : ''; });
-      if (s.kind === 'palette') { const p = clamp((h - b.top) / (h * 0.95)); [...s.el.children].forEach((c, i) => { const e = smooth(clamp(p * 1.7 - i * 0.16)); c.style.clipPath = e >= 1 ? '' : `inset(${(1 - e) * 100}% 0 0 0)`; }); }
-    }
-  };
-  const ask = () => { if (!busy) { busy = true; requestAnimationFrame(frame); } };
-  addEventListener('scroll', ask, { passive: true }); addEventListener('load', () => { reels.forEach(setReel); frame(); }); frame();
-}
+/* ---------- pictures appear once, softly ---------- */
+const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+$$('[data-scene]').forEach(el => seen.observe(el));
 
 /* ---------- films start by themselves when they come into view ---------- */
 const films = $$('.s-film video, .s-film iframe');
@@ -106,15 +80,6 @@ if (films.length) {
   }
 }
 
-/* ---------- the logo draws itself ---------- */
-const drawEl = $('.draw');
-if (drawEl) fetch(drawEl.dataset.svg).then(r => r.ok && /svg/.test(r.headers.get('content-type') || '') ? r.text() : '').then(t => {
-  const s = t && new DOMParser().parseFromString(t, 'image/svg+xml').documentElement; if (!s || s.nodeName !== 'svg') return;
-  $$('script, foreignObject', s).forEach(x => x.remove()); [s, ...$$('*', s)].forEach(n => [...n.attributes].forEach(a => { if (/^on/i.test(a.name)) n.removeAttribute(a.name); }));
-  $$('path', s).forEach((p, i) => { p.setAttribute('pathLength', 1); p.removeAttribute('fill'); p.style.setProperty('--i', i); }); s.setAttribute('role', 'img'); s.setAttribute('aria-label', $('img', drawEl).alt); s.removeAttribute('width'); s.removeAttribute('height');
-  drawEl.replaceChildren(document.importNode(s, true)); if (!still) drawEl.classList.add('go');
-}).catch(() => {});
-
 /* ---------- home ---------- */
 const lines = $$('.points span'), from = $('.from');
 if (lines.length > 1 && !still) {
@@ -123,7 +88,7 @@ if (lines.length > 1 && !still) {
     if (document.hidden || scrollY > innerHeight) return;
     lines[i].classList.remove('on'); i = (i + 1) % lines.length; lines[i].classList.add('on'); from.style.opacity = 0;
     setTimeout(() => { from.textContent = ''; const t = lines[i].dataset.from; if (t) { const b = document.createElement('b'); b.textContent = t; from.append(from.dataset.label + ' ', b); from.style.opacity = 1; } }, 700);
-  }, 3800);
+  }, 5000);
 }
 const read = $('.read');
 if (read && !still) {

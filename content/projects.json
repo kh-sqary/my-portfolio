@@ -1,5 +1,5 @@
 {
- "updated": 1798670784616,
+ "updated": 1798671332534,
  "projects": [
   {
    "slug": "ateeq",
@@ -21,8 +21,7 @@
     "mid": "#0c4a41",
     "hi": "#4f8a74",
     "accent": "#c4a874",
-    "ink": "#f1ece2",
-    "motion": "rhomb"
+    "ink": "#f1ece2"
    },
    "sector_ar": "أحجار كريمة",
    "place_ar": "القاهرة",
@@ -464,8 +463,7 @@
     "mid": "#0a522a",
     "hi": "#7da586",
     "accent": "#e0cdb9",
-    "ink": "#f7f0e8",
-    "motion": "shade"
+    "ink": "#f7f0e8"
    },
    "sector_ar": "عمارة المساحات الخارجية",
    "place_ar": "السعودية",
@@ -917,8 +915,7 @@
     "mid": "#1f4766",
     "hi": "#5b98c4",
     "accent": "#a0c5dd",
-    "ink": "#eaf2f8",
-    "motion": "slats"
+    "ink": "#eaf2f8"
    },
    "sector_ar": "عقارات",
    "place_ar": "مصر",
@@ -1455,8 +1452,7 @@
     "mid": "#04505c",
     "hi": "#3fb3c4",
     "accent": "#7feaf8",
-    "ink": "#eefcff",
-    "motion": "star"
+    "ink": "#eefcff"
    },
    "sector_ar": "عناية بالأسنان",
    "scope_ar": "استراتيجية العلامة، الهوية البصرية، الإخراج الفني",
@@ -1739,8 +1735,7 @@
     "mid": "#10306f",
     "hi": "#2560d8",
     "accent": "#2A6EF5",
-    "ink": "#ffffff",
-    "motion": "open"
+    "ink": "#ffffff"
    },
    "summary": "24 logos and marks in Arabic, bilingual and Latin, all in white on black.",
    "summary_ar": "24 شعارًا وعلامة، عربية وثنائية اللغة ولاتينية، كلها أبيض على أسود.",

@@ -69,9 +69,9 @@ export function moduleHTML(m, title = '', lang = 'en') {
 }
 const lum = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255); return 0.3 * r + 0.59 * g + 0.11 * b; };
 const pair = (l, O) => `<div class="s-pair" data-scene="pair">${l.map(i => `<div class="clip">${img(i, { ...O, sizes: '55vw' })}</div>`).join('')}</div>`;
-const zoom = (m, O) => `<figure class="s-zoom" data-scene="zoom"><div class="pin"><div class="clip">${img(m, O)}</div></div></figure>`;
-const reel = (l, O) => `<div class="s-reel" data-scene="reel"><div class="pin"><div class="track">${l.map(i => `<div class="clip">${img(i, { ...O, sizes: '70vw' })}</div>`).join('')}</div></div></div>`;
-const stack = (l, O) => `<div class="s-stack" data-scene="stack">${l.map((i, n) => `<div class="layer" style="--n:${n}"><div class="clip">${img(i, O)}</div></div>`).join('')}</div>`;
+const zoom = (m, O) => `<figure class="s-full" data-scene="full"><div class="clip">${img(m, O)}</div></figure>`;
+const reel = (l, O) => `<div class="s-reel" data-scene="reel" tabindex="0" role="group" aria-label="${esc(O.alt)}">${l.map(i => `<div class="clip">${img(i, { ...O, sizes: '70vw' })}</div>`).join('')}</div>`;
+const stack = (l, O) => `<div class="s-stack" data-scene="stack">${l.map(i => `<div class="layer"><div class="clip">${img(i, O)}</div></div>`).join('')}</div>`;
 
 // Images side by side in the editor become a scene. "look" picks one, otherwise the run decides for itself.
 export function compose(mods, title, lang) {
@@ -97,8 +97,6 @@ const thread = (p, lang) => (p.problem || p.point || p.form) ? `<dl class="threa
 // Both names, the page language first
 const names = (p, lang) => { const a = lang === 'ar' ? p.title_ar || p.title : p.title, b = lang === 'ar' ? p.title : p.title_ar; return `<span>${esc(a)}</span>${b && b !== a ? ` <span class="twin" lang="${lang === 'ar' ? 'en' : 'ar'}" dir="auto">${esc(b)}</span>` : ''}`; };
 const theme = p => { const t = p.theme || {}; return `--bg:${hex(t.bg, '#070709')};--a1:${hex(t.mid, '#10306f')};--a2:${hex(t.hi, '#2560d8')};--accent:${hex(t.accent, '#2A6EF5')};--ink:${hex(t.ink, '#ffffff')}`; };
-const MOTIONS = ['rhomb', 'shade', 'slats', 'star', 'open'];
-const motion = p => MOTIONS.includes(p.theme?.motion) ? p.theme.motion : 'open';
 
 /* ---------- page shell ---------- */
 function shell({ lang, path, title, desc, image, style = '', cls = '', main, ld = '' }) {
@@ -121,7 +119,7 @@ function shell({ lang, path, title, desc, image, style = '', cls = '', main, ld 
   <meta property="og:image" content="${esc(new URL(image || '/image/og-image.jpg', SITE).href)}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#070709" />
-  <link rel="preload" href="/fonts/${lang === 'ar' ? 'Alexandria-Arabic.woff2' : 'TerminaTest-Heavy.otf'}" as="font" type="font/${lang === 'ar' ? 'woff2' : 'otf'}" crossorigin />
+  <link rel="preload" href="/fonts/${lang === 'ar' ? 'MoshrefNaskh.woff2' : 'TerminaTest-Heavy.otf'}" as="font" type="font/${lang === 'ar' ? 'woff2' : 'otf'}" crossorigin />
   <link rel="stylesheet" href="/style.css" />
   <link rel="icon" type="image/png" href="/image/Favicon.png" />${ld}
 </head>
@@ -156,7 +154,7 @@ ${main}
 /* ---------- home ---------- */
 const low = s => { const x = bare(s); return x.charAt(0).toLowerCase() + x.slice(1); };
 const caseHTML = (p, lang) => `
-        <article class="case" style="${theme(p)}" data-motion="${motion(p)}">
+        <article class="case" style="${theme(p)}">
           <a class="case-cover" data-scene="full" href="${root(lang)}/work/${esc(p.slug)}" aria-label="${esc(tr(p, 'title', lang))}, ${T[lang].open}">
             <div class="clip">${p.logos ? `<div class="mini" data-logos="${esc(p.logos.slice(0, 12).map(l => l.src).join('|'))}"><img src="${url(p.logos[0].src)}" alt="" /><img src="${url(p.logos[0].src)}" alt="" /></div>` : img(p.cover, { lang, alt: tr(p, 'title', lang) })}</div>
             <div class="plate glass"><h3>${names(p, lang)}</h3><p>${[tr(p, 'sector', lang), tr(p, 'place', lang), p.year].filter(Boolean).map(esc).join(lang === 'ar' ? '، ' : ', ')}</p></div>
@@ -229,7 +227,7 @@ export function projectPage(p, list, lang = 'en') {
   const title = tr(p, 'title', lang), facts = [[t.sector, tr(p, 'sector', lang)], [t.place, tr(p, 'place', lang)], [t.year, p.year], [t.scope, tr(p, 'scope', lang)]].filter(x => x[1]);
   const top = p.logos ? logoRoom(p, lang) : `
     <section class="project-top" data-aura="title">
-      ${p.logo ? `<div class="draw" data-svg="${url(p.logo)}"><img src="${url(p.logo)}" alt="${esc(title)}" /></div>` : ''}
+      ${p.logo ? `<div class="draw" data-scene="logo"><img src="${url(p.logo)}" alt="${esc(title)}" /></div>` : ''}
       <h1${p.logo ? ' class="under"' : ' class="huge"'}>${names(p, lang)}</h1>
       <dl class="facts glass">${facts.map(([a, b]) => `<div><dt>${a}</dt><dd dir="auto">${esc(b)}</dd></div>`).join('')}</dl>
     </section>
@@ -242,7 +240,7 @@ export function projectPage(p, list, lang = 'en') {
     ${p.credit || p.link ? `<div class="credit" data-aura="text">${paras(tr(p, 'credit', lang))}${p.link && url(p.link) ? `<a class="btn glass" href="${url(p.link)}" target="_blank" rel="noopener">${t.behance}</a>` : ''}</div>` : ''}
     ${next && next.slug !== p.slug ? `<a class="next" data-aura="end" href="${root(lang)}/work/${esc(next.slug)}"><span>${t.next}</span><b class="display">${names(next, lang)}</b></a>` : ''}`;
   const og = (p.cover?.set || []).find(([w]) => w >= 1000)?.[1] || p.cover?.src;
-  return shell({ lang, path: '/work/' + p.slug, title: `${title}${lang === 'ar' ? '، ' : ', '}${tr(p, 'sector', lang)} ${lang === 'ar' ? 'من تصميم خالد شعبان' : 'by Khaled Shaaban'}`, desc: tr(p, 'summary', lang) || tr(p, 'problem', lang) || title, image: og, style: theme(p), cls: `project m-${motion(p)}`, main });
+  return shell({ lang, path: '/work/' + p.slug, title: `${title}${lang === 'ar' ? '، ' : ', '}${tr(p, 'sector', lang)} ${lang === 'ar' ? 'من تصميم خالد شعبان' : 'by Khaled Shaaban'}`, desc: tr(p, 'summary', lang) || tr(p, 'problem', lang) || title, image: og, style: theme(p), cls: 'project', main });
 }
 
 /* ---------- everything a publish writes ---------- */

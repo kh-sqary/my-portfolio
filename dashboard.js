@@ -213,7 +213,7 @@ function editor(p) {
   function draw() {
     if (!p.modules.length) { sheet.innerHTML = `<div class="empty"><h2>Start building your project</h2>${toolbox()}</div>`; }
     else {
-      sheet.innerHTML = p.modules.map((m, i) => `<div class="mod" data-i="${i}"><div class="mod-tools"><button class="grab" data-do="drag" title="Drag to reorder">Drag</button><button data-do="up"${i ? '' : ' disabled'}>Up</button><button data-do="down"${i < p.modules.length - 1 ? '' : ' disabled'}>Down</button>${m.type === 'image' ? `<select class="look" aria-label="Motion">${[['', 'Automatic motion'], ['zoom', 'Opening shape'], ['full', 'Full width'], ['pair', 'Pair'], ['stack', 'Stacked cards'], ['reel', 'Sideways reel']].map(([v, l]) => `<option value="${v}"${(m.look || '') === v ? ' selected' : ''}>${l}</option>`).join('')}</select><button data-do="replace">Replace</button>` : ''}<button data-do="remove">Remove</button></div><div class="body"></div></div>`).join('');
+      sheet.innerHTML = p.modules.map((m, i) => `<div class="mod" data-i="${i}"><div class="mod-tools"><button class="grab" data-do="drag" title="Drag to reorder">Drag</button><button data-do="up"${i ? '' : ' disabled'}>Up</button><button data-do="down"${i < p.modules.length - 1 ? '' : ' disabled'}>Down</button>${m.type === 'image' ? `<select class="look" aria-label="Layout">${[['', 'Automatic layout'], ['full', 'Full width'], ['pair', 'Side by side'], ['stack', 'One large, two small'], ['reel', 'Sideways gallery']].map(([v, l]) => `<option value="${v}"${(m.look || '') === v ? ' selected' : ''}>${l}</option>`).join('')}</select><button data-do="replace">Replace</button>` : ''}<button data-do="remove">Remove</button></div><div class="body"></div></div>`).join('');
       $$('.mod', sheet).forEach((el, i) => {
         const m = p.modules[i], body = $('.body', el);
         if (m.type === 'text') {
@@ -260,7 +260,7 @@ function preview(p) {
   const html = projectPage({ ...p, logo: p.logoBlob ? URL.createObjectURL(p.logoBlob) : p.logo, slug: p.slug || 'preview', title: p.title || 'Untitled', cover: v(p.cover || { src: '/image/og-image.jpg', w: 1200, h: 630 }), modules: p.modules.map(v) }, projects);
   const doc = new DOMParser().parseFromString(html, 'text/html'); d.style.cssText += doc.documentElement.style.cssText + ';background:var(--bg);color:var(--ink)'; d.append(...doc.querySelector('main').children);
   if (p.logoBlob) $$('.draw img', d).forEach(x => { x.src = URL.createObjectURL(p.logoBlob); });
-  if (p.cover && !p.logos) { const c = d.querySelector('.s-zoom img'); if (p.cover.blob) c.src = src(p.cover); }
+  if (p.cover && !p.logos) { const c = d.querySelector('.s-full img'); if (p.cover.blob) c.src = src(p.cover); }
   $$('.modules img, .modules video', d).forEach((el, i) => { if (flat[i]?.blob) el.src = src(flat[i]); if (el.tagName === 'VIDEO') el.controls = true; });
   $$('iframe[data-src]', d).forEach(f => { f.src = f.dataset.src; });
   $$('a', d).forEach(a => a.removeAttribute('href'));
@@ -278,7 +278,7 @@ function settings(p, touch, stopTimer) {
       ${B('sector', 'Sector', '')}${B('place', 'Place', '')}${B('scope', 'Scope', '')}<div class="two">${F('year', 'Year', '')}${F('link', 'Behance link', '')}</div>
       ${B('summary', 'Short description', 'Shown in Google and when the link is shared.', 2)}${B('credit', 'Credits and recognition', '', 2)}
       <div class="field"><span>Brand look</span><div class="swatches">${[['bg', 'Background', '#070709'], ['mid', 'Light 1', '#10306f'], ['hi', 'Light 2', '#2560d8'], ['accent', 'Accent', '#2a6ef5'], ['ink', 'Text', '#ffffff']].map(([k, l, v]) => `<label><input type="color" data-t="${k}" value="${esc(p.theme?.[k] || v)}" />${l}</label>`).join('')}</div><small>The page and its moving light take these colours.</small></div>
-      <div class="two"><label class="field"><span>How images open</span><select data-t="motion">${[['open', 'Soft frame'], ['rhomb', 'Diamond, like a pen dot'], ['shade', 'Light sweep'], ['slats', 'Rising floors'], ['star', 'Spark']].map(([v, l]) => `<option value="${v}"${p.theme?.motion === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label><div class="field"><span>Logo, drawn at the start</span><button type="button" class="quiet" id="logo">${p.logo || p.logoBlob ? 'Replace logo' : 'Upload SVG or PNG'}</button><small>An SVG draws itself line by line.</small></div></div>
+      <div class="field"><span>Logo at the top of the page</span><button type="button" class="quiet" id="logo">${p.logo || p.logoBlob ? 'Replace logo' : 'Upload SVG or PNG'}</button><small>A white SVG looks best.</small></div>
       <label class="check"><input type="checkbox" id="onhome" /> Show on the home page</label></div></div>
     <div class="set-foot"><p class="err" role="alert"></p><button class="quiet" id="close">Keep editing</button><button class="btn-primary" id="pub">${p.slug ? 'Publish changes' : 'Publish'}</button></div>`;
   document.body.append(d); d.showModal(); d.onclose = () => d.remove();
