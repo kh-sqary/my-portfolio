@@ -8,7 +8,7 @@ body {
     align-items: center;
     padding: 1.5rem 2rem;
     border-bottom: 1px solid rgba(255,255,255,0.05);
-    background: rgba(5, 5, 8, 0.8);
+    background: rgba(7, 7, 9, 0.45);
     backdrop-filter: blur(10px);
     position: fixed;
     top: 0; left: 0; right: 0;
@@ -101,6 +101,8 @@ body {
 }
 
 .form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
 .form-group input[type="date"],
 .form-group input[type="url"],
 .form-group textarea,
@@ -287,7 +289,7 @@ body {
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--gray);
-  width: 80px;
+  width: 100px;
 }
 .slider-label.left { text-align: right; }
 .slider-label.right { text-align: left; }
@@ -384,3 +386,13 @@ body {
         font-size: 0.75rem;
     }
 }
+
+/* identity */
+.brief-main { padding-left: 1.25rem; padding-right: 1.25rem; box-sizing: content-box; }
+@media (max-width: 768px) { .brief-main { box-sizing: border-box; } }
+.step-card h2 { font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 1rem; }
+.custom-select-wrapper select option { background: var(--black); color: var(--white); }
+.form-group input[type="date"] { color-scheme: dark; }
+body.brief-page { background: url('image/light-soft.webp') calc(100% + 24vw) -24vw / 60vw no-repeat fixed var(--black); }
+@media (min-width: 769px) { .brief-main { padding-top: 150px; } }
+@media (max-width: 480px) { .slider-label { width: 78px; font-size: 0.7rem; } }

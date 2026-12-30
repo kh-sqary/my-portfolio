@@ -1,4 +1,4 @@
-// Firebase will be dynamically imported on submit to allow UI testing locally without CORS errors.
+// Client brief form
 const form = document.getElementById('briefForm');
 const prevBtn = document.getElementById('prevBtn');
 const nextBtn = document.getElementById('nextBtn');
@@ -229,20 +229,7 @@ submitBtn.addEventListener('click', async (e) => {
             console.error("Email notification failed", err);
         }
 
-        // 2. Submit to Firebase Firestore
-        try {
-            const { db } = await import("./firebase-config.js");
-            const { collection, addDoc, serverTimestamp } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
-            
-            await addDoc(collection(db, "briefs"), {
-                ...payload,
-                createdAt: serverTimestamp()
-            });
-        } catch (fbError) {
-            console.error("Firebase module failed to load. This is expected if running locally via file://", fbError);
-        }
-
-        const waNumber = "201xxxxxxxxx"; // REPLACE WITH YOUR NUMBER
+        const waNumber = "201108617189";
         
 
 
@@ -282,7 +269,7 @@ submitBtn.addEventListener('click', async (e) => {
 
     } catch (error) {
         console.error("Error submitting brief:", error);
-        alert("Failed to submit brief. Have you added your Firebase config?");
+        alert("Failed to submit brief. Please send it on WhatsApp instead.");
         submitBtn.textContent = 'Submit Brief';
         submitBtn.disabled = false;
     }

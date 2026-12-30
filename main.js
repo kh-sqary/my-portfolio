@@ -1,132 +1,105 @@
-  // ── PRELOADER ──
-  window.addEventListener('load', () => {
-    setTimeout(() => {
-      const prog = document.querySelector('.preloader-progress');
-      if (prog) prog.style.width = '100%';
-      setTimeout(() => document.body.classList.add('loaded'), 400);
-    }, 500);
-  });
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ── HAMBURGER MENU ──
-  const hamburger = document.querySelector('.hamburger');
-  const mobileMenu = document.querySelector('.mobile-menu');
-  const mobileLinks = document.querySelectorAll('.mobile-links a');
+// Navigation steps aside going down the page and returns going up
+const nav = document.querySelector('.nav');
+if (nav) {
+  let last = scrollY;
+  const onScroll = () => {
+    const y = scrollY;
+    nav.classList.toggle('scrolled', y > 40);
+    if (Math.abs(y - last) > 6 || y < 40) { nav.classList.toggle('away', y > last && y > 200); last = y; }
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
 
-  function toggleMenu() {
-    hamburger.classList.toggle('active');
-    mobileMenu.classList.toggle('active');
-    if (mobileMenu.classList.contains('active')) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+// The point leans very slightly toward the pointer, and a small dot follows it
+const cursor = document.getElementById('cursor');
+const point = document.querySelector('.point');
+if (!still && matchMedia('(hover: hover)').matches && (cursor || point)) {
+  let tx = innerWidth / 2, ty = innerHeight / 2, x = tx, y = ty, px = 0, py = 0, raf = 0;
+  const step = () => {
+    x += (tx - x) * 0.22; y += (ty - y) * 0.22;
+    const gx = (tx / innerWidth - 0.5) * 34, gy = (ty / innerHeight - 0.5) * 26;
+    px += (gx - px) * 0.035; py += (gy - py) * 0.035;
+    if (cursor) cursor.style.transform = `translate3d(${x + 12}px, ${y + 14}px, 0)`;
+    if (point) { point.style.setProperty('--px', px + 'px'); point.style.setProperty('--py', py + 'px'); }
+    const moving = Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(gx - px) + Math.abs(gy - py) > 0.2;
+    raf = moving ? requestAnimationFrame(step) : 0;
+  };
+  addEventListener('pointermove', e => {
+    if (!e.movementX && !e.movementY) return;
+    tx = e.clientX; ty = e.clientY;
+    if (cursor) cursor.classList.add('on');
+    if (!raf) raf = requestAnimationFrame(step);
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => cursor && cursor.classList.remove('on'));
+}
+
+// Logofolio: one logo at a time, one soft light that moves with it.
+// To add a logo, add a button to the list in index.html. Nothing changes here.
+const stage = document.querySelector('.stage');
+if (stage) {
+  const items = [...document.querySelectorAll('.folio-index button')];
+  const marks = [...stage.querySelectorAll('.mark')];
+  const num = stage.querySelector('.num'), name = stage.querySelector('.name'), sector = stage.querySelector('.sector');
+  const toggle = stage.querySelector('.toggle');
+  // light for each logo in turn: x %, y %, rotation, scale
+  const lights = [[4, 6, 30, 1], [98, 34, 80, 0.9], [52, 100, 6, 1.1], [92, 2, -20, 1], [0, 62, 70, 0.95], [68, 0, 10, 1.1], [10, 98, -28, 1.05], [100, 84, -30, 1]];
+  let at = 0, layer = 0, timer = 0, visible = false, playing = !still, token = 0;
+
+  const fit = img => {
+    const W = stage.clientWidth, H = stage.clientHeight, w = img.naturalWidth || 1000, h = img.naturalHeight || 400;
+    const mw = W < 700 ? W * 0.7 : Math.min(W * 0.4, H * 0.75), mh = Math.min(H * 0.34, mw * 0.75);
+    const s = Math.min(mw / w, mh / h, Math.sqrt(mw * mh * 0.52 / (w * h)));
+    img.style.setProperty('--w', Math.round(w * s) + 'px');
+  };
+  const load = src => { const i = new Image(); i.src = src; return i.decode().catch(() => {}); };
+
+  async function show(i) {
+    at = (i + items.length) % items.length;
+    const b = items[at], mine = ++token;
+    await load(b.dataset.logo);
+    if (mine !== token) return;
+    const next = marks[1 - layer], img = next.firstElementChild;
+    img.src = b.dataset.logo; img.alt = b.textContent + ' logo';
+    await img.decode().catch(() => {});
+    if (mine !== token) return;
+    fit(img);
+    marks[layer].classList.remove('on'); marks[layer].firstElementChild.alt = '';
+    next.classList.add('on'); layer = 1 - layer;
+    const l = lights[at % lights.length];
+    stage.style.setProperty('--lx', stage.clientWidth * l[0] / 100 + 'px');
+    stage.style.setProperty('--ly', stage.clientHeight * l[1] / 100 + 'px');
+    stage.style.setProperty('--lr', l[2] + 'deg'); stage.style.setProperty('--ls', l[3]);
+    num.textContent = String(at + 1).padStart(2, '0');
+    name.textContent = b.textContent; sector.textContent = b.dataset.sector;
+    items.forEach(o => o.setAttribute('aria-current', o === b));
+    load(items[(at + 1) % items.length].dataset.logo);
+    schedule();
   }
-
-  if (hamburger) {
-    hamburger.addEventListener('click', toggleMenu);
-    mobileLinks.forEach(link => {
-      link.addEventListener('click', toggleMenu);
-    });
+  function schedule() {
+    clearTimeout(timer);
+    if (playing && visible && !document.hidden) timer = setTimeout(() => show(at + 1), 4200);
   }
+  function play(on) { playing = on; toggle.textContent = on ? 'Pause' : 'Play'; schedule(); }
 
-  // ── CUSTOM CURSOR ──
-  const cursor = document.getElementById('cursor');
-  let mouseX = window.innerWidth / 2;
-  let mouseY = window.innerHeight / 2;
-  let cursorX = mouseX;
-  let cursorY = mouseY;
-  
-  document.addEventListener('mousemove', e => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-  });
-
-  function animateCursor() {
-    // Lerp smoothing (0.1 = soft and cinematic delayed tracking)
-    cursorX += (mouseX - cursorX) * 0.1;
-    cursorY += (mouseY - cursorY) * 0.1;
-    
-    if(cursor) {
-      cursor.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0) translate3d(-50%, -50%, 0)`;
-    }
-    requestAnimationFrame(animateCursor);
-  }
-  animateCursor();
-
-  document.querySelectorAll('a, button, .project-card').forEach(el => {
-    el.addEventListener('mouseenter', () => document.body.classList.add('hover-active'));
-    el.addEventListener('mouseleave', () => document.body.classList.remove('hover-active'));
-  });
-
-  // ── FORM VALIDATION & SUBMISSION ──
-  const formSubmit = document.querySelector('.form-submit');
-  const formCard = document.querySelector('#contactForm');
-  const formInputs = document.querySelectorAll('.form-group input, .form-group textarea');
-  
-  if(formCard && formSubmit) {
-    // Add success overlay HTML to the card dynamically
-    const overlayHtml = `
-      <div class="form-success-overlay">
-        <div class="form-success-icon">✓</div>
-        <div class="form-success-title">Message Sent</div>
-        <div class="form-success-text">Thanks for reaching out! I'll get back to you shortly.</div>
-      </div>
-    `;
-    formCard.insertAdjacentHTML('beforeend', overlayHtml);
-    const successOverlay = document.querySelector('.form-success-overlay');
-
-    formCard.addEventListener('submit', async (e) => {
-      e.preventDefault(); // Stop standard form submission
-      
-      formSubmit.classList.add('loading');
-      const formData = new FormData(formCard);
-      
-      try {
-        const response = await fetch(formCard.action, {
-          method: formCard.method,
-          body: formData,
-          headers: { 'Accept': 'application/json' }
-        });
-        
-        if (response.ok) {
-          formSubmit.classList.remove('loading');
-          successOverlay.classList.add('active');
-          formCard.reset();
-          // Hide overlay after 4 seconds
-          setTimeout(() => successOverlay.classList.remove('active'), 4000);
-        } else {
-          formSubmit.classList.remove('loading');
-          alert('Oops! There was a problem submitting your form. Please check your data.');
-        }
-      } catch (error) {
-        formSubmit.classList.remove('loading');
-        alert('Network error! Please try again later.');
-      }
-    });
-
-    // Custom shake animation on built-in HTML5 validation fail
-    formInputs.forEach(input => {
-      input.addEventListener('invalid', () => {
-        input.classList.remove('error');
-        void input.offsetWidth; // trigger reflow to reset animation
-        input.classList.add('error');
-        setTimeout(() => input.classList.remove('error'), 400); 
-      });
-    });
-  }
-
-  // ── SCROLL REVEAL ──
-  const reveals = document.querySelectorAll('.reveal');
-  reveals.forEach(el => el.classList.add('hidden'));
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => {
-          entry.target.classList.remove('hidden');
-          entry.target.classList.add('visible');
-        }, i * 80);
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  reveals.forEach(el => observer.observe(el));
+  toggle.addEventListener('click', () => play(!playing));
+  stage.querySelector('.prev').addEventListener('click', () => { play(false); show(at - 1); });
+  stage.querySelector('.next').addEventListener('click', () => { play(false); show(at + 1); });
+  items.forEach((b, i) => b.addEventListener('click', () => {
+    play(false); show(i);
+    stage.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+  }));
+  let sx = null, sy = 0;
+  stage.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) { play(false); show(at + (dx < 0 ? 1 : -1)); }
+  }, { passive: true });
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; schedule(); }, { threshold: 0.35 }).observe(stage);
+  document.addEventListener('visibilitychange', schedule);
+  addEventListener('resize', () => marks.forEach(m => fit(m.firstElementChild)));
+  play(playing);
+  show(0);
+}
