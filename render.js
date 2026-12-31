@@ -96,6 +96,7 @@ function shell({ lang, path, title, desc, image, style = '', cls = '', main, ld 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#070709" />
   <link rel="preload" href="/fonts/${lang === 'ar' ? 'MoshrefNaskh.woff2' : 'TerminaTest-Heavy.otf'}" as="font" type="font/${lang === 'ar' ? 'woff2' : 'otf'}" crossorigin />
+  <link rel="preload" href="/main.js" as="script" />
   <link rel="stylesheet" href="/style.css" />
   <link rel="icon" type="image/png" href="/image/Favicon.png" />${ld}
 </head>
@@ -206,6 +207,8 @@ export function projectPage(p, list, lang = 'en') {
 
 /* ---------- strategy ---------- */
 const strategyLink = (p, lang) => `<a class="btn glass" href="${root(lang)}/work/${esc(p.slug)}-strategy">${ed(lang + '.strategy', T[lang].strategy)}</a>`;
+const near = (b, side) => (b.dots || []).some(d => d.at && d.at[0] * side > 0.6 && d.at[1] < 0 && d.at[1] > -0.25) ? ' over' : '';
+const partId = b => String(b.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'part';
 const pc = v => ((num(v, 0, -3, 3) + 3) / 6 * 100).toFixed(1), xy = v => ((num(v, 0, -1, 1) + 1) * 50).toFixed(1);
 // One block of a strategy page. a = its address, x(k) = an editable text in the page language.
 function strategyBlock(b, a, lang) {
@@ -215,15 +218,17 @@ function strategyBlock(b, a, lang) {
     words: () => EDIT ? `<p class="words" data-edit="${a}.words${lang === 'ar' ? '_ar' : ''}">${br(tr(b, 'words', lang))}</p>` : `<ul class="words">${tr(b, 'words', lang).split('\n').map(s => s.trim()).filter(Boolean).map(s => `<li>${esc(s)}</li>`).join('')}</ul>`,
     cards: () => `<ul class="cards">${(b.items || []).map((c, i) => { const q = `${a}.items.${i}`; return `<li${block(q)}><h3>${x(c, 'name', q)}</h3>${has(c, 'text') ? `<p>${x(c, 'text', q)}</p>` : ''}${has(c, 'note') ? `<p class="note">${x(c, 'note', q)}</p>` : ''}</li>`; }).join('')}</ul>`,
     scale: () => `<ul class="scale">${(b.rows || []).map((c, i) => { const q = `${a}.rows.${i}`; return `<li${block(q)}><span>${x(c, 'a', q)}</span><i style="--at:${pc(c.v)}%"${EDIT ? ` data-scale="${q}.v"` : ''}></i><span>${x(c, 'b', q)}</span></li>`; }).join('')}</ul>`,
-    map: () => `<p class="say">${x(b, 'text')}</p><div class="map"><span class="n">${x(b, 'y1')}</span><span class="s">${x(b, 'y0')}</span><span class="w">${x(b, 'x0')}</span><span class="e">${x(b, 'x1')}</span><div>${(b.dots || []).map(d => `<i style="--x:${xy(d[0])}%;--y:${xy(d[1])}%"></i>`).join('')}<b style="--x:${xy(b.me?.[0])}%;--y:${xy(b.me?.[1])}%">@@</b></div></div>`
+    proof: () => `<ul class="proof">${(b.items || []).map((c, i) => { const q = `${a}.items.${i}`; return `<li${block(q)}>${c.pic ? `<figure class="clip">${img(c.pic, { lang, alt: tr(c, 'name', lang), path: `${q}.pic`, sizes: '(max-width: 720px) 92vw, 45vw' })}</figure>` : ''}<h3>${x(c, 'name', q)}</h3><p>${x(c, 'text', q)}</p></li>`; }).join('')}</ul>`,
+    map: () => `<p class="say">${x(b, 'text')}</p><div class="map"><span class="n">${x(b, 'y1')}</span><span class="s">${x(b, 'y0')}</span><span class="w${near(b, -1)}">${x(b, 'x0')}</span><span class="e${near(b, 1)}">${x(b, 'x1')}</span><div>${(b.dots || []).map((d, i) => { const q = `${a}.dots.${i}`, n = tr(d, 'name', lang), at = d.at || [0, 0], up = b.dots.some((o, j) => j < i && Math.abs((o.at?.[0] ?? 0) - at[0]) < 0.9 && Math.abs((o.at?.[1] ?? 0) - at[1]) < 0.12), c = ` class="${at[0] > 0.4 ? 'r' : at[0] < -0.4 ? 'l' : 'c'}${up ? ' u' : ''}"`, s = `style="--x:${xy(at[0])}%;--y:${xy(at[1])}%"${c}${block(q)}`, l = n || EDIT ? `<span>${x(d, 'name', q)}</span>` : ''; return d.url && url(d.url) && !EDIT ? `<a href="${url(d.url)}" target="_blank" rel="noopener nofollow" ${s}>${l}</a>` : `<i ${s}>${l}</i>`; }).join('')}<b style="--x:${xy(b.me?.[0])}%;--y:${xy(b.me?.[1])}%">@@</b></div></div>`
   }[b.type];
-  if (b.type === 'big') return `<section class="st-big" data-aura="end" data-scene="st"${B}>${H}<p class="display">${dotted(EDIT ? x(b, 'big') : br(bare(tr(b, 'big', lang))))}</p>${has(b, 'text') ? `<p class="say">${x(b, 'text')}</p>` : ''}</section>`;
+  if (b.type === 'part') return `<section class="st-part" id="${esc(partId(b))}" data-aura="steps"${B}><h2 class="display">${dotted(x(b, 'title'))}</h2>${has(b, 'text') ? `<p class="say">${x(b, 'text')}</p>` : ''}</section>`;
+  if (b.type === 'big') return `<section class="st-big${tr(b, 'big', lang).length > 20 ? ' long' : ''}" data-aura="end" data-scene="st"${B}>${H}<p class="display">${dotted(EDIT ? x(b, 'big') : br(bare(tr(b, 'big', lang))))}</p>${has(b, 'text') ? `<p class="say">${x(b, 'text')}</p>` : ''}</section>`;
   return body ? `<section class="st-row st-${b.type}" data-aura="text" data-scene="st"${B}>${H}<div>${body()}</div></section>` : '';
 }
 export function strategyPage(p, lang = 'en') {
   const t = T[lang], s = p.strategy, title = tr(p, 'title', lang), a = `projects.${p.slug}.strategy`, back = `${root(lang)}/work/${esc(p.slug)}`;
   const main = `
-    <section class="st-top" data-aura="hero"><h1>${ed(lang + '.strategyOf', t.strategyOf)} ${EDIT ? esc(title) : `<a href="${back}">${esc(title)}</a>`}</h1><p class="display">${ed(`${a}.lead${lang === 'ar' ? '_ar' : ''}`, tr(s, 'lead', lang))}</p></section>
+    <section class="st-top" data-aura="hero"><h1>${ed(lang + '.strategyOf', t.strategyOf)} ${EDIT ? esc(title) : `<a href="${back}">${esc(title)}</a>`}</h1><p class="display">${ed(`${a}.lead${lang === 'ar' ? '_ar' : ''}`, tr(s, 'lead', lang))}</p>${(s.blocks || []).some(b => b.type === 'part') ? `<nav class="st-nav" aria-label="${esc(title)}">${s.blocks.filter(b => b.type === 'part').map(b => `<a href="#${esc(partId(b))}">${esc(tr(b, 'title', lang))}</a>`).join('')}</nav>` : ''}</section>
     ${(s.blocks || []).map((b, i) => strategyBlock(b, `${a}.blocks.${i}`, lang).replace('@@', () => esc(title))).join('\n    ')}
     <div class="st-end" data-aura="end"><a class="btn glass" href="${back}">${ed(lang + '.identity', t.identity)}</a></div>`;
   const og = (p.cover?.set || []).find(([w]) => w >= 1000)?.[1] || p.cover?.src;
@@ -234,6 +239,7 @@ export const newStrategy = () => ({ lead: 'The question this brand started from.
   { type: 'text', title: 'The market', title_ar: 'السوق', text: 'Write here.', text_ar: 'اكتب هنا.' },
   { type: 'cards', title: 'Who it speaks to', title_ar: 'لمن تتكلم', items: [{ name: 'First person', name_ar: 'الشخص الأول', text: 'What he wants.', text_ar: 'ماذا يريد.', note: 'What worries him.', note_ar: 'ما الذي يقلقه.' }] },
   { type: 'big', title: 'The essence', title_ar: 'الجوهر', big: 'One idea', big_ar: 'فكرة واحدة', text: '', text_ar: '' },
+  { type: 'part', title: 'Core', title_ar: 'الجوهر', text: '', text_ar: '' },
   { type: 'words', title: 'The values', title_ar: 'القيم', words: 'First\nSecond\nThird', words_ar: 'الأولى\nالثانية\nالثالثة' },
   { type: 'scale', title: 'The personality', title_ar: 'الشخصية', rows: [{ a: 'Calm', a_ar: 'هادئة', b: 'Bold', b_ar: 'جريئة', v: -1 }, { a: 'Classic', a_ar: 'كلاسيكية', b: 'Modern', b_ar: 'عصرية', v: 1 }] }] });
 

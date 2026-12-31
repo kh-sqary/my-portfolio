@@ -86,10 +86,18 @@ const moving = still ? [] : $$('.case-cover, .s-full, .s-film, .s-pair .clip, .s
 if (moving.length) {
   moving.forEach(m => m.el.classList.add('mv')); let busy = false;
   const move = () => { busy = false; const h = innerHeight; const R = moving.map(m => m.el.parentElement.getBoundingClientRect().top + m.el.offsetTop - (m.el.offsetParent === m.el.parentElement ? 0 : m.el.parentElement.offsetTop));
-    moving.forEach((m, i) => { const top = R[i], H = m.el.offsetHeight; if (top > h * 1.2 || top + H < -h * 0.2) { if (top > h * 1.2 && m.e !== 0) set(m, 0); return; } const t = clamp((h - top) / Math.min(h * 0.6, H * 0.8)), e = 1 - (1 - t) ** 3; if (e !== m.e) set(m, e); if (m.pic) m.pic.style.transform = `scale(1.09) translateY(${(clamp((top + H / 2 - h / 2) / h, -1, 1) * -3.6).toFixed(2)}%)`; }); };
+    moving.forEach((m, i) => { const top = R[i], H = m.el.offsetHeight; if (top > h * 1.2 || top + H < -h * 0.2) { if (top > h * 1.2 && m.e !== 0) set(m, 0); return; } const t = clamp((h - top) / Math.min(h * 0.6, H * 0.8)), e = 1 - (1 - t) ** 3; if (e !== m.e) set(m, e); if (m.pic) m.pic.style.transform = `scale(1.13) translateY(${(clamp((top + H / 2 - h / 2) / h, -1, 1) * -4).toFixed(2)}%)`; }); };
   const set = (m, e) => { m.e = e; m.el.style.transform = e >= 1 ? '' : `translateY(${((1 - e) * 56).toFixed(1)}px) scale(${(0.95 + 0.05 * e).toFixed(4)})`; m.el.style.opacity = e >= 1 ? '' : (0.25 + 0.75 * e).toFixed(3); };
   const ask = () => { if (!busy) { busy = true; requestAnimationFrame(move); } }; addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); addEventListener('load', ask); move();
 }
+
+/* ---------- the covers lean a little towards the pointer ---------- */
+if (!still && matchMedia('(hover: hover)').matches) $$('.case-cover').forEach(el => {
+  const pic = $(':scope > img', el) || $('.mini', el); let x = 0, y = 0, tx = 0, ty = 0, run = false;
+  const step = () => { x += (tx - x) * 0.09; y += (ty - y) * 0.09; const a = Math.hypot(x, y), rest = a < 0.004 && !tx && !ty; el.style.rotate = rest ? '' : `${(-y / (a || 1)).toFixed(3)} ${(x / (a || 1)).toFixed(3)} 0 ${(a * 2.4).toFixed(2)}deg`; if (pic) pic.style.translate = rest ? '' : `${(x * -16).toFixed(1)}px ${(y * -7).toFixed(1)}px`; if (rest) run = false; else requestAnimationFrame(step); };
+  el.addEventListener('pointermove', e => { const b = el.parentElement.getBoundingClientRect(); tx = clamp((e.clientX - b.left) / el.offsetWidth * 2 - 1, -1, 1); ty = clamp((e.clientY - b.top) / el.offsetHeight * 2 - 1, -1, 1); if (!run) { run = true; requestAnimationFrame(step); } });
+  el.addEventListener('pointerleave', () => { tx = ty = 0; });
+});
 
 /* ---------- the logo of a project draws itself ---------- */
 const drawEl = $('.draw');
@@ -101,6 +109,23 @@ if (drawEl && !still) {
     $$('path', s).forEach((p, i) => { p.setAttribute('pathLength', 1); p.removeAttribute('fill'); p.style.setProperty('--i', i); }); s.setAttribute('role', 'img'); s.setAttribute('aria-label', pic.alt); s.removeAttribute('width'); s.removeAttribute('height');
     drawEl.replaceChildren(document.importNode(s, true)); drawEl.classList.add('go');
   }).catch(() => {}).finally(() => drawEl.classList.remove('wait'));
+}
+
+/* ---------- words arrive one after the other, blocks follow quietly ---------- */
+if (!still) {
+  let n = 0;
+  // Arabic words stay whole; a run of Latin inside Arabic stays together so its order is kept
+  const words = el => { const t = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), l = []; while (t.nextNode()) l.push(t.currentNode); l.forEach(node => { const f = document.createDocumentFragment(), re = rtl ? /[A-Za-z0-9][A-Za-z0-9 .,&'’-]*[A-Za-z0-9.]|\S+/g : /\S+/g; let at = 0, k; const s = node.data; while ((k = re.exec(s))) { f.append(s.slice(at, k.index)); const w = document.createElement('span'); w.className = 'w'; w.style.setProperty('--n', n++); w.textContent = k[0]; f.append(w); at = k.index + k[0].length; } f.append(s.slice(at)); node.replaceWith(f); }); };
+  // the closing dot travels with the last word
+  const glue = el => $$('i', el).forEach(d => { const w = d.previousSibling?.nodeType === 1 ? d.previousElementSibling : null, last = w?.classList.contains('w') ? w : w && $$('.w', w).at(-1); if (last && d.textContent.trim() === '.') last.append(d); });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -9% 0px' });
+  $$('.display, .thread-point dd, .m-text h2, .st-row h2, .logo-top h1').forEach(el => { n = 0; words(el); glue(el); el.classList.add('say-in'); io.observe(el); });
+  const hero = $('.hero-title'); if (hero) {
+    n = 0; const keep = $('.points', hero), spans = $$(':scope > span', keep), mark = document.createComment(''); keep.replaceWith(mark); words(hero); const base = n; mark.replaceWith(keep); spans.forEach((s, i) => { n = i ? 0 : base; words(s); glue(s); }); hero.classList.add('say-in');
+    const go = () => { html.classList.add('ready'); hero.classList.add('in'); setTimeout(() => $$('.w', spans[0]).forEach((w, i) => w.style.setProperty('--n', i)), 2600); }; Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]).then(() => requestAnimationFrame(() => requestAnimationFrame(go)));
+  }
+  const groups = ['.hero-foot > *', '.thread > div:not(.thread-point)', '.steps li', '.honours div', '.facts > div', '.m-text p', '.contact .open, .contact .btn', '.aside', '.photo', '.credit > *', '.say', '.words li', '.cards li', '.scale li', '.proof li', '.st-nav a', '.st-top h1', '.logo-top p', '.foot > *'];
+  groups.forEach(q => $$(q).forEach(el => { if (el.closest('.glass') && !el.closest('.facts, .foot')) return; const i = [...el.parentElement.children].indexOf(el); el.style.setProperty('--n', Math.min(i, 9)); el.classList.add('rise'); io.observe(el); }));
 }
 
 /* ---------- pictures appear once, softly ---------- */

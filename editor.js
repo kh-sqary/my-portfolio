@@ -28,7 +28,7 @@ export function siteEditor(ctx) {
   // An added logo is shown in white whatever its own colour is
   const LOGO = 'image/svg+xml,image/png,image/webp', logo = f => revive({ blob: f, white: true });
   const revive = m => { if (m?.blob) m.src = URL.createObjectURL(m.blob); return m; };
-  const pictures = () => W.projects.flatMap(p => [p.cover, ...(p.logos || []), ...(p.modules || []).flatMap(m => m.items || [m])]).concat(W.photo || []).filter(Boolean);
+  const pictures = () => W.projects.flatMap(p => [p.cover, ...(p.logos || []), ...(p.strategy?.blocks || []).flatMap(b => (b.items || []).map(i => i.pic)), ...(p.modules || []).flatMap(m => m.items || [m])]).concat(W.photo || []).filter(Boolean);
 
   /* ---------- shell ---------- */
   app.innerHTML = `<header class="bar ed-bar"><button class="quiet" id="back">Back</button>
@@ -75,9 +75,10 @@ export function siteEditor(ctx) {
     function show(b) {
       on = b; const path = b.dataset.block, k = path.split('.'), i = +k.pop(), listPath = k.join('.'), list = get(listPath), kind = k[0] === 'sections' ? 'section' : k.at(-1) === 'logos' ? 'logo' : k.includes('strategy') ? (k.at(-1) === 'blocks' ? 'strategy' : 'item') : k[0] === 'projects' ? 'module' : 'item';
       const A = [['up', 'Up', i === 0], ['down', 'Down', i === list.length - 1]];
-      if (kind === 'section') A.push(['off', list[i].hidden ? 'Show' : 'Hide']); if (kind === 'item') A.push(['copy', 'Add another'], ['del', 'Delete', list.length === 1]);
+      if (kind === 'section') A.push(['off', list[i].hidden ? 'Show' : 'Hide']); if (k.at(-1) === 'dots') A.push(['link', list[i].url ? 'Change link' : 'Add link']);
+      if (kind === 'item') A.push(['copy', 'Add another'], ['del', 'Delete', list.length === 1]);
       if (kind === 'logo') A.push(['logo', 'Add logos'], ['del', 'Remove', list.length === 1]);
-      if (kind === 'strategy') A.push(['s-text', 'Add text'], ['s-big', 'Add big line'], ['s-words', 'Add words'], ['s-cards', 'Add people'], ['s-scale', 'Add scale'], ['del', 'Delete', list.length === 1]);
+      if (kind === 'strategy') A.push(['s-part', 'Add chapter'], ['s-text', 'Add text'], ['s-big', 'Add big line'], ['s-words', 'Add words'], ['s-cards', 'Add people'], ['s-scale', 'Add scale'], ['del', 'Delete', list.length === 1]);
       if (kind === 'module') A.push(['image', 'Add images'], ['text', 'Add text'], ['film', 'Add film'], ['del', 'Delete']);
       tools = d.createElement('div'); tools.id = 'kh-tools'; tools.contentEditable = 'false';
       for (const [a, l, off] of A) { const x = d.createElement('button'); x.type = 'button'; x.textContent = l; x.disabled = !!off; x.onclick = ev => { ev.preventDefault(); ev.stopPropagation(); act(a, kind, listPath, i); }; tools.append(x); }
@@ -93,6 +94,7 @@ export function siteEditor(ctx) {
     if (a === 'copy') return go(() => twins.forEach(l => l.splice(i + 1, 0, structuredClone(l[i]))));
     if (a === 'del') { go(() => twins.forEach(l => l.splice(i, 1))); return toast('Deleted. Undo brings it back.'); }
     const l = twins[0];
+    if (a === 'link') { const u = await ask({ title: 'Paste the website address', input: 'https://', ok: 'Save' }); if (u) go(() => { l[i].url = /^https?:\/\//.test(u) ? u : 'https://' + u; }); return; }
     if (a === 'logo') { const n = await pickFiles(LOGO); if (n.length) { go(() => l.splice(i + 1, 0, ...n.map(f => ({ ...logo(f), name: f.name.replace(/\.\w+$/, ''), name_ar: '', sector: '', group: l[i].group, group_ar: l[i].group_ar })))); toast('Added. Click a name to change it.'); } }
     if (a.startsWith('s-')) go(() => { const b = newStrategy().blocks.find(x => x.type === a.slice(2)); l.splice(i + 1, 0, b); });
     if (a === 'image') { const n = await imagesFrom(await pickFiles('image/*')); if (n.length) go(() => l.splice(i + 1, 0, ...n.map(revive))); }

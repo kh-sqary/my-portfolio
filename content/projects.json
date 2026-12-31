@@ -1,5 +1,5 @@
 {
- "updated": 1798715318696,
+ "updated": 1798718175257,
  "projects": [
   {
    "slug": "ateeq",
@@ -433,11 +433,159 @@
     "lead_ar": "قبل الشعار كان هناك سؤال واحد: لماذا يتردد الناس قبل شراء حجر كريم؟",
     "blocks": [
      {
+      "type": "cards",
+      "title": "In short",
+      "title_ar": "الملخص",
+      "items": [
+       {
+        "name": "The problem",
+        "name_ar": "المشكلة",
+        "text": "A market full of claims and short on trust.",
+        "text_ar": "سوق مليء بالادعاءات، وثقة قليلة.",
+        "note": "",
+        "note_ar": ""
+       },
+       {
+        "name": "The opening",
+        "name_ar": "الفرصة",
+        "text": "Knowledge and a strong identity, together. Nobody held both.",
+        "text_ar": "المعرفة مع هوية بصرية قوية. مكان لم يجمعهما فيه أحد.",
+        "note": "",
+        "note_ar": ""
+       },
+       {
+        "name": "The idea",
+        "name_ar": "الفكرة",
+        "text": "Reviving heritage.",
+        "text_ar": "إحياء الإرث.",
+        "note": "",
+        "note_ar": ""
+       },
+       {
+        "name": "The line",
+        "name_ar": "السطر",
+        "text": "A stone that is worthy, and a heritage that is Ateeq.",
+        "text_ar": "حجرٌ يليق، وإرثٌ عتيق.",
+        "note": "",
+        "note_ar": ""
+       }
+      ]
+     },
+     {
+      "type": "part",
+      "title": "Research",
+      "title_ar": "البحث",
+      "text": "The market, the competitors and the people.",
+      "text_ar": "السوق، والمنافسون، والناس."
+     },
+     {
       "type": "text",
       "title": "The market",
       "title_ar": "السوق",
       "text": "Treated and imitation stones, conflicting claims about what they do, and stores that look the same. There is plenty of supply. What's missing is trust.",
       "text_ar": "أحجار معالجة ومقلّدة، ومعلومات متضاربة عن خصائصها، ومتاجر متشابهة في طريقة العرض. المعروض كثير، والثقة قليلة."
+     },
+     {
+      "type": "map",
+      "title": "The positioning map",
+      "title_ar": "خارطة التموضع",
+      "text": "I studied nine gemstone and prayer bead sellers. Some know their stones but have no identity. A few have an identity but little knowledge. The corner that has both was empty.",
+      "text_ar": "حللت تسع علامات في سوق الأحجار والسبح. بعضها يعرف الحجر ولا يملك هوية، وقليل منها يملك هوية واضحة. والركن الذي يجمع المعرفة والهوية كان فارغًا.",
+      "x0": "Beliefs and myths",
+      "x0_ar": "المعتقدات والخرافات",
+      "x1": "Knowledge and transparency",
+      "x1_ar": "المعرفة والشفافية",
+      "y0": "Weak identity",
+      "y0_ar": "هوية ضعيفة",
+      "y1": "Strong identity",
+      "y1_ar": "هوية قوية",
+      "me": [
+       0.76,
+       0.78
+      ],
+      "dots": [
+       {
+        "at": [
+         0.18,
+         0.26
+        ],
+        "name": "",
+        "name_ar": "",
+        "url": ""
+       },
+       {
+        "at": [
+         0.4,
+         0.12
+        ],
+        "name": "",
+        "name_ar": "",
+        "url": ""
+       },
+       {
+        "at": [
+         -0.1,
+         -0.07
+        ],
+        "name": "",
+        "name_ar": "",
+        "url": ""
+       },
+       {
+        "at": [
+         0.95,
+         -0.13
+        ],
+        "name": "",
+        "name_ar": "",
+        "url": ""
+       },
+       {
+        "at": [
+         0.74,
+         -0.51
+        ],
+        "name": "",
+        "name_ar": "",
+        "url": ""
+       },
+       {
+        "at": [
+         0.8,
+         -0.63
+        ],
+        "name": "",
+        "name_ar": "",
+        "url": ""
+       },
+       {
+        "at": [
+         0.84,
+         -0.88
+        ],
+        "name": "",
+        "name_ar": "",
+        "url": ""
+       },
+       {
+        "at": [
+         -0.12,
+         -0.71
+        ],
+        "name": "",
+        "name_ar": "",
+        "url": ""
+       },
+       {
+        "at": [
+         -0.52,
+         -0.71
+        ],
+        "name": "",
+        "name_ar": "",
+        "url": ""
+       }
+      ]
      },
      {
       "type": "cards",
@@ -471,6 +619,52 @@
       ]
      },
      {
+      "type": "part",
+      "title": "Core",
+      "title_ar": "الجوهر",
+      "text": "What the brand is, before how it looks.",
+      "text_ar": "ما هي العلامة، قبل أن نسأل كيف تبدو."
+     },
+     {
+      "type": "cards",
+      "title": "Four directions",
+      "title_ar": "أربعة اتجاهات",
+      "items": [
+       {
+        "name": "Islamic",
+        "name_ar": "إسلامي",
+        "text": "The spirit of Islamic art, felt in the script and the ornament.",
+        "text_ar": "روح الفن الإسلامي، تظهر في الخط والزخرفة.",
+        "note": "",
+        "note_ar": ""
+       },
+       {
+        "name": "Egyptian",
+        "name_ar": "مصري",
+        "text": "From Mamluk Cairo and the stone its buildings were carved in.",
+        "text_ar": "من القاهرة المملوكية، ومن الحجر الذي نُقشت عليه عمائرها.",
+        "note": "",
+        "note_ar": ""
+       },
+       {
+        "name": "Arabic",
+        "name_ar": "عربي",
+        "text": "Arabic leads. The lettering is the hero of the whole identity.",
+        "text_ar": "العربية أولًا، والخط هو بطل الهوية كلها.",
+        "note": "",
+        "note_ar": ""
+       },
+       {
+        "name": "Authentic",
+        "name_ar": "أصيل",
+        "text": "Knowledge and transparency. The stone as it is, with its origin and no myths.",
+        "text_ar": "معرفة وشفافية. الحجر كما هو، بمنشئه، وبلا ادعاءات.",
+        "note": "",
+        "note_ar": ""
+       }
+      ]
+     },
+     {
       "type": "big",
       "title": "The essence",
       "title_ar": "الجوهر",
@@ -481,10 +675,24 @@
      },
      {
       "type": "text",
-      "title": "The ambition",
+      "title": "Purpose",
+      "title_ar": "الغاية",
+      "text": "To present gemstones as they truly are, through an experience that builds trust and knowledge, away from unproven beliefs and claims.",
+      "text_ar": "نوجد لنعيد تقديم الأحجار الكريمة كما هي، من خلال تجربة تبني الثقة وترسّخ المعرفة، بعيدًا عن المعتقدات والادعاءات غير المثبتة."
+     },
+     {
+      "type": "text",
+      "title": "Vision",
       "title_ar": "الرؤية",
-      "text": "To become the most trusted gemstone brand in the Arab world, through knowledge, transparency and authenticity.",
-      "text_ar": "أن تصبح عتيق العلامة الأكثر موثوقية في العالم العربي للأحجار الكريمة، بالمعرفة والشفافية والأصالة."
+      "text": "To become the most trusted gemstone brand in the Arab world, by redefining the field through knowledge, transparency and authenticity.",
+      "text_ar": "أن تصبح عتيق العلامة التجارية الأكثر موثوقية في العالم العربي للأحجار الكريمة، بإعادة تعريف هذا المجال بالمعرفة والشفافية والأصالة."
+     },
+     {
+      "type": "text",
+      "title": "Mission",
+      "title_ar": "الرسالة",
+      "text": "To offer genuine stones and high quality pieces, backed by knowledge, so every customer can trust what they own.",
+      "text_ar": "نلتزم بتقديم أحجار كريمة أصيلة ومنتجات عالية الجودة، مدعومة بالمعرفة والشفافية، تمنح عملاءنا الثقة في كل قطعة يقتنونها."
      },
      {
       "type": "words",
@@ -494,9 +702,16 @@
       "words_ar": "المعرفة\nالشفافية\nالإرث\nالأصالة\nالحرفية\nالثقة"
      },
      {
-      "type": "scale",
-      "title": "The personality",
+      "type": "part",
+      "title": "Personality",
       "title_ar": "الشخصية",
+      "text": "If Ateeq were a person in the room.",
+      "text_ar": "لو كانت عتيق شخصًا يجلس معك."
+     },
+     {
+      "type": "scale",
+      "title": "The scale",
+      "title_ar": "المقياس",
       "rows": [
        {
         "a": "Simple",
@@ -578,13 +793,134 @@
       "words_ar": "موثوق\nراقٍ\nملهم\nمعرفي\nصادق\nغير متكلف"
      },
      {
+      "type": "words",
+      "title": "The attributes",
+      "title_ar": "السمات",
+      "words": "Authentic\nKnowledgeable\nContemporary\nTransparent\nTrusted\nLuxurious\nPrecise\nElegant",
+      "words_ar": "أصيل\nمعرفي\nمعاصر\nشفاف\nموثوق\nفاخر\nمتقن\nأنيق"
+     },
+     {
+      "type": "part",
+      "title": "Expression",
+      "title_ar": "التعبير",
+      "text": "How all of this is said and seen.",
+      "text_ar": "كيف يُقال كل هذا، وكيف يُرى."
+     },
+     {
       "type": "big",
-      "title": "The line",
-      "title_ar": "السطر",
-      "big": "Ateeq Heritage",
-      "big_ar": "إرث عتيق",
-      "text": "Two words that hold the whole promise.",
-      "text_ar": "كلمتان تلخصان الفلسفة كلها."
+      "title": "The slogan",
+      "title_ar": "الشعار اللفظي",
+      "big": "A stone that is worthy, and a heritage that is Ateeq",
+      "big_ar": "حجرٌ يليق، وإرثٌ عتيق",
+      "text": "",
+      "text_ar": ""
+     },
+     {
+      "type": "proof",
+      "title": "From strategy to design",
+      "title_ar": "من الاستراتيجية إلى التصميم",
+      "items": [
+       {
+        "name": "Heritage",
+        "name_ar": "الإرث",
+        "text": "A logotype drawn from Mamluk thuluth, with a long kashida that joins past and present.",
+        "text_ar": "شعار من الثلث المملوكي، بكشيدة طويلة تصل الماضي بالحاضر.",
+        "note": "",
+        "note_ar": "",
+        "pic": {
+         "src": "/content/media/ateeq/2eae1e.webp",
+         "w": 3840,
+         "h": 2160,
+         "set": [
+          [
+           1200,
+           "/content/media/ateeq/2eae1e-1200.webp"
+          ],
+          [
+           1920,
+           "/content/media/ateeq/2eae1e-1920.webp"
+          ],
+          [
+           3840,
+           "/content/media/ateeq/2eae1e.webp"
+          ]
+         ],
+         "alt": "Ateeq logotype in ivory on emerald"
+        }
+       },
+       {
+        "name": "Transparency",
+        "name_ar": "الشفافية",
+        "text": "A certificate for the stone, with its origin on the page.",
+        "text_ar": "شهادة أصالة للحجر، ومنشؤه مكتوب فيها.",
+        "note": "",
+        "note_ar": "",
+        "pic": {
+         "src": "/content/media/ateeq/6c8f98.webp",
+         "w": 1920,
+         "h": 1072,
+         "set": [
+          [
+           1200,
+           "/content/media/ateeq/6c8f98-1200.webp"
+          ],
+          [
+           1920,
+           "/content/media/ateeq/6c8f98.webp"
+          ]
+         ],
+         "alt": "Gemstone certificate and tag"
+        }
+       },
+       {
+        "name": "Knowledge",
+        "name_ar": "المعرفة",
+        "text": "Every stone sits beside a card that names it.",
+        "text_ar": "كل حجر بجانبه بطاقة تعرّف به.",
+        "note": "",
+        "note_ar": "",
+        "pic": {
+         "src": "/content/media/ateeq/0437d9.webp",
+         "w": 1920,
+         "h": 1072,
+         "set": [
+          [
+           1200,
+           "/content/media/ateeq/0437d9-1200.webp"
+          ],
+          [
+           1920,
+           "/content/media/ateeq/0437d9.webp"
+          ]
+         ],
+         "alt": "Colour palette shown as labelled gemstones"
+        }
+       },
+       {
+        "name": "The experience",
+        "name_ar": "التجربة",
+        "text": "Velvet, wax seal and paper, because opening the box is the first touch.",
+        "text_ar": "مخمل وختم شمع وورق، لأن فتح العلبة أول لمسة مع العلامة.",
+        "note": "",
+        "note_ar": "",
+        "pic": {
+         "src": "/content/media/ateeq/fd0a79.webp",
+         "w": 1920,
+         "h": 1072,
+         "set": [
+          [
+           1200,
+           "/content/media/ateeq/fd0a79-1200.webp"
+          ],
+          [
+           1920,
+           "/content/media/ateeq/fd0a79.webp"
+          ]
+         ],
+         "alt": "Gift box with wax seal"
+        }
+       }
+      ]
      }
     ]
    }
@@ -1028,8 +1364,54 @@
     "lead_ar": "أغلب المنافسين في السوق السعودي يتكلمون بالإنجليزية. ومن هذا الفراغ بدأت وريف.",
     "blocks": [
      {
+      "type": "cards",
+      "title": "In short",
+      "title_ar": "الملخص",
+      "items": [
+       {
+        "name": "The problem",
+        "name_ar": "المشكلة",
+        "text": "The luxurious names in the market speak English.",
+        "text_ar": "العلامات الفاخرة في السوق تتكلم بالإنجليزية.",
+        "note": "",
+        "note_ar": ""
+       },
+       {
+        "name": "The opening",
+        "name_ar": "الفرصة",
+        "text": "A brand that is Arabic and luxurious.",
+        "text_ar": "علامة عربية وفاخرة في الوقت نفسه.",
+        "note": "",
+        "note_ar": ""
+       },
+       {
+        "name": "The idea",
+        "name_ar": "الفكرة",
+        "text": "Crafted serenity.",
+        "text_ar": "صناعة الملاذ.",
+        "note": "",
+        "note_ar": ""
+       },
+       {
+        "name": "The line",
+        "name_ar": "السطر",
+        "text": "The art of crafting sanctuary.",
+        "text_ar": "فن صناعة الملاذ.",
+        "note": "",
+        "note_ar": ""
+       }
+      ]
+     },
+     {
+      "type": "part",
+      "title": "Research",
+      "title_ar": "البحث",
+      "text": "The market, the competitors and the people.",
+      "text_ar": "السوق، والمنافسون، والناس."
+     },
+     {
       "type": "map",
-      "title": "The position",
+      "title": "The positioning map",
       "title_ar": "خارطة التموضع",
       "text": "I placed the competitors on two lines: Arabic or English, economical or luxurious. The corner that is both Arabic and luxurious was empty.",
       "text_ar": "وضعت المنافسين على محورين: عربي أم إنجليزي، واقتصادي أم فاخر. وكان الركن العربي الفاخر فارغًا.",
@@ -1043,33 +1425,63 @@
       "y1_ar": "عربي",
       "me": [
        0.72,
-       0.7
+       0.72
       ],
       "dots": [
-       [
-        -0.78,
-        0.2
-       ],
-       [
-        -0.06,
-        0.2
-       ],
-       [
-        -0.06,
-        -0.04
-       ],
-       [
-        0.53,
-        -0.46
-       ],
-       [
-        0.86,
-        -0.6
-       ],
-       [
-        0.83,
-        -0.9
-       ]
+       {
+        "at": [
+         -0.77,
+         0.2
+        ],
+        "name": "Najmat Al Bustan",
+        "name_ar": "نجمة البستان",
+        "url": "https://albustanstar.com/"
+       },
+       {
+        "at": [
+         -0.05,
+         0.22
+        ],
+        "name": "Jamal Landscaping",
+        "name_ar": "جمال لاندسكيب",
+        "url": "https://jamal-landscaping.com/"
+       },
+       {
+        "at": [
+         -0.05,
+         -0.06
+        ],
+        "name": "KAAS Group",
+        "name_ar": "مجموعة كاس",
+        "url": "https://kaasgroup.com/"
+       },
+       {
+        "at": [
+         0.53,
+         -0.44
+        ],
+        "name": "Modern Gardens",
+        "name_ar": "مودرن جاردنز",
+        "url": ""
+       },
+       {
+        "at": [
+         0.86,
+         -0.6
+        ],
+        "name": "Pine Landscaping",
+        "name_ar": "باين لاندسكيب",
+        "url": "https://pine.sa/"
+       },
+       {
+        "at": [
+         0.83,
+         -0.89
+        ],
+        "name": "Elite Landscape",
+        "name_ar": "إيليت لاندسكيب",
+        "url": "https://elitelandscape-sa.com/"
+       }
       ]
      },
      {
@@ -1104,6 +1516,13 @@
       ]
      },
      {
+      "type": "part",
+      "title": "Core",
+      "title_ar": "الجوهر",
+      "text": "What the brand is, before how it looks.",
+      "text_ar": "ما هي العلامة، قبل أن نسأل كيف تبدو."
+     },
+     {
       "type": "big",
       "title": "The essence",
       "title_ar": "الجوهر",
@@ -1113,44 +1532,32 @@
       "text_ar": "هدوء وطبيعة وعمارة في تجربة معيشية واحدة، من فلسفة الظل والملاذ."
      },
      {
-      "type": "cards",
-      "title": "The name",
-      "title_ar": "الاسم",
-      "items": [
-       {
-        "name": "Shade and serenity, the chosen route",
-        "name_ar": "الظل والسكينة، الاتجاه المختار",
-        "text": "In desert gardens, shade and water meant rest.",
-        "text_ar": "في حدائق الصحراء، كان الظل والماء يعنيان الراحة.",
-        "note": "Warif, Wareef, Afya, Rawa, Sukoon",
-        "note_ar": "وارف، وريف، أفياء، رواء، سكون"
-       },
-       {
-        "name": "The spirit of Hejaz",
-        "name_ar": "روح الحجاز",
-        "text": "Where the sea meets the mountain, and nature meets hospitality.",
-        "text_ar": "حيث يلتقي البحر بالجبل، والطبيعة بالعمارة والضيافة.",
-        "note": "Rawha, Ruba, Tall, Mada, Wajad",
-        "note_ar": "روحاء، رُبى، طَلّ، مدى، وجاد"
-       },
-       {
-        "name": "Islamic and Andalusian gardens",
-        "name_ar": "الحدائق الإسلامية والأندلسية",
-        "text": "Water, shade, symmetry and stillness.",
-        "text_ar": "الماء والظل والتناظر والسكينة.",
-        "note": "Jana, Rawd, Suqya, Uns, Safa",
-        "note_ar": "جنى، روض، سقيا، أنس، صفا"
-       }
-      ]
+      "type": "text",
+      "title": "Purpose",
+      "title_ar": "الغاية",
+      "text": "To make outdoor spaces that bring calm, nature and architecture into everyday life.",
+      "text_ar": "صنع مساحات خارجية معاصرة تجمع الهدوء والطبيعة والعمارة في تجربة معيشية راقية، من فلسفة الظل والملاذ."
      },
      {
-      "type": "big",
-      "title": "Why Wareef",
-      "title_ar": "لماذا وريف",
-      "big": "Wareef",
-      "big_ar": "وريف",
-      "text": "The name carries shade and rest. It is modern, easy to say, and far from what the competitors are called.",
-      "text_ar": "اسم يحمل إحساس الظل والراحة، معاصر وسهل النطق، وبعيد عن الأسماء التقليدية في السوق."
+      "type": "text",
+      "title": "Vision",
+      "title_ar": "الرؤية",
+      "text": "To become the Arab reference for outdoor spaces where nature, architecture and serenity meet.",
+      "text_ar": "أن تصبح وريف المرجع العربي في تصميم المساحات الخارجية التي تجمع الطبيعة والعمارة والسكينة."
+     },
+     {
+      "type": "text",
+      "title": "Mission",
+      "title_ar": "الرسالة",
+      "text": "To design and build contemporary outdoor spaces, inspired by shade and shelter, that give people rest and a sense of belonging.",
+      "text_ar": "تصميم وتنفيذ مساحات خارجية معاصرة، مستوحاة من فلسفة الظل والملاذ، تمنح الإنسان الراحة والانتماء والسكينة."
+     },
+     {
+      "type": "text",
+      "title": "The promise",
+      "title_ar": "الوعد",
+      "text": "A moment of stillness inside a fast life.",
+      "text_ar": "لحظات من السكينة وسط إيقاع الحياة الحديثة."
      },
      {
       "type": "words",
@@ -1160,9 +1567,16 @@
       "words_ar": "السكينة\nالتوازن\nالرقي\nالأصالة\nالحرفية\nالانتماء"
      },
      {
-      "type": "scale",
-      "title": "The personality",
+      "type": "part",
+      "title": "Personality",
       "title_ar": "الشخصية",
+      "text": "If Wareef were a person in the room.",
+      "text_ar": "لو كانت وريف شخصًا يجلس معك."
+     },
+     {
+      "type": "scale",
+      "title": "The scale",
+      "title_ar": "المقياس",
       "rows": [
        {
         "a": "Simple",
@@ -1230,6 +1644,13 @@
       ]
      },
      {
+      "type": "text",
+      "title": "The archetype",
+      "title_ar": "النمط",
+      "text": "Creator and Sage. One builds the place, the other knows why people need it.",
+      "text_ar": "الصانع والحكيم. الأول يبني المكان، والثاني يعرف لماذا يحتاجه الناس."
+     },
+     {
       "type": "words",
       "title": "The voice",
       "title_ar": "الصوت",
@@ -1237,13 +1658,186 @@
       "words_ar": "هادئ\nراقٍ\nمعاصر\nواثق\nشاعري\nغير متكلف"
      },
      {
+      "type": "words",
+      "title": "The attributes",
+      "title_ar": "السمات",
+      "words": "Calm\nRefined\nContemporary\nBalanced\nArchitectural\nLuxurious\nIntentional\nRooted",
+      "words_ar": "هادئ\nراقٍ\nمعاصر\nمتزن\nمعماري\nفاخر\nمقصود\nانتمائي"
+     },
+     {
+      "type": "part",
+      "title": "Expression",
+      "title_ar": "التعبير",
+      "text": "How all of this is said and seen.",
+      "text_ar": "كيف يُقال كل هذا، وكيف يُرى."
+     },
+     {
+      "type": "cards",
+      "title": "The name",
+      "title_ar": "الاسم",
+      "items": [
+       {
+        "name": "Shade and serenity, the chosen route",
+        "name_ar": "الظل والسكينة، الاتجاه المختار",
+        "text": "In desert gardens, shade and water meant rest.",
+        "text_ar": "في حدائق الصحراء، كان الظل والماء يعنيان الراحة.",
+        "note": "Warif, Wareef, Afya, Rawa, Sukoon",
+        "note_ar": "وارف، وريف، أفياء، رواء، سكون"
+       },
+       {
+        "name": "The spirit of Hejaz",
+        "name_ar": "روح الحجاز",
+        "text": "Where the sea meets the mountain, and nature meets hospitality.",
+        "text_ar": "حيث يلتقي البحر بالجبل، والطبيعة بالعمارة والضيافة.",
+        "note": "Rawha, Ruba, Tall, Mada, Wajad",
+        "note_ar": "روحاء، رُبى، طَلّ، مدى، وجاد"
+       },
+       {
+        "name": "Islamic and Andalusian gardens",
+        "name_ar": "الحدائق الإسلامية والأندلسية",
+        "text": "Water, shade, symmetry and stillness.",
+        "text_ar": "الماء والظل والتناظر والسكينة.",
+        "note": "Jana, Rawd, Suqya, Uns, Safa",
+        "note_ar": "جنى، روض، سقيا، أنس، صفا"
+       }
+      ]
+     },
+     {
       "type": "big",
-      "title": "The line",
-      "title_ar": "السطر",
+      "title": "Why Wareef",
+      "title_ar": "لماذا وريف",
+      "big": "Wareef",
+      "big_ar": "وريف",
+      "text": "The name carries shade and rest. It is modern, easy to say, and far from what the competitors are called.",
+      "text_ar": "اسم يحمل إحساس الظل والراحة، معاصر وسهل النطق، وبعيد عن الأسماء التقليدية في السوق."
+     },
+     {
+      "type": "big",
+      "title": "The slogan",
+      "title_ar": "الشعار اللفظي",
       "big": "The art of crafting sanctuary",
       "big_ar": "فن صناعة الملاذ",
       "text": "",
       "text_ar": ""
+     },
+     {
+      "type": "proof",
+      "title": "From strategy to design",
+      "title_ar": "من الاستراتيجية إلى التصميم",
+      "items": [
+       {
+        "name": "Arabic first",
+        "name_ar": "العربية أولًا",
+        "text": "The Arabic word leads the logo and the Latin sits quietly under it.",
+        "text_ar": "الكلمة العربية تقود الشعار، واللاتيني يجلس تحتها بهدوء.",
+        "note": "",
+        "note_ar": "",
+        "pic": {
+         "src": "/content/media/wareef/58a6f4.webp",
+         "w": 3840,
+         "h": 2160,
+         "set": [
+          [
+           1200,
+           "/content/media/wareef/58a6f4-1200.webp"
+          ],
+          [
+           1920,
+           "/content/media/wareef/58a6f4-1920.webp"
+          ],
+          [
+           3840,
+           "/content/media/wareef/58a6f4.webp"
+          ]
+         ],
+         "alt": "Wareef logotype in sand on green"
+        }
+       },
+       {
+        "name": "Belonging",
+        "name_ar": "الانتماء",
+        "text": "Greens, sand and night blue, taken from the garden and the desert.",
+        "text_ar": "أخضر ورمل وأزرق ليلي، من الحديقة ومن الصحراء.",
+        "note": "",
+        "note_ar": "",
+        "pic": {
+         "src": "/content/media/wareef/1cc586.webp",
+         "w": 2800,
+         "h": 1575,
+         "set": [
+          [
+           1200,
+           "/content/media/wareef/1cc586-1200.webp"
+          ],
+          [
+           1920,
+           "/content/media/wareef/1cc586-1920.webp"
+          ],
+          [
+           2800,
+           "/content/media/wareef/1cc586.webp"
+          ]
+         ],
+         "alt": "Colour palette"
+        }
+       },
+       {
+        "name": "Serenity",
+        "name_ar": "السكينة",
+        "text": "Few words on the sign, and the garden does the rest.",
+        "text_ar": "كلمات قليلة على اللافتة، والحديقة تكمل الكلام.",
+        "note": "",
+        "note_ar": "",
+        "pic": {
+         "src": "/content/media/wareef/e60f8e.webp",
+         "w": 2800,
+         "h": 1575,
+         "set": [
+          [
+           1200,
+           "/content/media/wareef/e60f8e-1200.webp"
+          ],
+          [
+           1920,
+           "/content/media/wareef/e60f8e-1920.webp"
+          ],
+          [
+           2800,
+           "/content/media/wareef/e60f8e.webp"
+          ]
+         ],
+         "alt": "Wareef sign among palms"
+        }
+       },
+       {
+        "name": "The voice",
+        "name_ar": "الصوت",
+        "text": "Short, calm sentences on social, one thought at a time.",
+        "text_ar": "جمل قصيرة وهادئة على السوشيال، فكرة واحدة في كل مرة.",
+        "note": "",
+        "note_ar": "",
+        "pic": {
+         "src": "/content/media/wareef/d970a4.webp",
+         "w": 2800,
+         "h": 1575,
+         "set": [
+          [
+           1200,
+           "/content/media/wareef/d970a4-1200.webp"
+          ],
+          [
+           1920,
+           "/content/media/wareef/d970a4-1920.webp"
+          ],
+          [
+           2800,
+           "/content/media/wareef/d970a4.webp"
+          ]
+         ],
+         "alt": "Social stories"
+        }
+       }
+      ]
      }
     ]
    },
@@ -1797,6 +2391,52 @@
     "lead_ar": "برج لا تبيع عقارًا فقط، بل تساعد العميل على أن يأخذ القرار الصحيح.",
     "blocks": [
      {
+      "type": "cards",
+      "title": "In short",
+      "title_ar": "الملخص",
+      "items": [
+       {
+        "name": "The problem",
+        "name_ar": "المشكلة",
+        "text": "Real estate brands sell with the same symbols and promises.",
+        "text_ar": "علامات العقار تبيع بالرموز نفسها والوعود نفسها.",
+        "note": "",
+        "note_ar": ""
+       },
+       {
+        "name": "The opening",
+        "name_ar": "الفرصة",
+        "text": "Talk about the investment and help with the decision.",
+        "text_ar": "أن نتكلم عن الاستثمار، ونساعد في القرار.",
+        "note": "",
+        "note_ar": ""
+       },
+       {
+        "name": "The idea",
+        "name_ar": "الفكرة",
+        "text": "Value before the sale.",
+        "text_ar": "القيمة قبل البيع.",
+        "note": "",
+        "note_ar": ""
+       },
+       {
+        "name": "The line",
+        "name_ar": "السطر",
+        "text": "Where value rises.",
+        "text_ar": "حيث ترتفع القيمة.",
+        "note": "",
+        "note_ar": ""
+       }
+      ]
+     },
+     {
+      "type": "part",
+      "title": "Core",
+      "title_ar": "الجوهر",
+      "text": "What the brand is, before how it looks.",
+      "text_ar": "ما هي العلامة، قبل أن نسأل كيف تبدو."
+     },
+     {
       "type": "text",
       "title": "The idea",
       "title_ar": "الفكرة",
@@ -1853,10 +2493,24 @@
      },
      {
       "type": "text",
-      "title": "The purpose",
-      "title_ar": "الهدف",
+      "title": "Purpose",
+      "title_ar": "الغاية",
       "text": "To help clients make smart property decisions that bring them stability and a better way of living.",
       "text_ar": "تمكين العملاء من اتخاذ قرارات عقارية ذكية، تضمن لهم الاستقرار وترتقي بأسلوب حياتهم."
+     },
+     {
+      "type": "text",
+      "title": "Vision",
+      "title_ar": "الرؤية",
+      "text": "To be one of the leading real estate names people connect with trust and smart investment.",
+      "text_ar": "أن تصبح برج واحدة من أبرز العلامات العقارية التي ترتبط بالثقة والاستثمار الذكي."
+     },
+     {
+      "type": "text",
+      "title": "Mission",
+      "title_ar": "الرسالة",
+      "text": "To offer carefully chosen opportunities, with professional advice behind every decision.",
+      "text_ar": "تقديم فرص عقارية مختارة بعناية، مدعومة باستشارات احترافية، لقرارات مدروسة."
      },
      {
       "type": "words",
@@ -1866,9 +2520,16 @@
       "words_ar": "اختيار دقيق للمشروعات\nتوجه استثماري واضح\nشفافية في التعامل"
      },
      {
-      "type": "words",
-      "title": "The personality",
+      "type": "part",
+      "title": "Personality",
       "title_ar": "الشخصية",
+      "text": "If Borj were a person in the room.",
+      "text_ar": "لو كانت برج شخصًا يجلس معك."
+     },
+     {
+      "type": "words",
+      "title": "The attributes",
+      "title_ar": "السمات",
       "words": "Confident\nProfessional\nStrategic\nModern\nLuxurious",
       "words_ar": "واثقة\nاحترافية\nاستراتيجية\nعصرية\nفاخرة"
      },
@@ -1880,6 +2541,13 @@
       "text_ar": "واضح ومباشر وواثق. لغة قوية ومختصرة، بلا مبالغة تسويقية ولا عاطفة زائدة."
      },
      {
+      "type": "part",
+      "title": "Expression",
+      "title_ar": "التعبير",
+      "text": "How all of this is said and seen.",
+      "text_ar": "كيف يُقال كل هذا، وكيف يُرى."
+     },
+     {
       "type": "big",
       "title": "One of the lines",
       "title_ar": "من السطور المقترحة",
@@ -1887,6 +2555,125 @@
       "big_ar": "حيث ترتفع القيمة",
       "text": "",
       "text_ar": ""
+     },
+     {
+      "type": "proof",
+      "title": "From strategy to design",
+      "title_ar": "من الاستراتيجية إلى التصميم",
+      "items": [
+       {
+        "name": "Stability",
+        "name_ar": "الثبات",
+        "text": "A wordmark built on a strict grid, letter by letter.",
+        "text_ar": "شعار حروفي مبني على شبكة، حرفًا بعد حرف.",
+        "note": "",
+        "note_ar": "",
+        "pic": {
+         "src": "/content/media/borj/f36e3b.webp",
+         "w": 2800,
+         "h": 1575,
+         "set": [
+          [
+           1200,
+           "/content/media/borj/f36e3b-1200.webp"
+          ],
+          [
+           1920,
+           "/content/media/borj/f36e3b-1920.webp"
+          ],
+          [
+           2800,
+           "/content/media/borj/f36e3b.webp"
+          ]
+         ],
+         "alt": "Wordmark construction grid"
+        }
+       },
+       {
+        "name": "Clarity",
+        "name_ar": "الوضوح",
+        "text": "One sentence and a lot of open space.",
+        "text_ar": "جملة واحدة، ومساحة مفتوحة حولها.",
+        "note": "",
+        "note_ar": "",
+        "pic": {
+         "src": "/content/media/borj/df01ee.webp",
+         "w": 2800,
+         "h": 1575,
+         "set": [
+          [
+           1200,
+           "/content/media/borj/df01ee-1200.webp"
+          ],
+          [
+           1920,
+           "/content/media/borj/df01ee-1920.webp"
+          ],
+          [
+           2800,
+           "/content/media/borj/df01ee.webp"
+          ]
+         ],
+         "alt": "Wall sign: Built on vision, defined by value"
+        }
+       },
+       {
+        "name": "Trust",
+        "name_ar": "الثقة",
+        "text": "Deep navy and blue gray, with nothing loud.",
+        "text_ar": "كحلي عميق وأزرق رمادي، بلا لون صاخب.",
+        "note": "",
+        "note_ar": "",
+        "pic": {
+         "src": "/content/media/borj/2235a0.webp",
+         "w": 2800,
+         "h": 1575,
+         "set": [
+          [
+           1200,
+           "/content/media/borj/2235a0-1200.webp"
+          ],
+          [
+           1920,
+           "/content/media/borj/2235a0-1920.webp"
+          ],
+          [
+           2800,
+           "/content/media/borj/2235a0.webp"
+          ]
+         ],
+         "alt": "Colour palette"
+        }
+       },
+       {
+        "name": "The long view",
+        "name_ar": "النظر البعيد",
+        "text": "Photography that always looks up.",
+        "text_ar": "صور تنظر دائمًا إلى أعلى.",
+        "note": "",
+        "note_ar": "",
+        "pic": {
+         "src": "/content/media/borj/d18f91.webp",
+         "w": 2800,
+         "h": 1575,
+         "set": [
+          [
+           1200,
+           "/content/media/borj/d18f91-1200.webp"
+          ],
+          [
+           1920,
+           "/content/media/borj/d18f91-1920.webp"
+          ],
+          [
+           2800,
+           "/content/media/borj/d18f91.webp"
+          ]
+         ],
+         "alt": "Photographic direction"
+        }
+       }
+      ]
      }
     ]
    }
@@ -1920,20 +2707,21 @@
    "point_ar": "ابتسامة بثقة",
    "form_ar": "حروف ناعمة الانحناء وسيقان واثقة، ونجمة صغيرة في حرف X مثل لمعة الابتسامة.",
    "cover": {
-    "src": "/content/media/smilux/f4dc3f.webp",
-    "w": 1400,
-    "h": 788,
+    "src": "/content/media/smilux/stationery.webp",
+    "w": 1800,
+    "h": 1201,
     "set": [
      [
       1200,
-      "/content/media/smilux/f4dc3f-1200.webp"
+      "/content/media/smilux/stationery-1200.webp"
      ],
      [
-      1400,
-      "/content/media/smilux/f4dc3f.webp"
+      1800,
+      "/content/media/smilux/stationery.webp"
      ]
     ],
-    "alt": "Smilux sign on a glass facade"
+    "alt": "Smilux letterhead, envelope and business cards",
+    "alt_ar": "ورقيات سمايلوكس: ورقة رسمية وظرف وكروت"
    },
    "modules": [
     {

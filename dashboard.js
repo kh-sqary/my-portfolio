@@ -134,7 +134,7 @@ function openEditor() {
     store: { get: id => store('readonly', s => s.get(id)), put: x => store('readwrite', s => s.put(x)), del: dropDraft },
     async publish(W, base, say) {
       say('Checking'); if ((await pull()).updated !== base) throw new Error('The site was published from somewhere else since you opened it. Go back and open the editor again.');
-      const media = [], list = []; for (const p of W.projects) { const u = await upload([p.cover, ...(p.logos || []), ...(p.modules || [])], p.slug, say); media.push(...u.media); list.push({ ...p, cover: u.clean(p.cover), ...(p.logos ? { logos: p.logos.map(u.clean) } : {}), modules: (p.modules || []).map(u.clean) }); }
+      const media = [], list = []; for (const p of W.projects) { const u = await upload([p.cover, ...(p.logos || []), ...(p.strategy?.blocks || []).flatMap(b => (b.items || []).map(i => i.pic)), ...(p.modules || [])], p.slug, say); media.push(...u.media); list.push({ ...p, cover: u.clean(p.cover), ...(p.logos ? { logos: p.logos.map(u.clean) } : {}), ...(p.strategy ? { strategy: { ...p.strategy, blocks: p.strategy.blocks.map(b => b.items ? { ...b, items: b.items.map(i => i.pic ? { ...i, pic: u.clean(i.pic) } : i) } : b) } } : {}), modules: (p.modules || []).map(u.clean) }); }
       const u = await upload([W.photo], 'site', say); media.push(...u.media); const { projects: _, ...rest } = W; rest.photo = u.clean(W.photo) || null; say('Publishing');
       const stamp = await commit('Edit the site', (l, now) => { l.splice(0, l.length, ...list); now.site = rest; }, media); toast('Published. The site updates in about a minute.'); watchLive(stamp, '/');
     }
