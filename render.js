@@ -128,7 +128,7 @@ ${main}
 const low = s => { const x = bare(s); return x.charAt(0).toLowerCase() + x.slice(1); };
 const caseHTML = (p, lang) => `
         <article class="case" style="${theme(p)}">
-          <a class="case-cover" data-scene="full" href="${root(lang)}/work/${esc(p.slug)}" aria-label="${esc(tr(p, 'title', lang))}, ${esc(T[lang].open)}">${p.logos ? `<div class="mini" data-logos="${esc(p.logos.slice(0, 12).map(l => l.src).join('|'))}"><img src="${url(p.logos[0].src)}" alt="" /><img src="${url(p.logos[0].src)}" alt="" /></div>` : img(p.cover, { lang, alt: tr(p, 'title', lang), path: `projects.${p.slug}.cover` })}
+          <a class="case-cover${p.grain === false ? '' : ' grain'}" data-scene="full" href="${root(lang)}/work/${esc(p.slug)}" aria-label="${esc(tr(p, 'title', lang))}, ${esc(T[lang].open)}">${p.logos ? `<div class="mini" data-logos="${esc(p.logos.slice(0, 12).map(l => l.src).join('|'))}"><img src="${url(p.logos[0].src)}" alt="" /><img src="${url(p.logos[0].src)}" alt="" /></div>` : img(p.cover, { lang, alt: tr(p, 'title', lang), path: `projects.${p.slug}.cover` })}
             <div class="plate glass"><h3>${names(p, lang)}</h3><p>${['sector', 'place', 'year'].filter(k => p[k]).map(k => k === 'year' ? ed(`projects.${p.slug}.year`, p.year) : pt(p, k, lang)).join(lang === 'ar' ? '، ' : ', ')}</p></div></a>
           ${thread(p, lang)}
         </article>`;
@@ -182,7 +182,7 @@ ${(T.sections || SECTION_IDS.map(id => ({ id }))).map((s, i) => SECTIONS[s.id] &
 /* ---------- project ---------- */
 const logoRoom = (p, lang) => `
     <section class="logo-top" data-aura="edge"><h1 class="display">${names(p, lang)}</h1><p>${pt(p, 'problem', lang)}</p></section>
-    <ul class="logos" data-aura="rest">${p.logos.map(l => { const n = esc(tr(l, 'name', lang)); return `<li data-scene="logo"><img src="${url(l.src)}" alt="${n}" loading="lazy" />${l.group === 'Marks' ? '' : `<span>${n}</span>`}</li>`; }).join('')}</ul>`;
+    <ul class="logos" data-aura="rest">${p.logos.map((l, i) => { const n = tr(l, 'name', lang), a = `projects.${p.slug}.logos.${i}`; return `<li data-scene="logo"${block(a)}><img${EDIT ? ` data-img="${a}"` : ''} src="${url(l.src)}" alt="${esc(n || tr(l, 'sector', lang) || 'Logo')}"${l.white ? ' class="as-white"' : ''} loading="lazy" />${n || EDIT ? `<span>${ed(`${a}.name${lang === 'ar' ? '_ar' : ''}`, n)}</span>` : ''}</li>`; }).join('')}</ul>`;
 export function projectPage(p, list, lang = 'en') {
   const t = T[lang], L = live(list), here = L.findIndex(x => x.slug === p.slug), next = L.length > 1 ? L[(here + 1) % L.length] : null;
   const title = tr(p, 'title', lang), sep = lang === 'ar' ? '، ' : ', ', facts = ['sector', 'place', 'year', 'scope'].filter(k => p[k]);
@@ -190,6 +190,7 @@ export function projectPage(p, list, lang = 'en') {
     <section class="project-top" data-aura="title">
       ${p.logo ? `<div class="draw" data-scene="logo"><img src="${url(p.logo)}" alt="${esc(title)}" /></div>` : ''}
       <h1${p.logo ? ' class="under"' : ' class="huge"'}>${names(p, lang)}</h1>
+      ${p.strategy ? strategyLink(p, lang) : ''}
       <dl class="facts glass">${facts.map(k => `<div><dt>${ed(`${lang}.${k}`, t[k])}</dt><dd dir="auto">${k === 'year' ? ed(`projects.${p.slug}.year`, p.year) : pt(p, k, lang)}</dd></div>`).join('')}</dl>
     </section>
     <section class="project-thread" data-aura="text">${thread(p, lang)}</section>`;
@@ -203,12 +204,45 @@ export function projectPage(p, list, lang = 'en') {
   return shell({ lang, path: '/work/' + p.slug, title: [title, tr(p, 'sector', lang)].filter(Boolean).join(sep) + sep + t.name, desc: tr(p, 'summary', lang) || tr(p, 'problem', lang) || title, image: EDIT ? '' : og, style: look(p), cls: 'project', main });
 }
 
+/* ---------- strategy ---------- */
+const strategyLink = (p, lang) => `<a class="btn glass" href="${root(lang)}/work/${esc(p.slug)}-strategy">${ed(lang + '.strategy', T[lang].strategy)}</a>`;
+const pc = v => ((num(v, 0, -3, 3) + 3) / 6 * 100).toFixed(1), xy = v => ((num(v, 0, -1, 1) + 1) * 50).toFixed(1);
+// One block of a strategy page. a = its address, x(k) = an editable text in the page language.
+function strategyBlock(b, a, lang) {
+  const x = (o, k, path = a) => ed(`${path}.${k}${lang === 'ar' ? '_ar' : ''}`, tr(o, k, lang)), has = (o, k) => tr(o, k, lang) || EDIT, B = block(a), H = `<h2 dir="auto">${x(b, 'title')}</h2>`;
+  const body = {
+    text: () => `<p class="say">${x(b, 'text')}</p>`,
+    words: () => EDIT ? `<p class="words" data-edit="${a}.words${lang === 'ar' ? '_ar' : ''}">${br(tr(b, 'words', lang))}</p>` : `<ul class="words">${tr(b, 'words', lang).split('\n').map(s => s.trim()).filter(Boolean).map(s => `<li>${esc(s)}</li>`).join('')}</ul>`,
+    cards: () => `<ul class="cards">${(b.items || []).map((c, i) => { const q = `${a}.items.${i}`; return `<li${block(q)}><h3>${x(c, 'name', q)}</h3>${has(c, 'text') ? `<p>${x(c, 'text', q)}</p>` : ''}${has(c, 'note') ? `<p class="note">${x(c, 'note', q)}</p>` : ''}</li>`; }).join('')}</ul>`,
+    scale: () => `<ul class="scale">${(b.rows || []).map((c, i) => { const q = `${a}.rows.${i}`; return `<li${block(q)}><span>${x(c, 'a', q)}</span><i style="--at:${pc(c.v)}%"${EDIT ? ` data-scale="${q}.v"` : ''}></i><span>${x(c, 'b', q)}</span></li>`; }).join('')}</ul>`,
+    map: () => `<p class="say">${x(b, 'text')}</p><div class="map"><span class="n">${x(b, 'y1')}</span><span class="s">${x(b, 'y0')}</span><span class="w">${x(b, 'x0')}</span><span class="e">${x(b, 'x1')}</span><div>${(b.dots || []).map(d => `<i style="--x:${xy(d[0])}%;--y:${xy(d[1])}%"></i>`).join('')}<b style="--x:${xy(b.me?.[0])}%;--y:${xy(b.me?.[1])}%">@@</b></div></div>`
+  }[b.type];
+  if (b.type === 'big') return `<section class="st-big" data-aura="end" data-scene="st"${B}>${H}<p class="display">${dotted(EDIT ? x(b, 'big') : br(bare(tr(b, 'big', lang))))}</p>${has(b, 'text') ? `<p class="say">${x(b, 'text')}</p>` : ''}</section>`;
+  return body ? `<section class="st-row st-${b.type}" data-aura="text" data-scene="st"${B}>${H}<div>${body()}</div></section>` : '';
+}
+export function strategyPage(p, lang = 'en') {
+  const t = T[lang], s = p.strategy, title = tr(p, 'title', lang), a = `projects.${p.slug}.strategy`, back = `${root(lang)}/work/${esc(p.slug)}`;
+  const main = `
+    <section class="st-top" data-aura="hero"><h1>${ed(lang + '.strategyOf', t.strategyOf)} ${EDIT ? esc(title) : `<a href="${back}">${esc(title)}</a>`}</h1><p class="display">${ed(`${a}.lead${lang === 'ar' ? '_ar' : ''}`, tr(s, 'lead', lang))}</p></section>
+    ${(s.blocks || []).map((b, i) => strategyBlock(b, `${a}.blocks.${i}`, lang).replace('@@', () => esc(title))).join('\n    ')}
+    <div class="st-end" data-aura="end"><a class="btn glass" href="${back}">${ed(lang + '.identity', t.identity)}</a></div>`;
+  const og = (p.cover?.set || []).find(([w]) => w >= 1000)?.[1] || p.cover?.src;
+  return shell({ lang, path: `/work/${p.slug}-strategy`, title: `${t.strategyOf} ${title}${lang === 'ar' ? '، ' : ', '}${t.name}`, desc: tr(s, 'lead', lang), image: EDIT ? '' : og, style: look(p), cls: 'strategy', main });
+}
+// What a new strategy page starts with
+export const newStrategy = () => ({ lead: 'The question this brand started from.', lead_ar: 'السؤال الذي بدأت منه العلامة.', blocks: [
+  { type: 'text', title: 'The market', title_ar: 'السوق', text: 'Write here.', text_ar: 'اكتب هنا.' },
+  { type: 'cards', title: 'Who it speaks to', title_ar: 'لمن تتكلم', items: [{ name: 'First person', name_ar: 'الشخص الأول', text: 'What he wants.', text_ar: 'ماذا يريد.', note: 'What worries him.', note_ar: 'ما الذي يقلقه.' }] },
+  { type: 'big', title: 'The essence', title_ar: 'الجوهر', big: 'One idea', big_ar: 'فكرة واحدة', text: '', text_ar: '' },
+  { type: 'words', title: 'The values', title_ar: 'القيم', words: 'First\nSecond\nThird', words_ar: 'الأولى\nالثانية\nالثالثة' },
+  { type: 'scale', title: 'The personality', title_ar: 'الشخصية', rows: [{ a: 'Calm', a_ar: 'هادئة', b: 'Bold', b_ar: 'جريئة', v: -1 }, { a: 'Classic', a_ar: 'كلاسيكية', b: 'Modern', b_ar: 'عصرية', v: 1 }] }] });
+
 /* ---------- everything a publish writes ---------- */
 export const pages = (list, site) => { use(site); return [
   ['index.html', homePage(list, 'en')], ['ar/index.html', homePage(list, 'ar')],
-  ...list.flatMap(p => [[`work/${p.slug}.html`, projectPage(p, list, 'en')], [`ar/work/${p.slug}.html`, projectPage(p, list, 'ar')]]),
+  ...list.flatMap(p => [[`work/${p.slug}.html`, projectPage(p, list, 'en')], [`ar/work/${p.slug}.html`, projectPage(p, list, 'ar')], ...(p.strategy ? [[`work/${p.slug}-strategy.html`, strategyPage(p, 'en')], [`ar/work/${p.slug}-strategy.html`, strategyPage(p, 'ar')]] : [])]),
   ['sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['/', '/ar', ...live(list).flatMap(p => ['/work/' + p.slug, '/ar/work/' + p.slug])].map(u => `  <url><loc>${esc(SITE + u)}</loc></url>`).join('\n')}
+${['/', '/ar', ...live(list).flatMap(p => ['', ...(p.strategy ? ['-strategy'] : [])].flatMap(s => ['/work/' + p.slug + s, '/ar/work/' + p.slug + s]))].map(u => `  <url><loc>${esc(SITE + u)}</loc></url>`).join('\n')}
 </urlset>
 `]]; };

@@ -71,9 +71,10 @@ async function commit(message, change, media = [], removed = null) {
       text('content/projects.json', JSON.stringify({ updated: stamp, projects: list }, null, 1)), text('content/site.json', JSON.stringify(now.site, null, 1)),
       ...pages(list, now.site).map(([path, content]) => text(path, content))
     ];
-    if (removed) {
+    const gone = list.filter(p => !p.strategy).flatMap(p => [`work/${p.slug}-strategy.html`, `ar/work/${p.slug}-strategy.html`]);
+    {
       const all = await gh(`/git/trees/${base.tree.sha}?recursive=1`);
-      for (const f of all.tree) if (f.type === 'blob' && (f.path === `work/${removed}.html` || f.path === `ar/work/${removed}.html` || f.path.startsWith(`content/media/${removed}/`))) tree.push({ path: f.path, mode: '100644', type: 'blob', sha: null });
+      for (const f of all.tree) if (f.type === 'blob' && (gone.includes(f.path) || removed && ([`work/${removed}.html`, `ar/work/${removed}.html`, `work/${removed}-strategy.html`, `ar/work/${removed}-strategy.html`].includes(f.path) || f.path.startsWith(`content/media/${removed}/`)))) tree.push({ path: f.path, mode: '100644', type: 'blob', sha: null });
     }
     const t = await gh('/git/trees', { method: 'POST', body: { base_tree: base.tree.sha, tree } });
     const c = await gh('/git/commits', { method: 'POST', body: { message, tree: t.sha, parents: [sha] } });
@@ -133,7 +134,7 @@ function openEditor() {
     store: { get: id => store('readonly', s => s.get(id)), put: x => store('readwrite', s => s.put(x)), del: dropDraft },
     async publish(W, base, say) {
       say('Checking'); if ((await pull()).updated !== base) throw new Error('The site was published from somewhere else since you opened it. Go back and open the editor again.');
-      const media = [], list = []; for (const p of W.projects) { const u = await upload([p.cover, ...(p.modules || [])], p.slug, say); media.push(...u.media); list.push({ ...p, cover: u.clean(p.cover), modules: (p.modules || []).map(u.clean) }); }
+      const media = [], list = []; for (const p of W.projects) { const u = await upload([p.cover, ...(p.logos || []), ...(p.modules || [])], p.slug, say); media.push(...u.media); list.push({ ...p, cover: u.clean(p.cover), ...(p.logos ? { logos: p.logos.map(u.clean) } : {}), modules: (p.modules || []).map(u.clean) }); }
       const u = await upload([W.photo], 'site', say); media.push(...u.media); const { projects: _, ...rest } = W; rest.photo = u.clean(W.photo) || null; say('Publishing');
       const stamp = await commit('Edit the site', (l, now) => { l.splice(0, l.length, ...list); now.site = rest; }, media); toast('Published. The site updates in about a minute.'); watchLive(stamp, '/');
     }

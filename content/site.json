@@ -75,7 +75,10 @@
   "tell": "Tell me about the brand, even if it's only a name so far. I'm available for freelance projects and full-time roles.",
   "discuss": "Message me on WhatsApp",
   "other": "عربي",
-  "otherLabel": "النسخة العربية"
+  "otherLabel": "النسخة العربية",
+  "strategy": "Read the strategy",
+  "strategyOf": "The strategy behind",
+  "identity": "See the identity"
  },
  "ar": {
   "work": "الأعمال",
@@ -153,7 +156,10 @@
   "tell": "حتى لو كانت الفكرة في أولها. متاح للعمل الحر وللدوام الكامل.",
   "discuss": "كلّمني على واتساب",
   "other": "English",
-  "otherLabel": "English version"
+  "otherLabel": "English version",
+  "strategy": "اقرأ الاستراتيجية",
+  "strategyOf": "استراتيجية",
+  "identity": "شاهد الهوية"
  },
  "links": {
   "whatsapp": "201108617189",
