@@ -96,7 +96,7 @@ export function siteEditor(ctx) {
     const pr = page === 'home' ? null : P(page), L = pr ? (pr.theme ||= {}) : W.look, el = $('#side');
     const color = (k, l) => `<label><input type="color" data-c="${k}" value="${esc(L[k] || W.look[k])}" />${l}</label>`, range = (k, l, a, b) => `<label class="field"><span>${l}</span><input type="range" data-r="${k}" min="${a}" max="${b}" step="0.05" value="${W.look[k] ?? 1}" /></label>`, text = (p, l, dir = 'ltr') => `<label class="field"><span>${l}</span><input type="text" dir="${dir}" data-p="${p}" /></label>`;
     el.innerHTML = `<h2>${pr ? esc(pr.title) + ' colours' : 'Site colours'}</h2><div class="swatches">${color('bg', 'Background')}${color('mid', 'Light 1')}${color('hi', 'Light 2')}${color('accent', 'Accent')}${color('ink', 'Text')}</div>
-      ${pr ? '' : `<h2>Look</h2>${range('aura', 'Aura strength', 0, 1.6)}${range('glass', 'Glass in the header and footer', 0, 1)}${range('scale', 'Heading size', 0.7, 1.3)}
+      ${pr ? '' : `<h2>Look</h2>${range('aura', 'Aura strength', 0, 1.6)}${range('glass', 'Glass strength', 0, 1)}${range('scale', 'Heading size', 0.7, 1.3)}
       <h2>Your photo in About</h2><div><button class="quiet" id="photo">${W.photo ? 'Replace photo' : 'Add photo'}</button>${W.photo ? '<button class="quiet red" id="nophoto">Remove</button>' : ''}</div>
       <h2>Links</h2>${text('links.whatsapp', 'WhatsApp number, with country code')}${text('links.behance', 'Behance')}${text('links.instagram', 'Instagram')}${text('links.facebook', 'Facebook')}${text('links.linkedin', 'LinkedIn')}${text('links.email', 'Email')}
       <h2>Google and sharing</h2>${text('en.desc', 'Description, English')}${text('ar.desc', 'الوصف بالعربي', 'rtl')}`}`;

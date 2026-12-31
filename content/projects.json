@@ -1,5 +1,5 @@
 {
- "updated": 1798672274864,
+ "updated": 1798713098843,
  "projects": [
   {
    "slug": "ateeq",
@@ -29,7 +29,7 @@
    "summary_ar": "هوية عربية معاصرة لبيت أحجار كريمة في القاهرة، مبنية على إحياء الإرث.",
    "problem_ar": "أحجار معالجة، وادعاءات غير مثبتة، ومتاجر متشابهة. سوق الأحجار الكريمة يعاني أزمة ثقة قبل أن تكون أزمة جمال.",
    "point_ar": "إحياء الإرث",
-   "form_ar": "شعار عربي مرسوم من خط الثلث المملوكي المنقوش على عمائر القاهرة القديمة، ولوحة ألوان مأخوذة من الأحجار نفسها.",
+   "form_ar": "الحجر الذي حمل خط الثلث قرونًا على عمائر المماليك هو نفسه الحجر الذي تقدّمه عتيق. من هنا جاء الشعار، ومن الأحجار جاءت الألوان.",
    "credit_ar": "مختار من World Brand Design Society، والمركز الثالث في mntblu.\n\nالاستراتيجية والشعار وكل التصميمات من عمل المصمم. استُخدمت أدوات الذكاء الاصطناعي في مشاهد التصوير فقط.",
    "cover": {
     "src": "/content/media/ateeq/a8b03e.webp",
@@ -439,7 +439,7 @@
    "summary": "Naming, strategy and a bilingual identity for a Saudi landscape and outdoor living brand.",
    "problem": "The competitors in the analysis carry English names and English identities. None of them speaks to the Saudi client in his own language and culture.",
    "point": "Crafted serenity",
-   "form": "An Arabic name that carries the feeling of shade, a bilingual logotype, and a calm voice across signs, gardens and social.",
+   "form": "The Arabic garden was a refuge: shade and water in a harsh climate. The name carries that shade, and the bilingual logotype keeps the same calm.",
    "link": "https://www.behance.net/gallery/253131129/Wareef-Arabic-Brand-Identity-Saudi-Landscape",
    "credit": "Developed during Brandat 103, a live branding camp.",
    "title_ar": "وريف",
@@ -454,11 +454,11 @@
    "sector_ar": "عمارة المساحات الخارجية",
    "place_ar": "السعودية",
    "scope_ar": "التسمية، استراتيجية العلامة، الهوية البصرية",
-   "summary_ar": "تسمية واستراتيجية وهوية ثنائية اللغة لعلامة سعودية في تصميم المساحات الخارجية.",
-   "problem_ar": "المنافسون الذين حللتهم يحملون أسماء وهويات إنجليزية. لا أحد منهم يخاطب العميل السعودي بلغته وثقافته.",
-   "point_ar": "صناعة الملاذ",
-   "form_ar": "اسم عربي يحمل إحساس الظل، وشعار ثنائي اللغة، وصوت هادئ يمتد من اللافتة إلى الحديقة إلى السوشيال.",
-   "credit_ar": "طُوّر المشروع خلال معسكر براندات 103.",
+   "summary_ar": "من الاسم إلى الهوية: علامة سعودية للمساحات الخارجية، مستوحاة من فلسفة الحديقة العربية.",
+   "problem_ar": "حللت المنافسين، فوجدت أسماء إنجليزية وهويات إنجليزية. والعميل السعودي لا يجد من يكلمه بلغته وثقافته.",
+   "point_ar": "فن صناعة الملاذ",
+   "form_ar": "الحديقة العربية كانت ظلًا وماءً وسط قسوة الصحراء. فجاء الاسم من الظل، وجاءت الهوية هادئة مثله.",
+   "credit_ar": "اشتغلت على هذا المشروع في معسكر براندات 103.",
    "cover": {
     "src": "/content/media/wareef/e60f8e.webp",
     "w": 2800,
@@ -513,7 +513,7 @@
      "title": "About WAREEF",
      "body": "A brand specializing in the design, implementation, and development of outdoor spaces, offering integrated solutions for landscaping, gardens, and residential communities, based on a vision that believes nature is a fundamental element of quality of life.\n\nWareef relies on blending contemporary design, local identity, and sustainability to deliver spaces that combine functionality and beauty, meeting the needs of individuals, residential projects, and commercial developments alike.\n\nWareef’s services extend beyond garden design to creating integrated outdoor environments that enrich the experience of a place, enhance its value, and leave a lasting impression.",
      "title_ar": "عن وريف",
-     "body_ar": "علامة متخصصة في تصميم المساحات الخارجية وتنفيذها وتطويرها، تقدم حلولًا متكاملة للاندسكيب والحدائق والمجتمعات السكنية، برؤية تؤمن بأن الطبيعة عنصر أساسي في جودة الحياة.\n\nتعتمد وريف على مزج التصميم المعاصر والهوية المحلية والاستدامة لتقديم مساحات تجمع الوظيفة والجمال، وتلبي احتياجات الأفراد والمشاريع السكنية والتجارية على السواء.\n\nوتمتد خدماتها من تصميم الحدائق إلى صناعة بيئات خارجية متكاملة تُثري تجربة المكان وترفع قيمته وتترك أثرًا يدوم."
+     "body_ar": "في بلادنا، لم تكن الحديقة زينة. كانت ملاذًا: ظل وماء وراحة وسط قسوة المناخ.\n\nوريف علامة سعودية تصمم المساحات الخارجية وتنفذها للبيوت والمجمعات السكنية والمشاريع التجارية، وتعيد هذه الفكرة القديمة إلى حياتنا اليوم.\n\nلذلك لا تقدّم نفسها كشركة تنسيق حدائق، بل كعلامة تصنع مكانًا يهدأ فيه الناس."
     },
     {
      "type": "image",
@@ -589,8 +589,8 @@
      "type": "text",
      "title": "Brand Story",
      "body": "WAREEF was born from the belief that outdoor spaces are more than just gardens. They are an essential part of the way people live. We create environments where nature and architecture come together, offering every place a sense of comfort, balance, and belonging. Combining contemporary design, local identity, and sustainable thinking, WAREEF delivers integrated landscape solutions for residential and commercial developments, with meticulous attention to every detail. We don’t simply create green spaces, we craft meaningful outdoor experiences that enrich everyday life, enhance the value of every project, and leave a lasting impression.",
-     "title_ar": "قصة العلامة",
-     "body_ar": "وُلدت وريف من إيمان بأن المساحات الخارجية أكثر من مجرد حدائق، هي جزء أساسي من الطريقة التي نعيش بها. نصنع بيئات تلتقي فيها الطبيعة بالعمارة، فتمنح كل مكان راحة وتوازنًا وانتماء. وبالجمع بين التصميم المعاصر والهوية المحلية والتفكير المستدام، تقدم وريف حلول لاندسكيب متكاملة للمشاريع السكنية والتجارية بعناية بكل تفصيلة. لا نصنع مساحات خضراء فحسب، بل تجارب خارجية لها معنى، تُثري الحياة اليومية وترفع قيمة كل مشروع وتترك أثرًا يدوم."
+     "title_ar": "لماذا وريف؟",
+     "body_ar": "لأن الاسم نفسه يحمل الظل. تنطقه فتشعر بالهدوء قبل أن تعرف ما الذي تبيعه العلامة.\n\nاخترته من ثلاثة اتجاهات للتسمية: فلسفة الظل والسكينة، وروح الحجاز، والحدائق الإسلامية والأندلسية. وكان الأول أقربها إلى هوية المكان، وأبعدها عن أسماء المنافسين.\n\nومن الاسم خرج السطر الذي يلخص العلامة كلها: فن صناعة الملاذ."
     },
     {
      "type": "image",
@@ -872,9 +872,9 @@
    "year": "2026",
    "scope": "Brand strategy, visual identity, art direction",
    "summary": "Strategy and identity for a real estate brand positioned on the value of the investment, not the sale.",
-   "problem": "Real estate brands lean on the same symbols and the same promises. Borj had to look established without borrowing any of them.",
+   "problem": "Real estate brands lean on the same symbols and the same promises. Borj had to look established without borrowing either.",
    "point": "Value before the sale",
-   "form": "A geometric wordmark on a strict grid, with deep navy, blue gray and open space carrying the weight.",
+   "form": "A geometric wordmark on a strict grid. Deep navy, blue gray and plenty of open space do the rest.",
    "link": "https://www.behance.net/gallery/257899743/Borj-Real-Estate-Brand-Identity-Egypt-KSA",
    "credit": "Developed during Simply Workshop, mentored by Ahmed Esmat.",
    "title_ar": "برج",
@@ -889,11 +889,11 @@
    "sector_ar": "عقارات",
    "place_ar": "مصر",
    "scope_ar": "استراتيجية العلامة، الهوية البصرية، الإخراج الفني",
-   "summary_ar": "استراتيجية وهوية لعلامة عقارية تتموضع على قيمة الاستثمار، لا على البيع.",
-   "problem_ar": "العلامات العقارية تتكئ على الرموز نفسها والوعود نفسها. كان على برج أن تبدو راسخة دون أن تستعير أيًّا منها.",
+   "summary_ar": "استراتيجية وهوية لعلامة عقارية تتكلم عن قيمة الاستثمار قبل البيع.",
+   "problem_ar": "سوق العقار مليء بالوعود الكبيرة والرموز المكررة. وبرج لا تريد أن تبيع عقارًا فقط، بل أن تساعد العميل على قرار صحيح.",
    "point_ar": "القيمة قبل البيع",
-   "form_ar": "شعار حروفي هندسي على شبكة صارمة، والكحلي العميق والأزرق الرمادي والمساحة المفتوحة تحمل الثقل.",
-   "credit_ar": "طُوّر المشروع خلال ورشة Simply، بإشراف أحمد عصمت.",
+   "form_ar": "شعار حروفي على شبكة منضبطة، ثابت كأساس البناء. وكحلي عميق ومساحات مفتوحة تترك الكلام للقيمة.",
+   "credit_ar": "اشتغلت على هذا المشروع في ورشة Simply، بإشراف أحمد عصمت.",
    "cover": {
     "src": "/content/media/borj/935345.webp",
     "w": 2800,
@@ -948,21 +948,21 @@
      "title": "About BORJ",
      "body": "BORJ is a real estate development brand built around the idea that successful development goes beyond constructing buildings. It is about creating meaningful spaces, delivering lasting value, and shaping environments that respond to the way people live and invest. The brand aims to establish a confident and distinctive presence in the real estate sector through a clear vision that brings together architecture, functionality, and long-term value.",
      "title_ar": "عن برج",
-     "body_ar": "برج علامة تطوير عقاري مبنية على فكرة أن التطوير الناجح يتجاوز تشييد المباني. هو صناعة مساحات لها معنى، وتقديم قيمة تدوم، وتشكيل بيئات تستجيب للطريقة التي يعيش بها الناس ويستثمرون. وتسعى العلامة إلى حضور واثق ومميز في القطاع العقاري برؤية واضحة تجمع العمارة والوظيفة والقيمة طويلة المدى."
+     "body_ar": "برج علامة عقارية تنظر إلى ما بعد البيع. ما يهمها أن يأخذ العميل قراره وهو مطمئن، وأن تبقى لاستثماره قيمة بعد سنوات.\n\nلهذا بُنيت شخصيتها على ثلاث كلمات: الارتفاع، والثبات، والنظر البعيد."
     },
     {
      "type": "text",
      "title": "The Challenge",
      "body": "The main challenge was to create a visual identity that communicates more than the conventional image of a real estate company. BORJ needed a brand presence that feels established, professional, and forward-thinking, while expressing the architectural nature of its business. The identity had to balance a strong corporate character with a contemporary visual language, avoiding familiar real estate clichés and building a recognizable personality that could stand apart.",
      "title_ar": "التحدي",
-     "body_ar": "كان التحدي الأساسي صناعة هوية بصرية تقول أكثر من الصورة المعتادة لشركة عقارية. احتاجت برج إلى حضور راسخ ومهني ومتطلع للأمام، يعبّر في الوقت نفسه عن الطبيعة المعمارية لعملها. وكان على الهوية أن توازن بين شخصية مؤسسية قوية ولغة بصرية معاصرة، بعيدًا عن القوالب العقارية المألوفة، وبشخصية يسهل تمييزها."
+     "body_ar": "أغلب شركات العقار تتشابه: مبنى مرسوم في الشعار، ووعد كبير تحته.\n\nأردت أن تبدو برج راسخة ومهنية، وأن تشعر بأنها تعرف العمارة من الداخل، من غير أن تلجأ إلى أي رمز من هذه الرموز."
     },
     {
      "type": "text",
      "title": "The Solution",
      "body": "The solution was to develop a structured visual identity rooted in geometry, clarity, and architectural thinking. The brand’s visual language was designed to reflect precision, stability, and a sense of direction. A distinctive typographic logo, supported by a carefully selected color palette and a consistent graphic system, became the foundation for a flexible identity. Every element was considered as part of one cohesive system, ensuring that BORJ could communicate consistently across different touchpoints.",
      "title_ar": "الحل",
-     "body_ar": "كان الحل هوية بصرية منظمة جذورها الهندسة والوضوح والتفكير المعماري. صُممت لغة العلامة لتعكس الدقة والثبات والإحساس بالاتجاه. شعار حروفي مميز، تدعمه لوحة ألوان مختارة بعناية ونظام جرافيكي متسق، أصبح أساس هوية مرنة. وعومل كل عنصر كجزء من نظام واحد، لتتواصل برج بالاتساق نفسه في كل نقاط التواصل."
+     "body_ar": "بدلًا من رسم مبنى، بنيت الاسم نفسه كما يُبنى المبنى: على شبكة، وبأوزان محسوبة، وكل حرف يسند ما بعده.\n\nثم خرج كل شيء من المنطق نفسه: الألوان والتكوينات والصور، حتى تعرف برج من طريقتها قبل أن تقرأ اسمها."
     },
     {
      "type": "image",
@@ -1199,15 +1199,15 @@
      "type": "text",
      "title": "Design Challenges and Color Direction",
      "body": "One of the main challenges was translating BORJ’s core values, trust, stability, ambition, and lasting value, into a distinctive visual language without relying on conventional real estate symbols or predictable design approaches. The goal was to create an identity that balances simplicity with a strong character, while maintaining a refined architectural and corporate feel. Color played an essential role in achieving this direction. Deep Navy establishes a sense of stability, confidence, and depth, while Blue Gray adds balance and sophistication. Brand Blue introduces a contemporary accent, and Pale Blue creates visual breathing space. Together, the palette supports a calm, confident, and cohesive identity that reflects BORJ’s positioning in the real estate development sector.",
-     "title_ar": "تحديات التصميم واتجاه الألوان",
-     "body_ar": "كان من أهم التحديات ترجمة قيم برج، الثقة والثبات والطموح والقيمة الدائمة، إلى لغة بصرية مميزة لا تعتمد على رموز العقارات المعتادة أو الحلول المتوقعة. الهدف هوية توازن البساطة والشخصية القوية، بإحساس معماري ومؤسسي راقٍ. وكان للون دور أساسي: الكحلي العميق يرسّخ الثبات والثقة والعمق، والأزرق الرمادي يضيف توازنًا ورقيًا، وأزرق العلامة لمسة معاصرة، والأزرق الفاتح مساحة للتنفّس. معًا تدعم اللوحة هوية هادئة وواثقة ومتماسكة تعكس تموضع برج في قطاع التطوير العقاري."
+     "title_ar": "لماذا هذه الألوان؟",
+     "body_ar": "الثقة لا تحتاج إلى لون صاخب.\n\nالكحلي العميق يعطي الثبات، والأزرق الرمادي يهدّئه. أزرق العلامة للنقاط التي يجب أن تراها العين أولًا، والأزرق الفاتح مساحة تتنفس فيها الصفحة."
     },
     {
      "type": "text",
      "title": "Visual Identity System and Outcome",
      "body": "The identity was developed as a cohesive visual system designed to maintain consistency across different applications. Typography, color combinations, layouts, graphic elements, and photographic direction work together to create a unified brand experience. Applied across stationery, corporate communication, advertising, and architectural presentations, the system demonstrates flexibility while preserving a distinctive visual character. The result is a contemporary identity that gives BORJ a clear and confident brand presence, built on a geometric foundation and a refined design language that reflects its architectural perspective and commitment to lasting value.",
-     "title_ar": "نظام الهوية والنتيجة",
-     "body_ar": "طُوّرت الهوية كنظام بصري متماسك يحافظ على الاتساق في كل التطبيقات. الخط وتوليفات الألوان والتكوينات والعناصر الجرافيكية واتجاه التصوير تعمل معًا لتجربة علامة موحدة. وفي الورقيات والتواصل المؤسسي والإعلانات والعروض المعمارية يُظهر النظام مرونته دون أن يفقد شخصيته. والنتيجة هوية معاصرة تمنح برج حضورًا واضحًا وواثقًا، مبنية على أساس هندسي ولغة تصميم راقية تعكس منظورها المعماري والتزامها بالقيمة الدائمة."
+     "title_ar": "الهوية وهي تعمل",
+     "body_ar": "اختبار الهوية ليس في الشعار، بل فيما حوله: ورقة رسمية، وإعلان في الشارع، وعرض معماري.\n\nفي كل واحدة منها يتغير التكوين وتبقى برج كما هي، لأن القاعدة واحدة: شبكة واضحة، وكلام قليل، ومساحة تحترم القارئ."
     },
     {
      "type": "image",
@@ -1403,7 +1403,7 @@
      "title": "BORJ",
      "body": "A contemporary real estate identity shaped by architectural thinking, clarity, and lasting value.",
      "title_ar": "برج",
-     "body_ar": "هوية عقارية معاصرة شكّلها التفكير المعماري والوضوح والقيمة الدائمة."
+     "body_ar": "القيمة قبل البيع."
     }
    ],
    "home": true
@@ -1416,9 +1416,9 @@
    "year": "2026",
    "scope": "Brand strategy, visual identity, art direction",
    "summary": "A dental brand identity that joins the calm of a clinic with the feeling of luxury.",
-   "problem": "Dental brands tend to feel clinical before they feel human. Smilux had to carry confidence and the emotional power of a smile.",
+   "problem": "Most dental brands remind you of the clinic. Smilux had to remind you of the smile.",
    "point": "A smile as a luxury",
-   "form": "Soft flowing curves held by confident stems, and an X that carries a small star for brilliance and transformation.",
+   "form": "Soft curves held by confident stems, and an X with a small star, like the glint of a smile.",
    "link": "https://www.behance.net/gallery/249068589/Smilux-Visual-Identity",
    "credit": "",
    "title_ar": "سمايلوكس",
@@ -1432,10 +1432,10 @@
    },
    "sector_ar": "عناية بالأسنان",
    "scope_ar": "استراتيجية العلامة، الهوية البصرية، الإخراج الفني",
-   "summary_ar": "هوية علامة أسنان تجمع هدوء العيادة وإحساس الفخامة.",
-   "problem_ar": "علامات الأسنان تبدو طبية قبل أن تبدو إنسانية. كان على سمايلوكس أن تحمل الثقة والأثر العاطفي للابتسامة.",
-   "point_ar": "ابتسامة فاخرة",
-   "form_ar": "منحنيات ناعمة تمسكها سيقان واثقة، وحرف X يحمل نجمة صغيرة للبريق والتحوّل.",
+   "summary_ar": "هوية لعلامة أسنان تذكّرك بابتسامتك، لا بكرسي العيادة.",
+   "problem_ar": "علامات الأسنان تذكّرك غالبًا بالعيادة. وكان المطلوب علامة تذكّرك بابتسامتك.",
+   "point_ar": "ابتسامة بثقة",
+   "form_ar": "حروف ناعمة الانحناء وسيقان واثقة، ونجمة صغيرة في حرف X مثل لمعة الابتسامة.",
    "cover": {
     "src": "/content/media/smilux/f4dc3f.webp",
     "w": 1400,
@@ -1471,7 +1471,7 @@
      "title": "About Smilux",
      "body": "To bring Smilux to life, the journey started by defining the feeling behind the brand before shaping its visual identity.\n\nThe goal was to create a dental brand that feels more than clinical, a brand that combines confidence, luxury, and the emotional power of a smile.\n\nThroughout the project, deep attention was given to the audience and the modern aesthetic dental industry to build a refined and memorable identity system. The name Smilux comes from the fusion of the words Smile and Luxury, reflecting a premium experience centered around beauty, care, and self-confidence.\n\nInspired by the elegance of a perfected smile, the logo was crafted using soft flowing curves balanced with confident modern structures. The distinctive “X” element became a symbolic representation of brilliance and transformation, enhanced by a subtle shining star that communicates precision, freshness, and elevated care.\n\nTo support the identity, a clean and luxurious visual language was developed using deep navy tones paired with fresh aqua accents. The result is a modern brand experience that feels trustworthy, sophisticated, and visually refreshing, capturing the harmony between professionalism and elegance that defines Smilux.",
      "title_ar": "عن سمايلوكس",
-     "body_ar": "لتخرج سمايلوكس إلى الحياة، بدأت الرحلة بتحديد الإحساس وراء العلامة قبل تشكيل هويتها البصرية.\n\nكان الهدف علامة أسنان تتجاوز الطابع الطبي، تجمع الثقة والفخامة والأثر العاطفي للابتسامة.\n\nوطوال المشروع حظي الجمهور وقطاع تجميل الأسنان الحديث باهتمام عميق لبناء نظام هوية راقٍ لا يُنسى. جاء الاسم من اندماج كلمتي Smile وLuxury، ليعكس تجربة راقية محورها الجمال والعناية والثقة بالنفس.\n\nواستلهامًا من أناقة الابتسامة المكتملة، رُسم الشعار بمنحنيات ناعمة تتوازن مع بنية حديثة واثقة. وأصبح حرف X رمزًا للبريق والتحوّل، تعززه نجمة لامعة صغيرة توحي بالدقة والانتعاش والعناية.\n\nولدعم الهوية طُوّرت لغة بصرية نظيفة وفاخرة بدرجات كحلية عميقة ولمسات مائية منعشة. والنتيجة تجربة علامة حديثة تبدو موثوقة وراقية ومنعشة، تلتقط الانسجام بين المهنية والأناقة الذي يعرّف سمايلوكس."
+     "body_ar": "قبل الشعار، سألت سؤالًا واحدًا: بماذا نريد أن يشعر من يرى هذه العلامة؟ وكانت الإجابة: بالثقة في ابتسامته.\n\nالاسم يجمع كلمتين، Smile وLuxury. فكان على الهوية أن تجمع الاثنين أيضًا: دفء الابتسامة، ورقيّ العناية بها.\n\nرسمت الحروف بانحناءات ناعمة تسندها خطوط واثقة، ووضعت في حرف X نجمة صغيرة، هي اللمعة التي تراها في ابتسامة صاحبها مرتاح.\n\nوجاءت الألوان من الإحساس نفسه: كحلي عميق يطمئن، وأزرق مائي منعش يخفف عنه جدية العيادة."
     },
     {
      "type": "image",
@@ -1682,7 +1682,7 @@
      "title": "Smilux",
      "body": "A modern dental identity shaped through elegance, precision, and quiet confidence.",
      "title_ar": "سمايلوكس",
-     "body_ar": "هوية أسنان حديثة شكّلتها الأناقة والدقة والثقة الهادئة."
+     "body_ar": "ابتسم وأنت واثق."
     }
    ],
    "home": true
@@ -1704,14 +1704,14 @@
     "accent": "#2A6EF5",
     "ink": "#ffffff"
    },
-   "summary": "24 logos and marks in Arabic, bilingual and Latin, all in white on black.",
-   "summary_ar": "24 شعارًا وعلامة، عربية وثنائية اللغة ولاتينية، كلها أبيض على أسود.",
-   "problem": "Colour can hide a weak form. Take it away and only the drawing is left to answer.",
-   "problem_ar": "اللون أحيانًا يداري على الشكل. إذا أزلته، لم يبق غير الرسم ليجيب.",
-   "point": "Form speaks first",
-   "point_ar": "الشكل يتكلم أولًا",
-   "form": "24 logos and marks in Arabic, bilingual and Latin, each alone on black with one quiet light.",
-   "form_ar": "24 شعارًا وعلامة، عربية وثنائية اللغة ولاتينية، كل واحد وحده على الأسود مع ضوء هادئ.",
+   "summary": "24 logos and marks in Arabic, bilingual and Latin, each on its own in white.",
+   "summary_ar": "24 شعارًا وعلامة بالعربي واللاتيني، كل واحد وحده بالأبيض.",
+   "problem": "Colour can hide a weak form. So I took it away and left each logo to stand on its own.",
+   "problem_ar": "اللون أحيانًا يداري على الشكل. فأزلت الألوان كلها وتركت كل شعار وحده: إما أن يقف على رجليه، أو لا.",
+   "point": "Form before colour",
+   "point_ar": "الشكل قبل اللون",
+   "form": "",
+   "form_ar": "",
    "link": "https://www.behance.net/gallery/260702893/LOGOFOLIO-2026-Arabic-Bilingual-Latin-Logos",
    "credit": "",
    "cover": {
